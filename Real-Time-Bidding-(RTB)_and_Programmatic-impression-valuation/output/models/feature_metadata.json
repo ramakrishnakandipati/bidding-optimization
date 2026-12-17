@@ -1,0 +1,215 @@
+{
+  "cat_features": [
+    "searched_destination",
+    "loyalty_tier",
+    "exchange",
+    "publisher_domain",
+    "ad_slot_size",
+    "device_os",
+    "geo_region",
+    "creative_type",
+    "hour_of_day",
+    "is_weekend"
+  ],
+  "cont_features": [
+    "user_recency_hours",
+    "site_search_count",
+    "nights_count",
+    "days_to_checkin",
+    "historical_booking_value",
+    "discount_pct"
+  ],
+  "cat": {
+    "searched_destination": {
+      "values": [
+        "Miami",
+        "Cancun",
+        "NYC",
+        "Aspen",
+        "Maui",
+        "London",
+        "Paris",
+        "Las_Vegas"
+      ],
+      "cardinality": 9
+    },
+    "loyalty_tier": {
+      "values": [
+        "None",
+        "Silver",
+        "Gold",
+        "Platinum"
+      ],
+      "cardinality": 5
+    },
+    "exchange": {
+      "values": [
+        "OpenX",
+        "PubMatic",
+        "Magnite",
+        "IndexExchange"
+      ],
+      "cardinality": 5
+    },
+    "publisher_domain": {
+      "values": [
+        "pub00.example",
+        "pub01.example",
+        "pub02.example",
+        "pub03.example",
+        "pub04.example",
+        "pub05.example",
+        "pub06.example",
+        "pub07.example",
+        "pub08.example",
+        "pub09.example",
+        "pub10.example",
+        "pub11.example",
+        "pub12.example",
+        "pub13.example",
+        "pub14.example",
+        "pub15.example",
+        "pub16.example",
+        "pub17.example",
+        "pub18.example",
+        "pub19.example",
+        "pub20.example",
+        "pub21.example",
+        "pub22.example",
+        "pub23.example",
+        "pub24.example",
+        "pub25.example",
+        "pub26.example",
+        "pub27.example",
+        "pub28.example",
+        "pub29.example",
+        "pub30.example",
+        "pub31.example",
+        "pub32.example",
+        "pub33.example",
+        "pub34.example",
+        "pub35.example",
+        "pub36.example",
+        "pub37.example",
+        "pub38.example",
+        "pub39.example"
+      ],
+      "cardinality": 41
+    },
+    "ad_slot_size": {
+      "values": [
+        "300x250",
+        "728x90",
+        "320x50",
+        "native"
+      ],
+      "cardinality": 5
+    },
+    "device_os": {
+      "values": [
+        "iOS",
+        "Android",
+        "Desktop"
+      ],
+      "cardinality": 4
+    },
+    "geo_region": {
+      "values": [
+        "US-NE",
+        "US-SE",
+        "US-MW",
+        "US-SW",
+        "US-W",
+        "CA",
+        "UK",
+        "EU-W",
+        "EU-S",
+        "MX",
+        "LATAM",
+        "APAC"
+      ],
+      "cardinality": 13
+    },
+    "creative_type": {
+      "values": [
+        "DynamicRate",
+        "BeachfrontVideo",
+        "LoyaltyPromo",
+        "BrandAwareness"
+      ],
+      "cardinality": 5
+    },
+    "hour_of_day": {
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23"
+      ],
+      "cardinality": 25
+    },
+    "is_weekend": {
+      "values": [
+        "0",
+        "1"
+      ],
+      "cardinality": 3
+    }
+  },
+  "cont": {
+    "user_recency_hours": {
+      "mean": 3.3848340135177115,
+      "std": 1.114811732228253
+    },
+    "site_search_count": {
+      "mean": 1.4416086399067145,
+      "std": 0.3625816635993622
+    },
+    "nights_count": {
+      "mean": 3.982609684019095,
+      "std": 1.7203094489539952
+    },
+    "days_to_checkin": {
+      "mean": 2.9120122253966465,
+      "std": 1.128428899762229
+    },
+    "historical_booking_value": {
+      "mean": 1.685269312877759,
+      "std": 2.833554712533993
+    },
+    "discount_pct": {
+      "mean": 10.862582405092066,
+      "std": 8.777774847746471
+    }
+  },
+  "value_calibration": 0.007158975964251884,
+  "ref_roas": 4.0,
+  "hist_scale": 6.678475061096002,
+  "backend": "numpy",
+  "n_rows": 25000,
+  "split_counts": {
+    "train": 17596,
+    "test": 3706,
+    "val": 3698
+  }
+}

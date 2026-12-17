@@ -1,0 +1,45 @@
+seed: 42
+paths:
+  data_dir: data
+  output_dir: output
+data:
+  n_rows_full: 250000
+  n_rows_fast: 25000
+  split: [0.70, 0.15, 0.15]
+  min_bid_to_win_frac: 0.30
+valuation:
+  embed_dim_max: 16
+  cross_layers: 3
+  cross_rank: 16
+  deep_hidden: [256, 128]
+  dropout: 0.1
+  lr: 0.002
+  weight_decay: 0.00001
+  batch_size: 2048
+  epochs_full: 20
+  epochs_fast: 15
+  patience: 4
+  loss_weights: {ctr: 1.0, ctcvr: 1.0, value: 0.5}
+shading:
+  hidden: [128, 64]
+  lr: 0.003
+  batch_size: 2048
+  epochs_full: 20
+  epochs_fast: 10
+  patience: 4
+  grid_size: 256
+bidding:
+  target_roas: 4.0
+  reserve_floor_cpm: 0.5
+  max_cpm_cap: 60.0
+  alpha: 1.0
+  cvr_scale_cpm: 1000.0
+sla:
+  e2e_ms: 10.0
+  batch_shading_ms: 2.0
+api:
+  host: 127.0.0.1
+  port: 5000
+  max_batch: 5000
+ui:
+  port: 8501

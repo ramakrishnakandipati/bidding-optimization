@@ -1,0 +1,10 @@
+{
+  "censored_nll_model": 1.5042800903320312,
+  "censored_nll_context_free_baseline": 2.090155839920044,
+  "nll_improvement": 0.5858757495880127,
+  "win_prob_ece_at_hist_bid": 0.013508140508702937,
+  "win_prob_auc": 0.945164691763664,
+  "p10_p90_coverage_of_true_price": 0.7595790609821911,
+  "pit_mean": 0.4869065284729004,
+  "mean_predicted_sigma": 0.3582271337509155
+}

@@ -1,0 +1,30 @@
+{
+  "n_impressions": 3706,
+  "target_roas": 4.0,
+  "strategies": {
+    "A_static_segment": {
+      "win_rate": 0.29870480302212626,
+      "total_spend": 5.3883993388751765,
+      "gross_bookings": 37.25745861075608,
+      "realized_roas": 6.91438333865833,
+      "net_surplus": 4.937394358877241,
+      "avg_winning_bid_cpm": 4.8675694118113615
+    },
+    "B_unshaded_dcnv2": {
+      "win_rate": 0.690501888828926,
+      "total_spend": 67.00104966127873,
+      "gross_bookings": 370.02999969082714,
+      "realized_roas": 5.522749293652858,
+      "net_surplus": 25.987304352015137,
+      "avg_winning_bid_cpm": 26.18251256790884
+    },
+    "C_dcnv2_bid_shading": {
+      "win_rate": 0.5232056125202375,
+      "total_spend": 25.76301522040367,
+      "gross_bookings": 309.97957863580694,
+      "realized_roas": 12.03196038910503,
+      "net_surplus": 47.133519501934806,
+      "avg_winning_bid_cpm": 13.286753594844596
+    }
+  }
+}
