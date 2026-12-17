@@ -1,0 +1,46 @@
+{
+  "n_train_mature_installers": 3841,
+  "n_test_mature_installers": 1023,
+  "device": "cuda",
+  "d7": {
+    "r2_raw": 0.42681411042337236,
+    "r2_raw_two_part": 0.23342037739407973,
+    "r2_log1p": 0.10694060973284136,
+    "mae": 2.790858934435021,
+    "payer_auc": 0.9577084059993024
+  },
+  "d30": {
+    "r2_raw": 0.8716181289770112,
+    "r2_raw_two_part": 0.6318509629122173,
+    "r2_log1p": 0.3493125238418624,
+    "mae": 3.3332396417908927,
+    "payer_auc": 0.9634920634920636
+  },
+  "lightgbm_baseline_d30": {
+    "r2_raw": 0.745479346454714
+  },
+  "feature_importance_gain": {
+    "d0_iap_count": 0.4858,
+    "d1_level_reached": 0.0959,
+    "d0_ad_views": 0.0816,
+    "os": 0.054,
+    "publisher_genre": 0.0443,
+    "tutorial_completed": 0.0435,
+    "floor_price_ecpm": 0.0384,
+    "tutorial_duration_sec": 0.0279,
+    "creative_id_code": 0.026,
+    "hour_of_day": 0.0219,
+    "country_tier": 0.0213,
+    "publisher_bundle_id_code": 0.016,
+    "d0_sessions": 0.0142,
+    "d1_retained": 0.0072,
+    "ad_format": 0.0066,
+    "device_tier": 0.0064,
+    "connection_type": 0.0061,
+    "skan_privacy_flag": 0.0028
+  },
+  "meets_r2_target": true,
+  "n_pseudo_labelled": 2551,
+  "pseudo_vs_truth_r2_d30": 0.8426062908003953,
+  "fit_seconds": 5.2
+}

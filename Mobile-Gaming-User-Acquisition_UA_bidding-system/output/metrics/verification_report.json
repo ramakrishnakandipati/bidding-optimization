@@ -1,0 +1,264 @@
+{
+  "passed": true,
+  "n_checks": 21,
+  "n_failed": 0,
+  "checks": [
+    {
+      "check": "GET /health ok",
+      "passed": true,
+      "detail": "device=NVIDIA GeForce RTX 3090 cuda=True graph=True"
+    },
+    {
+      "check": "CUDA serving active",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "POST /v1/bid single schema",
+      "passed": true,
+      "detail": "keys missing: []"
+    },
+    {
+      "check": "pIPM == pCTR*pCTI (ESMM identity, pre-calibration scale)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "shaded bid <= E[V] and >= floor when BID",
+      "passed": true,
+      "detail": "bid=1684.31 EV=9273.19"
+    },
+    {
+      "check": "NO_BID when floor exceeds value",
+      "passed": true,
+      "detail": "E[V]=134.4"
+    },
+    {
+      "check": "pLTV ranks Flagship\u00d74X\u00d7Playable above Budget\u00d7Hyper-Casual",
+      "passed": true,
+      "detail": "122.87 vs 5.42"
+    },
+    {
+      "check": "POST /v1/bid batch (64)",
+      "passed": true,
+      "detail": "batch latency 1.57 ms"
+    },
+    {
+      "check": "validation error -> 422",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "simulate_auction: shaded+PID net profit > static CPI",
+      "passed": true,
+      "detail": "$3,224 vs $-267"
+    },
+    {
+      "check": "simulate_auction: shaded+PID ROAS > unshaded",
+      "passed": true,
+      "detail": "5.11 vs 0.10"
+    },
+    {
+      "check": "simulate_auction: PID respects budget",
+      "passed": true,
+      "detail": "spend $785 / budget $792"
+    },
+    {
+      "check": "POST /v1/calibrate moves multipliers toward drift",
+      "passed": true,
+      "detail": "pipm x1.929 ltv x0.918"
+    },
+    {
+      "check": "live multiplier changes served pIPM",
+      "passed": true,
+      "detail": "0.1132 -> 0.2183"
+    },
+    {
+      "check": "calibrate with explicit MMP cohort",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "inference latency p99 < 15 ms (sequential, n=400)",
+      "passed": true,
+      "detail": "p50=0.80 p95=0.99 p99=1.06 ms"
+    },
+    {
+      "check": "client round-trip p99 < 15 ms",
+      "passed": true,
+      "detail": "p50=1.91 p95=2.35 p99=2.77 ms"
+    },
+    {
+      "check": "concurrent load (8 threads) no errors",
+      "passed": true,
+      "detail": "823 req/s, client p99=19.1 ms, inference p99=9.34 ms"
+    },
+    {
+      "check": "Streamlit UI online",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Playwright: zero console/HTTP/Streamlit errors",
+      "passed": true,
+      "detail": "0 errors []"
+    },
+    {
+      "check": "screenshots captured and non-trivial",
+      "passed": true,
+      "detail": "7 files"
+    }
+  ],
+  "latency": {
+    "sequential_inference_ms": {
+      "n": 400,
+      "mean_ms": 0.8324822498252615,
+      "p50_ms": 0.8046000148169696,
+      "p95_ms": 0.9891099674860016,
+      "p99_ms": 1.063469999935477,
+      "max_ms": 1.2658999767154455
+    },
+    "sequential_roundtrip_ms": {
+      "n": 400,
+      "mean_ms": 1.9853745006548706,
+      "p50_ms": 1.9137500203214586,
+      "p95_ms": 2.350614967872388,
+      "p99_ms": 2.772259977064095,
+      "max_ms": 3.3248999970965087
+    },
+    "concurrent_roundtrip_ms": {
+      "n": 400,
+      "mean_ms": 9.544161249214085,
+      "p50_ms": 9.379499999340624,
+      "p95_ms": 10.311094977078026,
+      "p99_ms": 19.094531012233343,
+      "max_ms": 23.56920001329854
+    },
+    "concurrent_inference_ms": {
+      "n": 400,
+      "mean_ms": 7.855435750971083,
+      "p50_ms": 8.015049999812618,
+      "p95_ms": 8.60718998883385,
+      "p99_ms": 9.335919005679896,
+      "max_ms": 10.025199968367815
+    },
+    "throughput_rps": 823.4329247371412,
+    "sla_ms": 15.0
+  },
+  "example": {
+    "example_bid": {
+      "results": [
+        {
+          "imp_id": null,
+          "pCTR": 0.16026602685451508,
+          "pCTI": 0.788257360458374,
+          "pIPM": 0.11320754885673523,
+          "pPay": 0.9066898226737976,
+          "pLTV_D7": 67.71862030029297,
+          "pLTV_D30": 122.8697738647461,
+          "whale_score": 0.2852770984172821,
+          "expected_value_ecpm": 9273.1904296875,
+          "optimal_shaded_bid_ecpm": 1684.31005859375,
+          "unpaced_shaded_bid_ecpm": 1684.31005859375,
+          "win_probability": 0.9323142170906067,
+          "expected_surplus_ecpm": 7075.22119140625,
+          "bid_decision": "BID",
+          "inference_latency_ms": 1.0196000221185386
+        }
+      ],
+      "batch_size": 1,
+      "target_roas": 1.5,
+      "pacing_lambda": 1.0,
+      "live_multipliers": {
+        "pipm_multiplier": 1.0,
+        "ltv_multiplier": 1.0,
+        "n_updates": 0
+      },
+      "batch_inference_latency_ms": 1.0196000221185386,
+      "server_latency_ms": 1.1662000324577093,
+      "imp_id": null,
+      "pCTR": 0.16026602685451508,
+      "pCTI": 0.788257360458374,
+      "pIPM": 0.11320754885673523,
+      "pPay": 0.9066898226737976,
+      "pLTV_D7": 67.71862030029297,
+      "pLTV_D30": 122.8697738647461,
+      "whale_score": 0.2852770984172821,
+      "expected_value_ecpm": 9273.1904296875,
+      "optimal_shaded_bid_ecpm": 1684.31005859375,
+      "unpaced_shaded_bid_ecpm": 1684.31005859375,
+      "win_probability": 0.9323142170906067,
+      "expected_surplus_ecpm": 7075.22119140625,
+      "bid_decision": "BID",
+      "inference_latency_ms": 1.0196000221185386
+    },
+    "simulate": {
+      "budget": 792.4009277343749,
+      "results": {
+        "naive_cpi": {
+          "strategy": "naive_cpi",
+          "spend": 792.354736328125,
+          "revenue_d30": 525.5579833984375,
+          "net_profit": -266.7967529296875,
+          "roas_d30": 0.6632862268659384,
+          "win_rate": 0.24383603036403656,
+          "wins": 4836,
+          "installs": 220.0,
+          "cpi": 3.6016124378551138,
+          "whale_capture_rate": 0.09090909361839294,
+          "n_impressions": 20000
+        },
+        "unshaded_value": {
+          "strategy": "unshaded_value",
+          "spend": 792.1001586914062,
+          "revenue_d30": 77.18290710449219,
+          "net_profit": -714.9172515869141,
+          "roas_d30": 0.09744084287522763,
+          "win_rate": 0.21117104589939117,
+          "wins": 4189,
+          "installs": 195.0,
+          "cpi": 4.062052095853366,
+          "whale_capture_rate": 0.0,
+          "n_impressions": 20000
+        },
+        "shaded_pid": {
+          "strategy": "shaded_pid",
+          "spend": 784.998779296875,
+          "revenue_d30": 4008.9501953125,
+          "net_profit": 3223.951416015625,
+          "roas_d30": 5.106950865456536,
+          "win_rate": 0.7555749416351318,
+          "wins": 14705,
+          "installs": 685.0,
+          "cpi": 1.1459836194114963,
+          "whale_capture_rate": 0.3636363744735718,
+          "n_impressions": 20000,
+          "mean_lambda": 0.82050240301768
+        },
+        "shaded_unpaced": {
+          "strategy": "shaded_unpaced",
+          "spend": 792.3148193359375,
+          "revenue_d30": 1404.0919189453125,
+          "net_profit": 611.777099609375,
+          "roas_d30": 1.7721389082714918,
+          "win_rate": 0.6447043418884277,
+          "wins": 12789,
+          "installs": 625.0,
+          "cpi": 1.2677037109375,
+          "whale_capture_rate": 0.1818181872367859,
+          "n_impressions": 20000
+        }
+      }
+    }
+  },
+  "screenshots": [
+    "flask_swagger_ui.png",
+    "flask_health.png",
+    "tab1_bid_inspector.png",
+    "tab2_cohort_explorer.png",
+    "tab3_auction_simulator.png",
+    "tab4_distillation_diagnostics.png",
+    "tab5_api_latency_monitor.png"
+  ],
+  "ts": "2026-12-17T14:50:24"
+}

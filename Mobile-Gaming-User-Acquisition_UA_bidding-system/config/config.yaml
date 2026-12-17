@@ -1,0 +1,77 @@
+seed: 42
+cuda:
+  enabled: true
+  amp: true            # torch.amp mixed precision for training / inference
+  compile: auto        # auto = try torch.compile, fall back to eager on failure
+  xgb_device: cuda
+data:
+  n_impressions: 150000
+  n_publishers: 800
+  n_creatives: 300
+  n_fresh_creatives: 60      # creatives launched only in the recent window (drift)
+  horizon_days: 90
+  mature_cutoff_day: 60      # event_day < cutoff -> D30 LTV matured (true label); else pseudo-label
+  fresh_creative_start_day: 58
+  val_frac: 0.10
+  test_frac: 0.20
+  target_ctr: 0.10
+  target_cti: 0.45
+  whale_rate: 0.012          # share of installers that are whales (~1%)
+  minnow_rate: 0.05
+  clearing_kappa: 0.50       # market median clearing eCPM as fraction of median impression value
+  clearing_beta: 0.55        # how much the market prices in true impression value
+  clearing_sigma: 0.45
+teacher:
+  n_estimators: 300
+  max_depth: 3
+  learning_rate: 0.05
+  reg_lambda: 5.0
+  subsample: 0.85
+  colsample_bytree: 0.85
+  min_r2: 0.70
+  pseudo_weight: 0.7
+student:
+  emb_dim: 16
+  cross_layers: 3
+  deep_dims: [256, 128]
+  expert_dim: 128
+  n_shared_experts: 2
+  n_task_experts: 2
+  epochs: 10
+  batch_size: 4096
+  lr: 0.001
+  weight_decay: 0.001
+  dropout: 0.2
+  id_dropout: 0.05
+  ema_decay: 0.97
+  w_ctr: 1.0
+  w_ipm: 1.0
+  w_zilln: 0.35
+  w_iaa: 1.0
+  ablation_no_distill: true
+  ablation_seeds: 3
+shader:
+  epochs: 15
+  batch_size: 4096
+  lr: 0.003
+  hidden: 128
+  emb_dim: 8
+  grid_points: 128
+auction:
+  target_roas: 1.5
+  budget_fraction: 0.15
+  n_chunks: 96
+  whale_ltv_threshold: 100.0
+pid:
+  kp: 0.9
+  ki: 0.25
+  kd: 0.05
+  lam_min: 0.3
+  lam_max: 1.6
+  integral_clamp: 2.0
+api:
+  host: 127.0.0.1
+  port: 5081
+  latency_sla_ms: 15.0
+ui:
+  port: 8509
