@@ -1,0 +1,256 @@
+{
+ "sim_budget": 791.333349609375,
+ "sim_results": {
+  "naive_cpi": {
+   "strategy": "naive_cpi",
+   "spend": 791.1238403320312,
+   "revenue_d30": 508.3858337402344,
+   "net_profit": -282.7380065917969,
+   "roas_d30": 0.642612202821327,
+   "win_rate": 0.24415205419063568,
+   "wins": 4843,
+   "installs": 211.0,
+   "cpi": 3.749402086881665,
+   "whale_capture_rate": 0.0833333358168602,
+   "n_impressions": 20000
+  },
+  "unshaded_value": {
+   "strategy": "unshaded_value",
+   "spend": 791.2374877929688,
+   "revenue_d30": 521.098876953125,
+   "net_profit": -270.13861083984375,
+   "roas_d30": 0.6585871941010373,
+   "win_rate": 0.22324128448963165,
+   "wins": 4430,
+   "installs": 195.0,
+   "cpi": 4.057628142528045,
+   "whale_capture_rate": 0.0833333358168602,
+   "n_impressions": 20000
+  },
+  "shaded_pid": {
+   "strategy": "shaded_pid",
+   "spend": 786.3502197265625,
+   "revenue_d30": 4071.98583984375,
+   "net_profit": 3285.6356201171875,
+   "roas_d30": 5.1783362396206885,
+   "win_rate": 0.7544599175453186,
+   "wins": 14675,
+   "installs": 715.0,
+   "cpi": 1.0997905171000875,
+   "whale_capture_rate": 0.3333333432674408,
+   "n_impressions": 20000,
+   "mean_lambda": 0.8210821041325963
+  },
+  "shaded_unpaced": {
+   "strategy": "shaded_unpaced",
+   "spend": 791.106689453125,
+   "revenue_d30": 1907.623046875,
+   "net_profit": 1116.516357421875,
+   "roas_d30": 2.411334744487749,
+   "win_rate": 0.6457367539405823,
+   "wins": 12814,
+   "installs": 629.0,
+   "cpi": 1.257721286888911,
+   "whale_capture_rate": 0.25,
+   "n_impressions": 20000
+  }
+ },
+ "A": {
+  "impression": {
+   "publisher_bundle_id": "com.studio0042",
+   "publisher_genre": "4X Strategy",
+   "ad_format": "Playable",
+   "creative_id": "cr_017",
+   "device_tier": "Flagship GPU",
+   "os": "iOS",
+   "skan_privacy_flag": 1,
+   "connection_type": "Wi-Fi",
+   "hour_of_day": 20,
+   "country_tier": 1,
+   "floor_price_ecpm": 6.0
+  },
+  "lambda": 0.6632080099892977,
+  "trace": {
+   "stage2_student": {
+    "pCTR": 0.11377638578414917,
+    "pCTI": 0.640186071395874,
+    "pIPM_raw": 0.07283806055784225,
+    "p_pay_D30_raw": 0.5264797210693359,
+    "cond_spend_mean_D30": 100.13990783691406,
+    "pIAA_D30": 0.26031336188316345,
+    "p_pay_D7_raw": 0.4723336100578308,
+    "whale_score": 0.1280370056629181
+   },
+   "stage3_calibration": {
+    "pIPM_calibrated": 0.05730659142136574,
+    "p_pay_D30_calibrated": 0.76181960105896,
+    "pLTV_D30_before": 76.54885864257812,
+    "pLTV_D30_calibrated": 56.53837203979492,
+    "live_pipm_multiplier": 1.0,
+    "live_ltv_multiplier": 1.0
+   },
+   "stage4_shading": {
+    "expected_value_ecpm": 2160.014404296875,
+    "floor_ecpm": 6.0,
+    "clearing_median_ecpm": 686.2554931640625,
+    "clearing_sigma": 0.6764971613883972,
+    "shaded_bid_ecpm": 938.8408813476562,
+    "win_prob_at_shaded": 0.6784119606018066,
+    "expected_surplus_ecpm": 828.458740234375,
+    "unshaded_win_prob": 0.9549563527107239,
+    "unshaded_surplus_ecpm": 0.0
+   },
+   "stage5_pacing": {
+    "pacing_lambda": 0.6632080099892977,
+    "final_bid_ecpm": 622.6467895507812,
+    "final_win_probability": 0.44283488392829895,
+    "decision": "BID"
+   }
+  },
+  "bid": {
+   "results": [
+    {
+     "imp_id": null,
+     "pCTR": 0.11377638578414917,
+     "pCTI": 0.640186071395874,
+     "pIPM": 0.05730659142136574,
+     "pPay": 0.76181960105896,
+     "pLTV_D7": 32.43610763549805,
+     "pLTV_D30": 56.53837203979492,
+     "whale_score": 0.1280370056629181,
+     "expected_value_ecpm": 2160.014404296875,
+     "optimal_shaded_bid_ecpm": 622.6467895507812,
+     "unpaced_shaded_bid_ecpm": 938.8408813476562,
+     "win_probability": 0.44283488392829895,
+     "expected_surplus_ecpm": 680.800048828125,
+     "bid_decision": "BID",
+     "inference_latency_ms": 1.2144999927841127
+    }
+   ],
+   "batch_size": 1,
+   "target_roas": 1.5,
+   "pacing_lambda": 0.6632080099892977,
+   "live_multipliers": {
+    "pipm_multiplier": 1.0,
+    "ltv_multiplier": 1.0,
+    "n_updates": 0
+   },
+   "batch_inference_latency_ms": 1.2144999927841127,
+   "server_latency_ms": 1.3356999843381345,
+   "imp_id": null,
+   "pCTR": 0.11377638578414917,
+   "pCTI": 0.640186071395874,
+   "pIPM": 0.05730659142136574,
+   "pPay": 0.76181960105896,
+   "pLTV_D7": 32.43610763549805,
+   "pLTV_D30": 56.53837203979492,
+   "whale_score": 0.1280370056629181,
+   "expected_value_ecpm": 2160.014404296875,
+   "optimal_shaded_bid_ecpm": 622.6467895507812,
+   "unpaced_shaded_bid_ecpm": 938.8408813476562,
+   "win_probability": 0.44283488392829895,
+   "expected_surplus_ecpm": 680.800048828125,
+   "bid_decision": "BID",
+   "inference_latency_ms": 1.2144999927841127
+  }
+ },
+ "B": {
+  "impression": {
+   "publisher_bundle_id": "com.studio0310",
+   "publisher_genre": "Hyper-Casual",
+   "ad_format": "Interstitial",
+   "creative_id": "cr_101",
+   "device_tier": "Budget",
+   "os": "Android",
+   "skan_privacy_flag": 0,
+   "connection_type": "4G",
+   "hour_of_day": 4,
+   "country_tier": 3,
+   "floor_price_ecpm": 3.0
+  },
+  "lambda": 1.005420901609632,
+  "trace": {
+   "stage2_student": {
+    "pCTR": 0.060086652636528015,
+    "pCTI": 0.34809091687202454,
+    "pIPM_raw": 0.020915618166327477,
+    "p_pay_D30_raw": 0.02843603305518627,
+    "cond_spend_mean_D30": 31.4564151763916,
+    "pIAA_D30": 0.22266851365566254,
+    "p_pay_D7_raw": 0.020685460418462753,
+    "whale_score": 0.0014621855225414038
+   },
+   "stage3_calibration": {
+    "pIPM_calibrated": 0.028966709971427917,
+    "p_pay_D30_calibrated": 0.035819925367832184,
+    "pLTV_D30_before": 1.3494349718093872,
+    "pLTV_D30_calibrated": 5.031824111938477,
+    "live_pipm_multiplier": 1.0,
+    "live_ltv_multiplier": 1.0
+   },
+   "stage4_shading": {
+    "expected_value_ecpm": 97.17027282714844,
+    "floor_ecpm": 3.0,
+    "clearing_median_ecpm": 6.662430763244629,
+    "clearing_sigma": 0.45215022563934326,
+    "shaded_bid_ecpm": 14.863971710205078,
+    "win_prob_at_shaded": 0.962030827999115,
+    "expected_surplus_ecpm": 79.18120574951172,
+    "unshaded_win_prob": 1.0,
+    "unshaded_surplus_ecpm": 0.0
+   },
+   "stage5_pacing": {
+    "pacing_lambda": 1.005420901609632,
+    "final_bid_ecpm": 14.944548606872559,
+    "final_win_probability": 0.9630079865455627,
+    "decision": "BID"
+   }
+  },
+  "bid": {
+   "results": [
+    {
+     "imp_id": null,
+     "pCTR": 0.060086652636528015,
+     "pCTI": 0.34809091687202454,
+     "pIPM": 0.028966709971427917,
+     "pPay": 0.035819925367832184,
+     "pLTV_D7": 2.1062769889831543,
+     "pLTV_D30": 5.031824111938477,
+     "whale_score": 0.0014621855225414038,
+     "expected_value_ecpm": 97.1702651977539,
+     "optimal_shaded_bid_ecpm": 14.944547653198242,
+     "unpaced_shaded_bid_ecpm": 14.863970756530762,
+     "win_probability": 0.9630079865455627,
+     "expected_surplus_ecpm": 79.18402099609375,
+     "bid_decision": "BID",
+     "inference_latency_ms": 1.2639000196941197
+    }
+   ],
+   "batch_size": 1,
+   "target_roas": 1.5,
+   "pacing_lambda": 1.005420901609632,
+   "live_multipliers": {
+    "pipm_multiplier": 1.0,
+    "ltv_multiplier": 1.0,
+    "n_updates": 0
+   },
+   "batch_inference_latency_ms": 1.2639000196941197,
+   "server_latency_ms": 1.3928000116720796,
+   "imp_id": null,
+   "pCTR": 0.060086652636528015,
+   "pCTI": 0.34809091687202454,
+   "pIPM": 0.028966709971427917,
+   "pPay": 0.035819925367832184,
+   "pLTV_D7": 2.1062769889831543,
+   "pLTV_D30": 5.031824111938477,
+   "whale_score": 0.0014621855225414038,
+   "expected_value_ecpm": 97.1702651977539,
+   "optimal_shaded_bid_ecpm": 14.944547653198242,
+   "unpaced_shaded_bid_ecpm": 14.863970756530762,
+   "win_probability": 0.9630079865455627,
+   "expected_surplus_ecpm": 79.18402099609375,
+   "bid_decision": "BID",
+   "inference_latency_ms": 1.2639000196941197
+  }
+ }
+}
