@@ -37,7 +37,7 @@ flowchart LR
 | `src/bidding/circuit_breaker.py` | Rolling OE per publisher/SSP → penalty or hard throttle |
 | `src/training/train_pipeline.py`, `plots.py` | Training, evaluation, ablation, audits, plots |
 | `src/api/flask_app.py` | Flask + Flasgger (`/apidocs`) |
-| `src/ui/streamlit_app.py` | 5-tab dashboard |
+| `src/ui/streamlit_app.py` | 6-tab dashboard (5 specified tabs + End-to-End Flow) |
 | `scripts/` , `run_all.py` | End-to-end run + Playwright verification |
 
 ## Mathematical formulation
@@ -90,7 +90,7 @@ curl -s -X POST localhost:5000/api/v1/bid/batch -H 'Content-Type: application/js
 curl -s -X POST localhost:5000/api/v1/simulation/auction-replay -H 'Content-Type: application/json' -d '{"n_impressions":20000,"seed":7}'
 curl -s localhost:5000/api/v1/governance/audit
 ```
-Also: `GET /api/v1/model/metrics`, `GET /api/v1/circuit-breaker`, `POST /api/v1/circuit-breaker/inject|reset`.
+Also: `POST /api/v1/trace` (stage-by-stage explanation of one decision, optional what-if `simulate_oe`), `GET /api/v1/model/metrics`, `GET /api/v1/circuit-breaker`, `POST /api/v1/circuit-breaker/inject|reset`.
 A `/api/v1/bid` response carries `pCTR, pCVR, pApproval, expected_bounty, gross_ev_cpm, optimal_shaded_bid_cpm, final_paced_bid_cpm,
 win_probability, bid_decision, inference_latency_ms` (see `output/logs/sample_bid_response.json`).
 
@@ -133,6 +133,44 @@ Isotonic calibration helped only pCTR (cross-fit on validation); pCVR/pApproval 
 Naive CPA puts ~25 % of its spend into subprime, which produces nearly no approvals. The replay is small (tens of approvals), so treat the
 magnitude as illustrative. **ECOA:** feature exclusion PASS; AIR Cohort_B 0.93 / Cohort_C 0.92 (≥ 0.80) → compliant on this synthetic audit.
 
+## End-to-end flow (Streamlit tab 6)
+
+Every bid passes nine stages; tab 6 (`POST /api/v1/trace`) draws the flow for real requests and shows, next to each stage's output,
+the **held-out metric that validates that stage**. Four scenario flows, two examples each:
+
+| Stage | What happens | Held-out metric shown beside it |
+|---|---|---|
+| 1 Request / features | encode 9 categorical + 5 continuous inputs; protected attributes never enter | protected columns leaked: none · width 14 = schema 14 · PASS |
+| 2 ESMM DCNv2+PLE | pCTR, pCVR\|click, pApproval\|app, E[bounty] | ROC-AUC 0.619 / 0.628 / 0.722 (XGBoost 0.639 / 0.631 / 0.685) |
+| 3 Isotonic calibration | per-head isotonic map (only where cross-fit helps) | ECE raw→final: pCTR 0.0025→0.0027 (isotonic), pCVR 0.0387 (raw), pApproval 0.0586 (raw) |
+| 4 Valuation | `V_imp = pCTR·pCVR·pApproval·bounty` | approved/impression ROC-AUC 0.785 (XGBoost 0.757) · bounty MAE $134 |
+| 5 Clearing-price model | LogNormal(μ, σ) from the censored survival net | test NLL 2.645 vs 3.501 global · win AUC 0.897 · win rate pred/obs 0.562/0.561 |
+| 6 Surplus shading | `b* = argmax (V−b)·F(b)` on a 256-point GPU grid | replay win rate 66 % · cost/application $46 (naive $83) |
+| 7 PID pacing | `b*/(1+λ)` | replay spend $2,629 of $2,901 budget · λ −0.25…−0.01 |
+| 8 Circuit breaker | OE penalty < 0.65, throttle < 0.40 | seeded OE: Personal_Finance 1.11, Travel_Rewards 0.99 |
+| 9 Decision | `BID` / `DROP_UNPROFITABLE` / `THROTTLED_CIRCUIT_BREAKER` | replay eCAC $125 vs $363 naive · ECOA min AIR 0.92 · warm latency 1.1 ms |
+
+| Flow | Example | pApproval | EV (CPM) | median clearing | b\* | λ | breaker | final bid | decision |
+|---|---|---|---|---|---|---|---|---|---|
+| **A** prime → profitable BID | A1 Travel_Rewards, prime liquidity | 64.6 % | $984.0 | $238 | $370.5 | 0 | OK | $370.5 | BID |
+| | A2 Personal_Finance, high intent | 50.7 % | $779.1 | $178 | $281.1 | 0 | OK | $281.1 | BID |
+| **B** subprime CPA trap | B1 intent 0.95, low liquidity | 0.0 % | $0.2 | $186 | $0.0 | 0 | OK | $0 | DROP_UNPROFITABLE |
+| | B2 clean-room match, medium liquidity | 0.8 % | $9.8 | $194 | $9.3 | 0 | OK | $0 | DROP_UNPROFITABLE |
+| **C** supply-quality breaker | C1 Personal_Finance, OE 0.55 | 49.8 % | $746.2 | $222 | $324.8 | 0 | PENALTY ×0.85 | $274.9 | BID (shaded further) |
+| | C2 Travel_Rewards, OE 0.30 | 56.8 % | $851.8 | $231 | $344.1 | 0 | THROTTLE | $0 | THROTTLED_CIRCUIT_BREAKER |
+| **D** pacing pressure | D1 Travel_Rewards, λ = +1.0 | 57.7 % | $778.8 | $252 | $357.3 | +1.0 | OK | $178.7 | BID |
+| | D2 Personal_Finance, λ = −0.2 | 45.3 % | $633.3 | $210 | $295.5 | −0.2 | OK | $369.4 | BID |
+
+**Overall (held-out replay, same $2,901 budget):** eCAC $125 vs $363 · approved cards 21 vs 8 · net issuer surplus $4,571 vs $99 ·
+spend $2,629 vs $2,901 · min AIR 0.92 · warm latency 1.1 ms (< 15 ms SLA). In B2 the subprime click/application propensity is high
+(pCTR 2.6 %, pCVR 24.6 %) but pApproval is 0.8 %, so expected value is $9.8 CPM against a $194 median market price: the shader finds no
+profitable bid. Flow C's what-if OE does not touch the live breaker; the live monitor is in tab 4.
+
+![flow A](output/screenshots/tab6_flow_A.png)
+![flow B](output/screenshots/tab6_flow_B.png)
+![flow C](output/screenshots/tab6_flow_C.png)
+![flow D](output/screenshots/tab6_flow_D.png)
+
 ### Plots (`output/plots/`)
 `cpa_trap_funnel.png` · `calibration_curves.png` · `model_comparison.png` · `bid_shading_curves.png` · `replay_comparison.png` · `pid_pacing.png` ·
 `oe_ratio.png` · `ecoa_air.png` · `delayed_feedback_ablation.png` · `training_curves.png`
@@ -147,6 +185,7 @@ magnitude as illustrative. **ECOA:** feature exclusion PASS; AIR Cohort_B 0.93 /
 ![tab3](output/screenshots/tab3_model_diagnostics.png)
 ![tab4](output/screenshots/tab4_circuit_breaker.png)
 ![tab5](output/screenshots/tab5_fair_lending_ecoa.png)
+![tab6](output/screenshots/tab6_end_to_end_flow.png)
 
 ## Caveats
 * Data is synthetic; labels are drawn for every impression (full-information), the auction log is then censored for training.

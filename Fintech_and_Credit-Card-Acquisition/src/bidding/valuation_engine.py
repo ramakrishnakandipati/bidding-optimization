@@ -130,7 +130,8 @@ class FintechBiddingEngine:
         p_apr = self.calibrators.apply("approval", p["p_approval"]).clamp(1e-4, 1)
         mu, sigma = shader(c, x)
         ev = 1000.0 * p_ctr * p_cvr * p_apr * p["bounty"]          # gross V_imp expressed per 1000 impressions (CPM)
-        return {"p_ctr": p_ctr, "p_cvr": p_cvr, "p_approval": p_apr, "bounty": p["bounty"], "ev_cpm": ev, "mu": mu, "sigma": sigma}
+        return {"p_ctr": p_ctr, "p_cvr": p_cvr, "p_approval": p_apr, "bounty": p["bounty"], "ev_cpm": ev, "mu": mu, "sigma": sigma,
+                "raw_ctr": p["p_ctr"], "raw_cvr": p["p_cvr"], "raw_approval": p["p_approval"]}
 
     def shade(self, s: dict[str, torch.Tensor]) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         G = int(self.bcfg["grid_points"])
@@ -184,6 +185,43 @@ class FintechBiddingEngine:
                 rec["curves"] = self.curve(float(host["ev_cpm"][i]), float(host["mu"][i]), float(host["sigma"][i]))
             out.append(rec)
         return out
+
+    def trace(self, record: dict, lam: float | None = None, simulate_oe: float | None = None) -> dict[str, Any]:
+        """Stage-by-stage explanation of one bid decision (features -> heads -> calibration -> EV -> clearing price ->
+        shading -> PID -> breaker -> decision). `simulate_oe` evaluates the breaker what-if without mutating its state."""
+        from ..data.features import CAT_COLS, CONT_COLS
+        t0 = time.perf_counter_ns()
+        cat, cont = encode_records([record])
+        s = self.score(cat, cont, self.fast_device)
+        h = {k: float(v[0]) for k, v in s.items()}
+        lam_v = float(self.lam if lam is None else lam)
+        pub, ssp = record["publisher_category"], record["ssp_id"]
+        if simulate_oe is not None:
+            st, mult = self.breaker._classify(simulate_oe)
+            status = {"status": st, "multiplier": mult, "oe_ratio": simulate_oe, "simulated": True}
+        else:
+            status = {**self.breaker.status(pub, ssp), "simulated": False}
+        d = self.decide(s, lam_v, np.array([status["multiplier"]], np.float32), np.array([status["status"] == "THROTTLE"]))
+        paced = min(h["ev_cpm"], d["b_star"][0] / (1 + lam_v))
+        post_breaker = paced * status["multiplier"]
+        lat = (time.perf_counter_ns() - t0) / 1e6
+        wp = lambda b: float(lognormal_cdf(torch.tensor(b), torch.tensor(h["mu"]), torch.tensor(h["sigma"])))  # noqa: E731
+        return {
+            "features": {"categorical": {c: record[c] for c in CAT_COLS}, "continuous": {c: record[c] for c in CONT_COLS if c in record},
+                         "encoded_width": int(cat.shape[1] + cont.shape[1]), "protected_attributes_used": False},
+            "heads_raw": {"pCTR": h["raw_ctr"], "pCVR": h["raw_cvr"], "pApproval": h["raw_approval"], "bounty_usd": h["bounty"]},
+            "heads_calibrated": {"pCTR": h["p_ctr"], "pCVR": h["p_cvr"], "pApproval": h["p_approval"], "bounty_usd": h["bounty"]},
+            "valuation": {"p_click_app_approve": h["p_ctr"] * h["p_cvr"] * h["p_approval"], "value_per_impression_usd": h["ev_cpm"] / 1000,
+                          "gross_ev_cpm": h["ev_cpm"]},
+            "clearing_price": {"mu": h["mu"], "sigma": h["sigma"], "median_cpm": float(np.exp(h["mu"])),
+                               "p90_cpm": float(np.exp(h["mu"] + 1.2816 * h["sigma"]))},
+            "shading": {"b_star_cpm": float(d["b_star"][0]), "win_prob_at_b_star": float(d["win_prob_star"][0]),
+                        "expected_surplus_cpm": float(d["surplus_star"][0]), "shading_discount_pct": 100 * (1 - float(d["b_star"][0]) / max(h["ev_cpm"], 1e-9))},
+            "pacing": {"lambda": lam_v, "paced_bid_cpm": float(paced), "win_prob": wp(paced) if paced > 0 else 0.0},
+            "breaker": {**status, "bid_after_breaker_cpm": float(post_breaker)},
+            "decision": {"bid_decision": DECISIONS[int(d["code"][0])], "final_bid_cpm": float(d["final_bid"][0]), "win_probability": float(d["win_prob"][0]),
+                         "expected_surplus_cpm": float(d["exp_surplus"][0]), "min_surplus_cpm": self.bcfg["min_surplus_cpm"]},
+            "curves": self.curve(h["ev_cpm"], h["mu"], h["sigma"]), "latency_ms": round(lat, 3), "device": str(self.fast_device)}
 
     def curve(self, ev_cpm: float, mu: float, sigma: float, points: int = 120) -> dict[str, list[float]]:
         """Clearing-price CDF and surplus curve (for the UI), computed on the engine device."""

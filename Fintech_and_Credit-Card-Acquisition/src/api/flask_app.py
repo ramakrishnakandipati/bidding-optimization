@@ -47,10 +47,14 @@ class BidRequest(BaseModel):
     include_curves: bool = False
 
     def record(self) -> dict[str, Any]:
-        d = self.model_dump(exclude={"pacing_multiplier", "include_curves"})
+        d = self.model_dump(exclude={"pacing_multiplier", "include_curves", "simulate_oe"})
         if d["historical_publisher_approval_index"] is None:
             d["historical_publisher_approval_index"] = PUBLISHER_PRIOR[d["publisher_category"]]
         return d
+
+
+class TraceRequest(BidRequest):
+    simulate_oe: float | None = Field(None, ge=0, le=3, description="What-if observed/expected ratio for the circuit breaker (no state change)")
 
 
 class BatchRequest(BaseModel):
@@ -192,6 +196,28 @@ def create_app(engine: FintechBiddingEngine | None = None, warm: bool = True) ->
         append_jsonl(LOG_DIR / "api_telemetry.jsonl", {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "route": "/api/v1/bid",
                                                        "decision": r["bid_decision"], "inference_ms": r["inference_latency_ms"], "server_us": r["server_latency_us"]})
         return jsonify(r)
+
+    @app.post("/api/v1/trace")
+    def trace():
+        """Stage-by-stage trace of one bid decision (features -> heads -> calibration -> EV -> clearing price -> shading -> PID -> breaker -> decision).
+        ---
+        tags: [serving]
+        parameters:
+          - in: body
+            name: body
+            required: true
+            schema:
+              type: object
+              required: [publisher_category]
+              properties:
+                publisher_category: {type: string, example: Travel_Rewards}
+                pacing_multiplier: {type: number}
+                simulate_oe: {type: number, description: what-if circuit-breaker OE ratio}
+        responses:
+          200: {description: Per-stage outputs}
+        """
+        req = TraceRequest(**request.get_json(force=True))
+        return jsonify(eng().trace(req.record(), req.pacing_multiplier, req.simulate_oe))
 
     @app.post("/api/v1/bid/batch")
     def bid_batch():

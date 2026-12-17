@@ -20,7 +20,8 @@ TABS = [("1 · Live Bid Simulator", "Live RTB bid request", "tab1_live_bid_simul
         ("2 · Adverse Selection Replay", "Naive CPA bidder", "tab2_adverse_selection_replay.png"),
         ("3 · Model Diagnostics", "Reliability", "tab3_model_diagnostics.png"),
         ("4 · Supply Quality & Circuit Breaker", "Supply quality", "tab4_circuit_breaker.png"),
-        ("5 · Fair Lending (ECOA)", "Feature exclusion", "tab5_fair_lending_ecoa.png")]
+        ("5 · Fair Lending (ECOA)", "Feature exclusion", "tab5_fair_lending_ecoa.png"),
+        ("6 · End-to-End Flow", "Overall system metrics", "tab6_end_to_end_flow.png")]
 
 
 def wait_http(url: str, timeout: float = 120) -> bool:
@@ -93,6 +94,7 @@ def main() -> int:
         up.goto(a.ui, wait_until="domcontentloaded")
         up.get_by_role("tab").first.wait_for(timeout=90000)
         for name, marker, fn in TABS:
+            up.set_viewport_size({"width": 1700, "height": 3600 if fn.startswith("tab6") else 2300})
             up.get_by_role("tab", name=name).click()
             try:
                 up.get_by_text(marker).first.wait_for(timeout=60000)
@@ -109,8 +111,18 @@ def main() -> int:
                 up.wait_for_timeout(1500)
                 up.get_by_role("button", name="Inject bot").click()
                 up.wait_for_timeout(3000)
+            if fn.startswith("tab6"):                       # capture every flow scenario for the docs
+                for flow, label in (("A", "Prime impression"), ("B", "Subprime CPA trap"), ("C", "Supply-quality breaker"), ("D", "pacing pressure")):
+                    up.locator("label", has_text=label).first.click()
+                    up.wait_for_timeout(3000)
+                    up.screenshot(path=str(SHOTS / f"tab6_flow_{flow}.png"), full_page=True)
+                up.locator("label", has_text="Prime impression").first.click()
+                up.wait_for_timeout(2500)
             exc_ = up.locator("[data-testid='stException']").count()
             up.screenshot(path=str(SHOTS / fn), full_page=True)
+            if fn.startswith("tab4"):                       # leave the live breaker clean for the following tabs
+                up.get_by_role("button", name="Reset breaker").click()
+                up.wait_for_timeout(1500)
             check(f"Streamlit tab '{name}' renders", ok and exc_ == 0, f"exceptions={exc_}")
         # restore breaker for subsequent runs
         up.get_by_role("tab", name=TABS[3][0]).click()

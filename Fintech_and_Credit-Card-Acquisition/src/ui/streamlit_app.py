@@ -102,6 +102,13 @@ def cb_rows(action: str = "status", **kw) -> tuple[list[dict], str]:
     return e.breaker.snapshot(), "engine"
 
 
+def trace(p: dict) -> dict:
+    j, _ = api("POST", "/api/v1/trace", p, 10)
+    if j is not None:
+        return j
+    return local_engine().trace(_record({k: v for k, v in p.items() if k != "simulate_oe"}), p.get("pacing_multiplier"), p.get("simulate_oe"))
+
+
 def badge(text: str, cls: str) -> str:
     return f'<span class="badge {cls}">{text}</span>'
 
@@ -118,7 +125,7 @@ else:
     from src.utils.gpu_utils import device_info
     c2.markdown(f"**Device** {device_info().get('name')}")
 
-tabs = st.tabs(["1 · Live Bid Simulator", "2 · Adverse Selection Replay", "3 · Model Diagnostics", "4 · Supply Quality & Circuit Breaker", "5 · Fair Lending (ECOA)"])
+tabs = st.tabs(["1 · Live Bid Simulator", "2 · Adverse Selection Replay", "3 · Model Diagnostics", "4 · Supply Quality & Circuit Breaker", "5 · Fair Lending (ECOA)", "6 · End-to-End Flow"])
 
 # ----------------------------------------------------------------------------- tab 1
 with tabs[0]:
@@ -336,3 +343,131 @@ with tabs[4]:
         if au:
             st.markdown("##### Calibration summary")
             st.json(au["calibration"])
+
+# ----------------------------------------------------------------------------- tab 6
+BASE = {"ssp_id": "ssp_alpha", "ad_slot_position": "above_fold", "device_tier": "high", "os_type": "ios", "hour_of_day": 20, "is_weekend": 0,
+        "clean_room_match_flag": 1, "in_market_travel_propensity": 0.5, "estimated_liquidity_bucket": "high", "content_credit_intent_score": 0.7}
+FLOWS: dict[str, dict] = {
+    "A · Prime impression → profitable BID": {
+        "story": "High-intent, clean-room-matched inventory on a rewards / personal-finance publisher: every stage agrees and the bidder shades below value.",
+        "examples": [("A1 Travel_Rewards · prime liquidity", {**BASE, "publisher_category": "Travel_Rewards", "estimated_liquidity_bucket": "prime", "content_credit_intent_score": 0.8, "in_market_travel_propensity": 0.8}),
+                     ("A2 Personal_Finance · high intent", {**BASE, "publisher_category": "Personal_Finance", "ssp_id": "ssp_beta", "content_credit_intent_score": 0.85, "device_tier": "mid", "os_type": "android"})]},
+    "B · Subprime CPA trap → DROP_UNPROFITABLE": {
+        "story": "Huge click and application propensity but ≈0 approval: a CPA bidder would pay up, the approval-aware valuation collapses to cents of EV.",
+        "examples": [("B1 Subprime · intent 0.95, low liquidity", {**BASE, "publisher_category": "Cash_Advance_Subprime", "ssp_id": "ssp_zeta", "content_credit_intent_score": 0.95, "estimated_liquidity_bucket": "low", "clean_room_match_flag": 0, "ad_slot_position": "interstitial"}),
+                     ("B2 Subprime · clean-room match, medium liquidity", {**BASE, "publisher_category": "Cash_Advance_Subprime", "ssp_id": "ssp_epsilon", "content_credit_intent_score": 0.8, "estimated_liquidity_bucket": "medium", "device_tier": "low"})]},
+    "C · Supply-quality breaker → PENALTY / THROTTLE": {
+        "story": "Same kind of good traffic, but the publisher/SSP's observed-to-expected approval ratio has collapsed (what-if OE, no live state change).",
+        "examples": [("C1 Personal_Finance · OE 0.55 (penalty band)", {**BASE, "publisher_category": "Personal_Finance", "content_credit_intent_score": 0.75, "simulate_oe": 0.55}),
+                     ("C2 Travel_Rewards · OE 0.30 (hard throttle)", {**BASE, "publisher_category": "Travel_Rewards", "ssp_id": "ssp_beta", "simulate_oe": 0.30})]},
+    "D · Budget / eCAC pacing pressure (λ)": {
+        "story": "Same kind of valuation, different PID state: overspending raises λ (bid down), under-delivery lowers it (bid up toward b*).",
+        "examples": [("D1 Travel_Rewards · λ = +1.0 (overspending)", {**BASE, "publisher_category": "Travel_Rewards", "pacing_multiplier": 1.0, "content_credit_intent_score": 0.8}),
+                     ("D2 Personal_Finance · λ = −0.2 (under-delivering)", {**BASE, "publisher_category": "Personal_Finance", "ssp_id": "ssp_beta", "pacing_multiplier": -0.2, "content_credit_intent_score": 0.85})]},
+}
+
+
+def stage_metrics() -> dict[str, str]:
+    mm, ec, rp, oe = rd("model_metrics.json"), rd("ecoa_audit.json"), rd("auction_replay_default.json"), rd("publisher_oe.json")
+    if not (mm and ec and rp):
+        return {}
+    e, x, sh = mm["esmm_calibrated"], mm["xgboost_cuda"], mm["bid_shader"]
+    a = rp["approval_aware"]
+    fe = ec["feature_exclusion"]
+    return {
+        "features": f"protected leaked: {fe['leaked_columns'] or 'none'} · width {fe['tensor_width']} = schema {fe['expected_width']} · {'PASS' if fe['passed'] else 'FAIL'}",
+        "heads": f"ROC-AUC pCTR {e['ctr']['roc_auc']:.3f} · pCVR {e['cvr']['roc_auc']:.3f} · pApproval {e['approval']['roc_auc']:.3f} (XGB {x['ctr']['roc_auc']:.3f}/{x['cvr']['roc_auc']:.3f}/{x['approval']['roc_auc']:.3f})",
+        "calibration": "ECE raw→final " + " · ".join(f"{h} {mm['esmm_raw'][h]['ece']:.4f}→{e[h]['ece']:.4f} ({mm['calibration'][h]['choice']})" for h in ("ctr", "cvr", "approval")),
+        "valuation": f"approved/impression ROC-AUC {e['approved_per_impression']['roc_auc']:.3f} (XGB {x['approved_per_impression']['roc_auc']:.3f}) · bounty MAE ${e['bounty_mae_usd_on_approved']:.0f}",
+        "clearing": f"test NLL {sh['test_nll']:.3f} (global log-normal {sh['global_lognormal_nll']:.3f}) · win AUC {sh['win_prob_auc']:.3f} · win-rate pred/obs {sh['winrate_pred']:.3f}/{sh['winrate_obs']:.3f}",
+        "shading": f"replay win rate {a['win_rate']:.0%} · cost per application ${a['cost_per_application_usd']:.0f} (naive ${rp['naive_cpa']['cost_per_application_usd']:.0f})",
+        "pacing": f"replay spend ${a['spend_usd']:,.0f} of ${rp['budget_usd']:,.0f} budget · λ range {min(t['lambda'] for t in rp['pid_trace']):.2f}…{max(t['lambda'] for t in rp['pid_trace']):.2f}",
+        "breaker": "penalty < 0.65, throttle < 0.40 · seeded OE: " + ", ".join(f"{r['key']} {r['oe_ratio']:.2f}" for r in (oe or {}).get("table", []) if r["dimension"] == "publisher" and r["oe_ratio"] is not None and r["applications"] >= 60),
+        "decision": f"replay eCAC ${a['ecac_usd']:.0f} vs naive ${rp['naive_cpa']['ecac_usd']:.0f} · ECOA min AIR {ec['selection_parity']['min_air']:.2f} · warm latency {mm['warm_latency_ms']:.1f} ms",
+    }
+
+
+def flow_graph(t: dict) -> str:
+    d, hc, hr, v, cp, sh, pc, br = t["decision"], t["heads_calibrated"], t["heads_raw"], t["valuation"], t["clearing_price"], t["shading"], t["pacing"], t["breaker"]
+    col = {"BID": "#d6eadf", "DROP_UNPROFITABLE": "#f6d5d6", "THROTTLED_CIRCUIT_BREAKER": "#fbe8c4"}[d["bid_decision"]]
+    bcol = {"OK": "#d6eadf", "PENALTY": "#fbe8c4", "THROTTLE": "#f6d5d6"}[br["status"]]
+    nl = "\\n"
+    oe_txt = "n/a" if br["oe_ratio"] is None else format(br["oe_ratio"], ".2f")
+    fc = t["features"]
+    labels = [
+        (f"1 Request{nl}{fc['categorical']['publisher_category']} · {fc['categorical']['ssp_id']}{nl}intent {fc['continuous']['content_credit_intent_score']:.2f} · protected attrs: none", "#eef2f7"),
+        (f"2 ESMM DCNv2+PLE (raw){nl}pCTR {hr['pCTR']:.2%} · pCVR {hr['pCVR']:.1%}{nl}pApproval {hr['pApproval']:.1%} · bounty ${hr['bounty_usd']:.0f}", "#eef2f7"),
+        (f"3 Isotonic calibration{nl}pCTR {hc['pCTR']:.2%} · pCVR {hc['pCVR']:.1%} · pApproval {hc['pApproval']:.1%}", "#eef2f7"),
+        (f"4 Valuation V_imp{nl}P(approved card) {v['p_click_app_approve']:.4%}{nl}EV ${v['gross_ev_cpm']:.1f} CPM", "#e3eefc"),
+        (f"5 Clearing-price model{nl}median ${cp['median_cpm']:.0f} · p90 ${cp['p90_cpm']:.0f} CPM", "#eef2f7"),
+        (f"6 Surplus-max shading{nl}b* ${sh['b_star_cpm']:.1f} · win {sh['win_prob_at_b_star']:.0%}{nl}surplus ${sh['expected_surplus_cpm']:.1f} (-{sh['shading_discount_pct']:.0f}% vs EV)", "#eef2f7"),
+        (f"7 PID pacing λ={pc['lambda']:+.2f}{nl}b*/(1+λ) = ${pc['paced_bid_cpm']:.1f}", "#eef2f7"),
+        (f"8 Circuit breaker: {br['status']}{nl}OE {oe_txt} · x{br['multiplier']:.2f}", bcol),
+        (f"9 {d['bid_decision']}{nl}final ${d['final_bid_cpm']:.1f} CPM · win {d['win_probability']:.0%}", col),
+    ]
+    nodes = " ".join(f'n{i} [label="{lab}", fillcolor="{fill}"];' for i, (lab, fill) in enumerate(labels))
+    return ('digraph G { rankdir=TB; nodesep=0.25; ranksep=0.25; node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#9aa5b1"]; '
+            + nodes + " n0->n1->n2->n3->n5->n6->n7->n8; n4->n5; }")
+
+
+with tabs[5]:
+    st.subheader("End-to-end flow — from bid request to decision, with the metric behind every stage")
+    SM = stage_metrics()
+    flow_name = st.radio("Scenario flow", list(FLOWS), horizontal=True, key="t6_flow")
+    fl = FLOWS[flow_name]
+    st.caption(fl["story"])
+    cols = st.columns(len(fl["examples"]))
+    for col, (label, payload) in zip(cols, fl["examples"]):
+        t = trace(payload)
+        d = t["decision"]
+        with col:
+            st.markdown(f"**{label}**  " + badge(d["bid_decision"], {"BID": "ok", "DROP_UNPROFITABLE": "bad", "THROTTLED_CIRCUIT_BREAKER": "warn"}[d["bid_decision"]])
+                        + f" &nbsp; {badge(str(t['latency_ms']) + ' ms', 'grey')}", unsafe_allow_html=True)
+            st.graphviz_chart(flow_graph(t), use_container_width=True)
+            hr_, hc_, vv, cp_, sh_, pc_, br_ = t["heads_raw"], t["heads_calibrated"], t["valuation"], t["clearing_price"], t["shading"], t["pacing"], t["breaker"]
+            rows = [("1 Request / features", f"{t['features']['encoded_width']} encoded dims; protected attributes used: {t['features']['protected_attributes_used']}", SM.get("features", "")),
+                    ("2 ESMM heads (raw)", f"pCTR {hr_['pCTR']:.2%} · pCVR {hr_['pCVR']:.1%} · pApproval {hr_['pApproval']:.1%} · bounty ${hr_['bounty_usd']:.0f}", SM.get("heads", "")),
+                    ("3 Calibration", f"pCTR {hc_['pCTR']:.2%} · pCVR {hc_['pCVR']:.1%} · pApproval {hc_['pApproval']:.1%}", SM.get("calibration", "")),
+                    ("4 Valuation", f"V_imp ${vv['value_per_impression_usd']:.4f}/imp = EV ${vv['gross_ev_cpm']:.2f} CPM", SM.get("valuation", "")),
+                    ("5 Clearing-price model", f"μ={cp_['mu']:.2f}, σ={cp_['sigma']:.2f} → median ${cp_['median_cpm']:.0f} CPM", SM.get("clearing", "")),
+                    ("6 Surplus shading", f"b*=${sh_['b_star_cpm']:.2f}, F(b*)={sh_['win_prob_at_b_star']:.1%}, surplus ${sh_['expected_surplus_cpm']:.2f}", SM.get("shading", "")),
+                    ("7 PID pacing", f"λ={pc_['lambda']:+.2f} → ${pc_['paced_bid_cpm']:.2f}", SM.get("pacing", "")),
+                    ("8 Circuit breaker", f"{br_['status']} x{br_['multiplier']:.2f}" + (" (what-if OE)" if br_["simulated"] else ""), SM.get("breaker", "")),
+                    ("9 Decision", f"{d['bid_decision']} · final ${d['final_bid_cpm']:.2f} · min surplus ${d['min_surplus_cpm']:.1f}", SM.get("decision", ""))]
+            st.table(pd.DataFrame(rows, columns=["stage", "this example", "held-out metric at this stage"]).set_index("stage"))
+            cu = t["curves"]
+            fg = make_subplots(specs=[[{"secondary_y": True}]])
+            fg.add_trace(go.Scatter(x=cu["bid_cpm"], y=cu["win_prob"], name="F_win", line=dict(color=C_BLUE)), secondary_y=False)
+            fg.add_trace(go.Scatter(x=cu["bid_cpm"], y=cu["surplus_cpm"], name="surplus", line=dict(color=C_GOOD)), secondary_y=True)
+            fg.add_vline(x=sh_["b_star_cpm"], line_dash="dash", line_color=C_GOOD, annotation_text="b*")
+            fg.add_vline(x=cu["ev_cpm"], line_dash="dot", line_color=C_GREY, annotation_text="EV")
+            fg.update_layout(height=230, template="plotly_white", margin=dict(l=10, r=10, t=10, b=10), legend=dict(orientation="h", y=-.3))
+            st.plotly_chart(fg, use_container_width=True)
+
+    st.markdown("---")
+    st.markdown("#### All flows side by side")
+    allrows = []
+    for f in FLOWS.values():
+        for label, payload in f["examples"]:
+            t = trace(payload)
+            allrows.append({"example": label, "pApproval": t["heads_calibrated"]["pApproval"], "EV CPM": t["valuation"]["gross_ev_cpm"], "median clearing CPM": t["clearing_price"]["median_cpm"],
+                            "b* CPM": t["shading"]["b_star_cpm"], "λ": t["pacing"]["lambda"], "breaker": t["breaker"]["status"], "final bid CPM": t["decision"]["final_bid_cpm"],
+                            "decision": t["decision"]["bid_decision"]})
+    st.dataframe(pd.DataFrame(allrows).style.format({"pApproval": "{:.1%}", "EV CPM": "{:.1f}", "median clearing CPM": "{:.0f}", "b* CPM": "{:.1f}", "λ": "{:+.2f}", "final bid CPM": "{:.1f}"}),
+                 hide_index=True, use_container_width=True)
+
+    st.markdown("#### Overall system metrics (held-out replay, same budget for both bidders)")
+    rp, mm, ec = rd("auction_replay_default.json"), rd("model_metrics.json"), rd("ecoa_audit.json")
+    if rp and mm and ec:
+        n_, a_ = rp["naive_cpa"], rp["approval_aware"]
+        o = st.columns(6)
+        o[0].metric("eCAC (aware)", f"${a_['ecac_usd']:.0f}", f"{a_['ecac_usd'] - n_['ecac_usd']:.0f} vs naive", delta_color="inverse")
+        o[1].metric("Approved cards", f"{a_['approved_cards']}", f"{a_['approved_cards'] - n_['approved_cards']:+d} vs naive")
+        o[2].metric("Net issuer surplus", f"${a_['net_issuer_profit_usd']:,.0f}", f"{a_['net_issuer_profit_usd'] - n_['net_issuer_profit_usd']:+,.0f}")
+        o[3].metric("Spend", f"${a_['spend_usd']:,.0f}", f"{a_['spend_usd'] - n_['spend_usd']:+,.0f}", delta_color="off")
+        o[4].metric("Min AIR (ECOA)", f"{ec['selection_parity']['min_air']:.2f}", "≥ 0.80 PASS" if ec["air_passed"] else "FAIL", delta_color="off")
+        o[5].metric("Warm latency", f"{mm['warm_latency_ms']:.2f} ms", "< 15 ms SLA", delta_color="off")
+        ov = pd.DataFrame([{"metric": k, "Naive CPA": n_[f], "Approval-aware": a_[f]} for k, f in
+                           (("Spend ($)", "spend_usd"), ("Clicks", "clicks"), ("Applications", "applications"), ("Approved cards", "approved_cards"),
+                            ("eCAC ($)", "ecac_usd"), ("Net issuer surplus ($)", "net_issuer_profit_usd"))])
+        st.dataframe(ov.style.format({"Naive CPA": "{:,.0f}", "Approval-aware": "{:,.0f}"}), hide_index=True, use_container_width=True)

@@ -14,7 +14,7 @@
     {
       "check": "Swagger UI lists endpoints",
       "passed": true,
-      "detail": "9 operations"
+      "detail": "10 operations"
     },
     {
       "check": "/health ok + model loaded",
@@ -29,7 +29,7 @@
     {
       "check": "bid latency < 15ms SLA",
       "passed": true,
-      "detail": "1.7497 ms"
+      "detail": "1.7953 ms"
     },
     {
       "check": "subprime trap is dropped",
@@ -65,6 +65,11 @@
       "check": "Streamlit tab '5 \u00b7 Fair Lending (ECOA)' renders",
       "passed": true,
       "detail": "exceptions=0"
+    },
+    {
+      "check": "Streamlit tab '6 \u00b7 End-to-End Flow' renders",
+      "passed": true,
+      "detail": "exceptions=0"
     }
   ],
   "screenshots": [
@@ -75,6 +80,11 @@
     "tab2_adverse_selection_replay.png",
     "tab3_model_diagnostics.png",
     "tab4_circuit_breaker.png",
-    "tab5_fair_lending_ecoa.png"
+    "tab5_fair_lending_ecoa.png",
+    "tab6_end_to_end_flow.png",
+    "tab6_flow_A.png",
+    "tab6_flow_B.png",
+    "tab6_flow_C.png",
+    "tab6_flow_D.png"
   ]
 }

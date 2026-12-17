@@ -145,3 +145,15 @@ def test_batch_scoring_matches_single(engine):
     single = [engine.bid_records([r], device=engine.device)[0] for r in recs]
     for b, s in zip(batch, single):
         assert b["pApproval"] == pytest.approx(s["pApproval"], rel=1e-3)
+
+
+def test_trace_stages_are_consistent_with_bid(engine):
+    t = engine.trace(REQ)
+    b = engine.bid_records([REQ])[0]
+    assert t["decision"]["bid_decision"] == b["bid_decision"] == "BID"
+    assert t["valuation"]["gross_ev_cpm"] == pytest.approx(b["gross_ev_cpm"], rel=1e-3)
+    assert t["shading"]["b_star_cpm"] < t["valuation"]["gross_ev_cpm"] and t["features"]["protected_attributes_used"] is False
+    assert engine.trace(REQ, simulate_oe=0.30)["decision"]["bid_decision"] == "THROTTLED_CIRCUIT_BREAKER"
+    pen = engine.trace(REQ, simulate_oe=0.55)
+    assert pen["breaker"]["status"] == "PENALTY" and pen["decision"]["final_bid_cpm"] < t["decision"]["final_bid_cpm"]
+    assert engine.trace(REQ, lam=1.0)["decision"]["final_bid_cpm"] < t["decision"]["final_bid_cpm"]
