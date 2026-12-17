@@ -4,7 +4,7 @@ GPU-accelerated, two-stage Real-Time-Bidding system for open-exchange hospitalit
 
 1. **Stage 1 — DCNv2 + ESMM** multi-task valuation: pCTR, pCVR, booking value, without post-click sample-selection bias.
 2. **Stage 2 — Censored survival bid shading:** log-normal clearing-price model `F(b|x)` trained on right-censored first-price logs, plus a batched GPU solver for `b* = argmax (v−b)·F(b|x)`.
-3. **Serving:** Flask REST API (Swagger at `/apidocs`) and a 5-tab Streamlit studio.
+3. **Serving:** Flask REST API (Swagger at `/apidocs`) and a 6-tab Streamlit studio.
 
 ## Quick start
 ```bash
@@ -12,7 +12,7 @@ pip install -r requirements.txt
 playwright install chromium
 ./run_e2e.sh --fast-dev      # ~1.5 min: 25k rows. `./run_e2e.sh --full` = 250k rows
 ```
-`run_e2e.sh` runs: data → feature viz → train both models → eval + plots → pytest → Flask + Streamlit → Playwright screenshots → verification that all 30 expected artifacts exist and are non-empty. Flask on `:5000`, Streamlit on `:8501`.
+`run_e2e.sh` runs: data → feature viz → train both models → eval + plots → pytest → Flask + Streamlit → Playwright screenshots → verification that all 31 expected artifacts exist and are non-empty. Flask on `:5000`, Streamlit on `:8501`.
 
 ## Architecture
 ```mermaid
@@ -80,13 +80,43 @@ curl localhost:5000/api/v1/metrics
 ```
 Endpoints: `/health`, `/api/v1/predict`, `/api/v1/bid`, `/api/v1/batch_bid` (≤5,000), `/api/v1/simulate_auction`, `/api/v1/metrics`, `/api/v1/personas`, Swagger UI at `/apidocs`. Invalid input returns HTTP 400 with JSON details. Unknown categories map to an OOV embedding. Guardrails: the cap can bind for very high-value impressions (e.g. the Miami persona, v≈$172 vs. cap $60); impressions with `v` below the reserve floor are no-bids.
 
+## End-to-end flow with per-stage metrics and worked examples
+The Streamlit **Tab 6 · End-to-End Flow** walks one impression through every stage. Each stage shows at least two worked examples and the measured metrics of that stage (read live from `output/metrics/`). Fast-dev numbers:
+
+```mermaid
+flowchart TB
+  S0["0 · Auction logs<br/>25,000 rows · win 50% · censored 50% · 249 conversions"] --> S1["1 · Feature encoding<br/>10 categorical + 6 continuous · unseen → OOV"]
+  S1 --> S2["2 · DCNv2 + ESMM<br/>AUC pCTR 0.665 · pCTCVR 0.706 · ECE 0.012 · value log-MAE 0.40"]
+  S1 --> S3["3 · Clearing price F(b|x)<br/>censored NLL 1.50 vs 2.09 baseline · win-prob ECE 0.014"]
+  S2 --> S4["4 · GPU surplus solver<br/>1,000 bids: p50 1.22 ms · p99 1.93 ms"]
+  S3 --> S4
+  S4 --> S5["5 · Guardrails<br/>floor · cap · alpha · pacing"]
+  S5 --> S6["6 · First-price auction<br/>surplus C $47.1 vs B $26.0 · spend C $25.8 vs B $67.0"]
+  S6 --> T["Overall · single bid p50 0.53 ms / p99 1.20 ms (SLA 10 ms)"]
+```
+
+| Stage | Example 1 | Example 2 | Stage metrics |
+|---|---|---|---|
+| 0 Logs (censoring) | Won: Cancun/PubMatic, price observed | Lost + min-bid-to-win signal (Las_Vegas); a third row shows plain right-censoring | 50% censored, 30% of losses carry a signal |
+| 1 Encoding | Miami Booker → index/standardised values | Low-Margin Prospect → index/standardised values | 115 embedding rows, κ = 0.0072 |
+| 2 Valuation | Miami Booker: pCTR 22.6%, pCVR 29.3%, v = $172 CPM | Low-Margin: pCTR 2.7%, pCVR 11.5%, v = $6.13 CPM | AUC 0.665 / 0.706, ECE 0.012 / 0.004 |
+| 3 Clearing price | Miami: μ 4.02, σ 0.51 (p50 ≈ $56) | Low-Margin: μ 0.17, σ 0.32 (p50 ≈ $1.2) | NLL gain 0.59, p10–p90 coverage 76% |
+| 4 Shading | Miami: shade 54%, P(win) 75% | Low-Margin: shade 69%, P(win) 93% | solver p50 1.22 ms |
+| 5 Guardrails | Miami: b* $78 → capped at $60 | Casual Blog: v $0.45 < floor → no-bid; Low-Margin passes through | stage latencies (feature / valuation / shading) |
+| 6 Auction | Replay where shading wins cheaper than unshaded | Replay where shading loses (the cost of shading) | C vs B: −62% spend, +81% surplus |
+
+Overall (3,706 held-out impressions, tROAS 4×): C vs B spend −62%, surplus +81%; C vs A surplus +855%; realized ROAS 12.0× (noisy on this small test set); single-bid p50/p99 0.53/1.20 ms.
+The example selection in stage 6 is automatic: Example 1 is the first impression where both shaded and unshaded bids win and shading is profitable; Example 2 is the first where unshaded wins and shaded loses. The metric-annotated diagram is also on Tab 5.
+
+![end-to-end flow](output/screenshots/07_streamlit_tab6_end_to_end_flow.png)
+
 ## Output directory map
 | Path | Contents |
 |---|---|
 | `output/models/` | `dcnv2_esmm_best.pt`, `bid_shader_best.pt`, `feature_metadata.json` (vocab, scalers, κ) |
 | `output/feature_visualizations/` | 5 EDA PNGs (300 DPI) |
 | `output/plots/` | 6 training/eval/latency PNGs |
-| `output/screenshots/` | Swagger + 5 Streamlit tab captures |
+| `output/screenshots/` | Swagger + 6 Streamlit tab captures |
 | `output/metrics/` | `training_history.csv`, `shading_history.csv`, `valuation_metrics.json`, `shading_metrics.json`, `auction_counterfactual_comparison.json`, `gpu_latency_benchmarks.json` |
 | `output/logs/` | `pipeline.log`, `train_*.jsonl`, `evaluation_audit.log`, `api_telemetry.jsonl` |
 
@@ -110,6 +140,7 @@ Endpoints: `/health`, `/api/v1/predict`, `/api/v1/bid`, `/api/v1/batch_bid` (≤
 ![tab3](output/screenshots/04_streamlit_tab3_batch_latency_profiler.png)
 ![tab4](output/screenshots/05_streamlit_tab4_diagnostics_and_visuals.png)
 ![tab5](output/screenshots/06_streamlit_tab5_architecture_playground.png)
+![tab6](output/screenshots/07_streamlit_tab6_end_to_end_flow.png)
 
 ## Tests
 `pytest -q tests` — 17 tests: model shapes and ESMM identities, shader optimality vs. brute force (σ ∈ {0.15, 0.4, 0.8}), guardrails/α, censored-NLL parameter recovery, API schema/validation/batch limits, and a single-request p99 < 10 ms assertion. `tests/capture_screenshots.py` additionally fails on any browser console/page error.

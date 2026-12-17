@@ -44,7 +44,7 @@ FILES=(
   output/plots/01_training_validation_curves.png output/plots/02_pctr_pcvr_calibration_and_roc.png output/plots/03_dcnv2_cross_layer_importance.png
   output/plots/04_bid_shading_surplus_curves.png output/plots/05_auction_strategy_comparison.png output/plots/06_gpu_inference_latency_profile.png
   output/screenshots/01_flask_swagger_api.png output/screenshots/02_streamlit_tab1_live_bid_inspector.png output/screenshots/03_streamlit_tab2_auction_strategy_arena.png
-  output/screenshots/04_streamlit_tab3_batch_latency_profiler.png output/screenshots/05_streamlit_tab4_diagnostics_and_visuals.png output/screenshots/06_streamlit_tab5_architecture_playground.png
+  output/screenshots/04_streamlit_tab3_batch_latency_profiler.png output/screenshots/05_streamlit_tab4_diagnostics_and_visuals.png output/screenshots/06_streamlit_tab5_architecture_playground.png output/screenshots/07_streamlit_tab6_end_to_end_flow.png
   output/metrics/training_history.csv output/metrics/valuation_metrics.json output/metrics/shading_metrics.json
   output/metrics/auction_counterfactual_comparison.json output/metrics/gpu_latency_benchmarks.json
   output/logs/pipeline.log output/logs/train_valuation.jsonl output/logs/train_shading.jsonl output/logs/evaluation_audit.log output/logs/api_telemetry.jsonl

@@ -1,4 +1,4 @@
-"""Playwright (headless Chromium) capture of Flask Swagger UI + all 5 Streamlit tabs.
+"""Playwright (headless Chromium) capture of Flask Swagger UI + all 6 Streamlit tabs.
 
 Fails (exit 1) on any console error / uncaught page error. Expects the API and Streamlit to be running.
 """
@@ -17,6 +17,7 @@ TABS = [
     ("04_streamlit_tab3_batch_latency_profiler.png", "3 · Batch & Latency Profiler"),
     ("05_streamlit_tab4_diagnostics_and_visuals.png", "4 · Diagnostics Gallery"),
     ("06_streamlit_tab5_architecture_playground.png", "5 · Architecture Playground"),
+    ("07_streamlit_tab6_end_to_end_flow.png", "6 · End-to-End Flow"),
 ]
 BENIGN = ("favicon", "/_stcore/", "Download the React DevTools")
 
@@ -30,7 +31,7 @@ def settle(page: Page, timeout: int = 120_000) -> None:
 
 def shoot(page: Page, name: str) -> None:
     h = page.evaluate("() => { const m = document.querySelector('[data-testid=\"stMain\"]'); return m ? m.scrollHeight : document.body.scrollHeight; }")
-    page.set_viewport_size({"width": 1600, "height": int(min(max(h + 80, 900), 14000))})
+    page.set_viewport_size({"width": 1600, "height": int(min(max(h + 80, 900), 9000))})
     page.wait_for_timeout(1200)
     page.screenshot(path=str(SHOTS / name), full_page=True)
     print("saved", name)
