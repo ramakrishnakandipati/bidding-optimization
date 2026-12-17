@@ -1,0 +1,39 @@
+flowchart TB
+    IN["Input: 44 standardised features<br/>user + context + SKU economics + history + cross"]
+    subgraph EXP["Experts (each: Linear-ReLU-Linear-ReLU, 96 dims)"]
+        SH["2 shared experts"]
+        TE1["2 CTR experts"]
+        TE2["2 CVR experts"]
+        TE3["2 Return experts"]
+        TE4["2 Margin experts"]
+    end
+    G["Per-task softmax gates<br/>mix task experts + shared experts"]
+    T1["CTR tower"]
+    T2["CVR tower"]
+    T3["Return tower"]
+    T4["Margin tower<br/>+ static expected basket margin (residual)"]
+    O1["pCTR"]
+    O2["pCVR"]
+    O3["pReturn"]
+    O4["Net basket margin $"]
+    O5["pCTCVR = pCTR x pCVR"]
+    IN --> SH
+    IN --> TE1
+    IN --> TE2
+    IN --> TE3
+    IN --> TE4
+    SH --> G
+    TE1 --> G
+    TE2 --> G
+    TE3 --> G
+    TE4 --> G
+    G --> T1 --> O1
+    G --> T2 --> O2
+    G --> T3 --> O3
+    G --> T4 --> O4
+    O1 --> O5
+    O2 --> O5
+    L1["Loss: BCE(pCTR, click) on all impressions"] -.-> O1
+    L2["Loss: BCE(pCTCVR, purchase) on all impressions"] -.-> O5
+    L3["Loss: BCE on purchased rows only"] -.-> O3
+    L4["Loss: Huber on purchased rows only"] -.-> O4

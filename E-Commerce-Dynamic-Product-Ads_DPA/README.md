@@ -8,47 +8,54 @@ $$\text{Expected Profit}_{u,i,c} = P(\text{click}\mid u,i,c)\;\times\;P(\text{pu
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph Offline["Offline pipeline (scripts/run_pipeline.py)"]
-        G[Synthetic generator<br/>catalog, users, RTB logs] --> F[Feature engineering<br/>unit economics, halo, behaviour]
-        F --> TT[Two-Tower retriever<br/>PyTorch CUDA]
-        F --> ES[ESMM-PLE ranker<br/>pCTR, pCTCVR, pReturn, margin]
-        F --> XG[XGBoost GPU baseline]
-        ES --> BS[Censored win-rate fit<br/>+ bid shader]
-        ES --> EV[Evaluator<br/>AUC, calibration, auction replay]
-        BS --> EV
-    end
-    subgraph Online["Online serving (Flask + CUDA)"]
-        REQ[POST /api/v1/bid] --> R1[Stage 1: Top-50 retrieval<br/>stock + margin-floor filters]
-        R1 --> R2[Stage 2: ESMM-PLE scoring]
-        R2 --> R3[Stage 3: POAS max CPM<br/>+ first-price shading]
-        R3 --> RES[BID / NO_BID + carousel + latency]
-    end
-    TT -.artifacts.-> R1
-    ES -.artifacts.-> R2
-    BS -.artifacts.-> R3
-    UI[Streamlit dashboard] --> REQ
-```
+The system has two halves that share one set of artifacts: an **offline pipeline** that generates data, trains and evaluates every model, and an
+**online service** that loads those artifacts onto the GPU once and answers a bid request in single-digit milliseconds.
 
-```mermaid
-sequenceDiagram
-    participant X as Ad exchange
-    participant API as Flask API
-    participant GPU as CUDA engine
-    X->>API: bid request (user, floor CPM, target POAS, strategy)
-    API->>GPU: user tower -> SKU embeddings matmul -> filter -> Top-50
-    GPU->>GPU: ESMM-PLE on 50 candidates (pCTR, pCVR, pReturn, margin)
-    alt profit_aware
-        GPU->>GPU: EP = pCTCVR x margin ; MaxCPM = EP x 1000 / POAS ; shade over W(b)
-    else standard_roas
-        GPU->>GPU: score = pCTCVR x price ; bid = revenue CPM / ROAS target
-    end
-    GPU-->>API: carousel, bid, decision
-    API-->>X: BID (shaded CPM) or NO_BID  (+ latency ms, SLA flag)
-```
+![System architecture](docs/diagrams/architecture.png)
+
+| Layer | Component | Responsibility | Code |
+|---|---|---|---|
+| Offline | Synthetic generator | 5,000 SKUs (traps, gems, loss-leaders), 50,000 users in 4 personas, 250,000 impression events with a first-price bid log; latent true probabilities kept for unbiased replay | `src/data/synthetic_generator.py` |
+| Offline | Feature engineering | Net SKU margin, halo profit, expected basket margin, behaviour aggregates, 44 model features, out-of-fold SKU history, scaler, feature store | `src/features/feature_engineering.py` |
+| Offline | Two-Tower retriever | User and SKU towers trained with in-batch sampled softmax; embeddings kept on the GPU | `src/retrieval/two_tower_gpu.py` |
+| Offline | ESMM-PLE ranker | One multi-task network: pCTR, pCVR, pReturn and basket-margin heads, bf16 AMP | `src/models/esmm_ple_ranker.py` |
+| Offline | XGBoost GPU | Four boosters (`device="cuda"`) benchmarking the same tasks | `src/models/gbdt_ranker.py` |
+| Offline | Bid shader | Censored log-normal win-rate model, fitted by LBFGS on the validation window | `src/models/bid_shader.py` |
+| Offline | Evaluator | AUC, calibration, margin error, 20,000-auction counterfactual replay, budget simulation | `src/evaluation/evaluator.py` |
+| Artifacts | `output/` | Weights, scaler, shader parameters, feature store, metrics JSON/CSV, plots, logs, screenshots | |
+| Online | Flask API + `InferenceEngine` | Request validation, GPU-resident models, per-request latency and SLA tracking, traces | `src/api/flask_app.py` |
+| Online | Streamlit dashboard | Six tabs calling the API (or the in-process engine) | `src/ui/streamlit_app.py` |
+
+**Design choices that matter**
+
+* **Bid on profit, not revenue.** Expected profit per impression is `pCTR x pCVR x expected basket net margin`; a bid can never exceed `MaxCPM = EP x 1000 / target POAS`.
+* **Entire-space training (ESMM).** pCTCVR = pCTR x pCVR is trained on all impressions, so the purchase estimate is not biased toward users who happened to click.
+* **Margin head is a residual.** It learns the correction to the static `expected_basket_margin` formula, so it can only improve on the formula, not drift from it.
+* **Shading is bounded by POAS.** The shaded bid maximises `(profit value - bid) x P(win)` between the floor and `MaxCPM`; the POAS target is a hard ceiling.
+* **Honest evaluation.** The replay scores every policy against the generator's ground-truth probabilities and market prices with common random numbers, not against the model's own predictions.
+* **Latency.** Serving uses a pandas-free numpy feature builder (ranking latency about 8.7 ms to 3 ms); the benchmark runs in a fresh process with CUDA-synchronised timers.
+* **Privacy.** `/api/v1/feed/enrich` returns only keyed-HMAC SKU ids, margin tiers and normalised multipliers; raw COGS never leaves the service (tested).
+
+### Request sequence
+
+![Bid request sequence](docs/diagrams/bid_sequence.png)
+
+### Model internals
+
+ESMM-PLE shares experts across tasks while keeping task-specific experts, mixed by per-task softmax gates:
+
+![ESMM-PLE architecture](docs/diagrams/esmm_ple.png)
+
+### Counterfactual replay
+
+![Replay design](docs/diagrams/replay.png)
+
+Diagram sources are Mermaid files in `docs/diagrams/*.mmd`; the PNGs are rendered from them with `python scripts/render_diagrams.py --mermaid <path to mermaid.min.js>`
+(this keeps the diagrams visible in any Markdown viewer, including those that do not render Mermaid).
 
 ## End-to-end flow (Streamlit tab 0)
+
+![End-to-end flow with stage metrics](docs/diagrams/e2e_flow.png)
 
 The dashboard's first tab walks one impression through the whole system. Every stage shows its own metrics from the last pipeline run plus
 live examples (stages 3-6 use two personas you pick; stages 1, 2, 7 use real catalog / event rows).
@@ -65,6 +72,36 @@ live examples (stages 3-6 use two personas you pick; stages 1, 2, 7 use real cat
 | Overall | Model quality, business impact, latency, per-stage runtime | p50/p95/p99 bid latency, SLA share, ~32 s total pipeline | - |
 
 `/api/v1/bid` accepts `"trace": true` to return the per-stage details (`trace.retrieval`, `trace.ranking`, `trace.bidding`) that this tab renders.
+
+### Walkthrough with screenshots
+
+Each stage of the flow as it appears in tab 0 (crops of `output/screenshots/tab0_end_to_end_flow.png`):
+
+**Overall KPIs and the seven-stage strip**
+
+![Overall metrics and flow strip](docs/screenshots/e2e_top.png)
+
+**Stage 3 - retrieval and filters (two personas)**
+
+![Stage 3](docs/screenshots/e2e_s3.png)
+
+**Stage 4 - revenue ranking vs profit ranking, ESMM-PLE vs XGBoost**
+
+![Stage 4](docs/screenshots/e2e_s4.png)
+
+**Stage 5 - win-probability and surplus curves with the shaded bid**
+
+![Stage 5](docs/screenshots/e2e_s5.png)
+
+**Stage 6 - BID / NO_BID decisions for Standard vs Profit-Aware**
+
+![Stage 6](docs/screenshots/e2e_s6.png)
+
+**Live bid simulator - luxury buyer (cap binds) vs bargain hunter (bid cut 63%)**
+
+| Luxury buyer | Bargain hunter |
+|---|---|
+| ![Luxury buyer](docs/screenshots/t1_lux.png) | ![Bargain hunter](docs/screenshots/t1_barg.png) |
 
 ### Screenshots (`output/screenshots/`)
 
@@ -85,9 +122,9 @@ live examples (stages 3-6 use two personas you pick; stages 1, 2, 7 use real cat
 | Expected basket margin | $\text{Net SKU margin} + \text{halo profit}$ |
 | ESMM | $pCTCVR = pCTR \times pCVR$; loss $=\text{BCE}(pCTR, y_{click}) + \text{BCE}(pCTR\,pCVR, y_{buy})$ over the **entire impression space**, plus masked BCE for $pReturn$ and masked Huber for margin (purchased rows only) |
 | Expected profit | $EP = pCTCVR \times \text{Predicted Net Basket Margin}$ |
-| Max profitable CPM | $\text{MaxCPM} = EP\times 1000 / \text{Target\_POAS}$ |
+| Max profitable CPM | $\text{MaxCPM} = EP\times 1000 / \text{Target POAS}$ |
 | Win-rate curve | $\ln(\text{market}) = \beta^\top\phi + \sigma\varepsilon$, $W(b)=\Phi\big((\ln b-\mu)/\sigma\big)$; fitted by censored MLE (lost auctions: exact clearing price; won auctions: $\text{market}<\text{bid}$) |
-| Shaded bid | $b^\* = \arg\max_{\text{floor}\le b\le \text{MaxCPM}} (EP\times1000 - b)\,W(b)$ — the POAS target is the hard ceiling, surplus is measured against the impression's profit value |
+| Shaded bid | $b^{*} = \arg\max_{\text{floor}\le b\le \text{MaxCPM}} (EP\times1000 - b)\,W(b)$ — the POAS target is the hard ceiling, surplus is measured against the impression's profit value |
 | POAS / ROAS | $\text{contribution margin}/\text{ad spend}$ ; $\text{revenue}/\text{ad spend}$ |
 | Standard DPA (Policy A) | rank by $pCTCVR\times \text{Price}$, bid $=\text{revenue CPM}/\text{ROAS target}$, no shading |
 

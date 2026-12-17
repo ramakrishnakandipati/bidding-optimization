@@ -1,0 +1,32 @@
+flowchart TB
+    subgraph TRAIN["OFFLINE - scripts/run_pipeline.py (about 30 s on RTX 3090)"]
+        direction LR
+        GEN["Synthetic data<br/>generator"] --> FE["Feature<br/>engineering"]
+        FE --> TT["Train<br/>Two-Tower"]
+        FE --> ES["Train<br/>ESMM-PLE"]
+        FE --> XG["Train<br/>XGBoost GPU"]
+        ES --> SHF["Fit win-rate<br/>model"]
+        ES --> EVAL["Evaluate +<br/>auction replay"]
+        SHF --> EVAL
+    end
+    subgraph ART["ARTIFACTS - output/"]
+        direction LR
+        MODELS["models<br/>.pt, xgb json, bid_shader.json"]
+        FEAT["features<br/>sku, user, store"]
+        METR["metrics, plots,<br/>logs, screenshots"]
+    end
+    subgraph SERVE["ONLINE - Flask API + CUDA inference engine"]
+        direction LR
+        API["REST API<br/>/bid /feed/enrich /metrics"] --> RET["1 Retrieval<br/>Two-Tower + filters"]
+        RET --> RANK["2 Ranking<br/>ESMM-PLE 4 heads"]
+        RANK --> BID["3 Bidding<br/>max CPM + shading"]
+    end
+    subgraph CLIENTS["CLIENTS"]
+        direction LR
+        EXCH["Ad exchange<br/>bid requests"]
+        WG["Meta / Google<br/>feed + conversions"]
+        UI["Streamlit<br/>dashboard"]
+    end
+    TRAIN --> ART
+    ART --> SERVE
+    CLIENTS --> SERVE

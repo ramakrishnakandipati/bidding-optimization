@@ -1,0 +1,16 @@
+sequenceDiagram
+    autonumber
+    participant X as Ad exchange
+    participant API as Flask API
+    participant GPU as CUDA engine
+    X->>API: bid request (user, floor CPM, target POAS, strategy)
+    API->>GPU: user features and context
+    Note over GPU: Stage 1 retrieval<br/>user tower x SKU embeddings, filters, Top-50
+    Note over GPU: Stage 2 ranking<br/>ESMM-PLE: pCTR, pCVR, pReturn, margin
+    alt strategy = profit_aware
+        Note over GPU: EP = pCTCVR x margin<br/>MaxCPM = EP x 1000 / POAS<br/>bid = argmax (EP x 1000 - b) x W(b)
+    else strategy = standard_roas
+        Note over GPU: rank by pCTCVR x price<br/>bid = revenue CPM / ROAS target
+    end
+    GPU-->>API: carousel, bid, decision, latency breakdown
+    API-->>X: BID (shaded CPM) or NO_BID

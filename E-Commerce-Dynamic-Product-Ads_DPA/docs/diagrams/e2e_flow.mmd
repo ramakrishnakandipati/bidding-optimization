@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph R1["Stages 1-4: build the value estimate"]
+        direction LR
+        S1["<b>1 Data</b><br/>50k users, 5k SKUs<br/>250k events<br/>-----<br/>CTR 5.97%<br/>CVR 17.9%<br/>return 10.5%"]
+        S2["<b>2 Features</b><br/>44 features<br/>net margin + halo<br/>-----<br/>421 traps<br/>605 halo-rescued<br/>SKUs"]
+        S3["<b>3 Retrieval</b><br/>Two-Tower Top-50<br/>stock + margin floor<br/>-----<br/>recall@50 3.7%<br/>random 1.0%"]
+        S4["<b>4 Ranking</b><br/>ESMM-PLE 4 heads<br/>-----<br/>pCTCVR AUC 0.811<br/>margin MAE $30.2"]
+        S1 --> S2 --> S3 --> S4
+    end
+    subgraph R2["Stages 5-7: turn it into a bid and a feed"]
+        direction LR
+        S5["<b>5 Bid shading</b><br/>MaxCPM = EP x 1000 / POAS<br/>censored win-rate<br/>-----<br/>sigma 0.78<br/>spend -20% vs max CPM"]
+        S6["<b>6 Decision</b><br/>BID / NO_BID<br/>20k-auction replay<br/>-----<br/>net profit +403%<br/>POAS 1.12 to 2.56"]
+        S7["<b>7 Feed + CAPI</b><br/>margin tiers<br/>value multipliers<br/>-----<br/>0 COGS values<br/>leaked"]
+        S5 --> S6 --> S7
+    end
+    R1 --> R2

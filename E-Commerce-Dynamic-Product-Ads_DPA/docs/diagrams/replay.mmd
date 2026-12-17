@@ -1,0 +1,10 @@
+flowchart LR
+    A0["Held-out auctions<br/>20,000 from the test window"]
+    A0 --> PA["Policy A: Standard ROAS DPA<br/>stock filter, rank by pCTCVR x price<br/>bid = revenue CPM / ROAS target"]
+    A0 --> PB["Policy B: Margin-aware DPA<br/>stock + margin floor, rank by pCTCVR x margin<br/>shaded bid under POAS ceiling"]
+    A0 --> PC["Ablation C: margin ranking<br/>bid at MaxCPM, no shading"]
+    PA --> MK["First-price market<br/>win if bid >= clearing price"]
+    PB --> MK
+    PC --> MK
+    MK --> OUT["Expected outcomes from ground truth<br/>spend, revenue, return write-offs, margin"]
+    OUT --> KPI["Net profit, POAS, ROAS<br/>bootstrap CI"]
