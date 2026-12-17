@@ -1,0 +1,71 @@
+{
+  "Shaded_Bid_CPM": 2000.0,
+  "bid_decision": "BID",
+  "candidates_retrieved": 50,
+  "carousel": [
+    {
+      "Net_Margin": 398.3890075683594,
+      "category": "Luxury Goods",
+      "expected_profit": 19.125255584716797,
+      "margin_tier": "platinum",
+      "name": "Luxury Goods item #2910",
+      "pCTCVR": 0.048006486147642136,
+      "pCTR": 0.17779408395290375,
+      "pCVR": 0.2700117230415344,
+      "pReturn": 0.020766256377100945,
+      "rank": 1,
+      "retail_price": 705.96,
+      "revenue_score": 33.890658960789445,
+      "segment": "profit_gem",
+      "sku_id": 2910
+    },
+    {
+      "Net_Margin": 547.5528564453125,
+      "category": "Luxury Goods",
+      "expected_profit": 18.638986587524414,
+      "margin_tier": "platinum",
+      "name": "Luxury Goods item #2774",
+      "pCTCVR": 0.03404052555561066,
+      "pCTR": 0.19629061222076416,
+      "pCVR": 0.1734190285205841,
+      "pReturn": 0.004790117498487234,
+      "rank": 2,
+      "retail_price": 886.21,
+      "revenue_score": 30.16705415263772,
+      "segment": "profit_gem",
+      "sku_id": 2774
+    },
+    {
+      "Net_Margin": 617.9171752929688,
+      "category": "Luxury Goods",
+      "expected_profit": 18.367990493774414,
+      "margin_tier": "platinum",
+      "name": "Luxury Goods item #2768",
+      "pCTCVR": 0.029725652188062668,
+      "pCTR": 0.12703093886375427,
+      "pCVR": 0.2340032458305359,
+      "pReturn": 0.005768559407442808,
+      "rank": 3,
+      "retail_price": 1050.73,
+      "revenue_score": 31.233634523563087,
+      "segment": "profit_gem",
+      "sku_id": 2768
+    }
+  ],
+  "floor_cpm": 8.0,
+  "inference_latency_ms": 10.137,
+  "latency_breakdown_ms": {
+    "bidding": 1.445,
+    "ranking": 4.431,
+    "retrieval": 2.609
+  },
+  "max_profitable_cpm": 6375.0854,
+  "reason": "ok",
+  "request_id": "6b0669e2",
+  "retrieval_backend": "torch-cuda",
+  "sla_met": true,
+  "sla_ms": 15.0,
+  "strategy": "profit_aware",
+  "target_poas": 3.0,
+  "win_probability": 0.4535
+}

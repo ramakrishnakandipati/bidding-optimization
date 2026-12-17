@@ -1,0 +1,601 @@
+{"ts": "2026-12-17T11:46:33", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10616822429906542, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.006710929807907225, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:46:40", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:47:26", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T11:48:19", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T11:48:19", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T11:48:20", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T11:48:20", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T11:48:21", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T11:48:21", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T11:48:21", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T11:48:22", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T11:48:22", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T11:48:22", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T11:48:22", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T11:48:31", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T11:48:31", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T11:48:32", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T11:48:32", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T11:48:33", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T11:48:33", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T11:48:33", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T11:48:34", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T11:48:34", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T11:48:34", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T11:48:34", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T11:49:33", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T11:49:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:50:22", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:53:56", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T11:53:56", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T11:53:56", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:53:56", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 0.9s"}
+{"ts": "2026-12-17T11:53:56", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T11:53:57", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T11:53:57", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 0.8s"}
+{"ts": "2026-12-17T11:53:57", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 1.8s"}
+{"ts": "2026-12-17T11:53:59", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T11:54:00", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T11:54:01", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T11:54:01", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T11:54:01", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T11:54:02", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T11:54:02", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T11:54:02", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T11:54:02", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 3.4s"}
+{"ts": "2026-12-17T11:54:02", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T11:54:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T11:54:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T11:54:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T11:54:04", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T11:54:04", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.1s"}
+{"ts": "2026-12-17T11:54:04", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T11:54:06", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T11:54:07", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 3.2s"}
+{"ts": "2026-12-17T11:54:07", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T11:54:08", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.9312341127601607, 'beta': [-0.8278169934045202, 0.23653696158171003, -0.2849281838198896, 0.5626895628659014, 0.3603615931416222], 'final_nll': 0.4302244982729816, 'n': 175000, 'censored_frac': 0.34490857142857145}"}
+{"ts": "2026-12-17T11:54:08", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 1.4s"}
+{"ts": "2026-12-17T11:54:08", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T11:54:11", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=1608.2 POAS=2.98"}
+{"ts": "2026-12-17T11:54:11", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 3.2s"}
+{"ts": "2026-12-17T11:54:11", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T11:54:12", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:54:15", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[profit_aware] {'n': 300, 'p50_ms': 11.7945, 'p95_ms': 14.483600000000001, 'p99_ms': 15.658139999999996, 'mean_ms': 12.146403333333334, 'sla_ms': 15.0, 'sla_met_frac': 0.9733333333333334}"}
+{"ts": "2026-12-17T11:54:19", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[standard_roas] {'n': 300, 'p50_ms': 12.3975, 'p95_ms': 14.72935, 'p99_ms': 16.42926999999999, 'mean_ms': 12.974586666666667, 'sla_ms': 15.0, 'sla_met_frac': 0.9666666666666667}"}
+{"ts": "2026-12-17T11:54:19", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 8.1s"}
+{"ts": "2026-12-17T11:54:19", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 24.0s"}
+{"ts": "2026-12-17T11:54:55", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T11:54:55", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T11:54:56", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:54:56", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 0.9s"}
+{"ts": "2026-12-17T11:54:56", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T11:54:57", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T11:54:57", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 0.8s"}
+{"ts": "2026-12-17T11:54:57", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T11:54:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 1.8s"}
+{"ts": "2026-12-17T11:54:59", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T11:55:00", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T11:55:00", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T11:55:01", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T11:55:01", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T11:55:02", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T11:55:02", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T11:55:02", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T11:55:02", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 3.4s"}
+{"ts": "2026-12-17T11:55:02", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T11:55:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T11:55:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T11:55:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T11:55:03", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T11:55:03", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.1s"}
+{"ts": "2026-12-17T11:55:03", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T11:55:06", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T11:55:06", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 3.1s"}
+{"ts": "2026-12-17T11:55:06", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T11:55:07", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.9146315699018809, 'beta': [2.291205145295652, 0.21589094355782126, -0.2538494835980538, 0.5309099365417866, 0.6773916922176066, 0.38906933734464094], 'final_nll': 0.4196570969665071, 'n': 25000, 'censored_frac': 0.34384}"}
+{"ts": "2026-12-17T11:55:07", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 0.7s"}
+{"ts": "2026-12-17T11:55:07", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T11:55:10", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=1763.6 POAS=2.98"}
+{"ts": "2026-12-17T11:55:10", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 3.0s"}
+{"ts": "2026-12-17T11:55:10", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T11:55:10", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:55:14", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[profit_aware] {'n': 300, 'p50_ms': 11.2295, 'p95_ms': 13.116550000000002, 'p99_ms': 14.44479, 'mean_ms': 11.431276666666665, 'sla_ms': 15.0, 'sla_met_frac': 0.9966666666666667}"}
+{"ts": "2026-12-17T11:55:18", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[standard_roas] {'n': 300, 'p50_ms': 11.880500000000001, 'p95_ms': 14.9975, 'p99_ms': 17.159049999999997, 'mean_ms': 12.659573333333332, 'sla_ms': 15.0, 'sla_met_frac': 0.95}"}
+{"ts": "2026-12-17T11:55:18", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 7.7s"}
+{"ts": "2026-12-17T11:55:18", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 22.6s"}
+{"ts": "2026-12-17T11:55:47", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T11:55:47", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T11:55:48", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:55:48", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 0.9s"}
+{"ts": "2026-12-17T11:55:48", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T11:55:49", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T11:55:49", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 0.8s"}
+{"ts": "2026-12-17T11:55:49", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T11:55:50", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 1.8s"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T11:55:51", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T11:55:52", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T11:55:53", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T11:55:53", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T11:55:54", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T11:55:54", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T11:55:54", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T11:55:54", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 3.6s"}
+{"ts": "2026-12-17T11:55:54", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T11:55:55", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T11:55:55", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T11:55:55", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T11:55:55", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T11:55:56", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.2s"}
+{"ts": "2026-12-17T11:55:56", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T11:55:58", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T11:55:59", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 3.0s"}
+{"ts": "2026-12-17T11:55:59", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T11:55:59", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.9146315699018809, 'beta': [2.291205145295652, 0.21589094355782126, -0.2538494835980538, 0.5309099365417866, 0.6773916922176066, 0.38906933734464094], 'final_nll': 0.4196570969665071, 'n': 25000, 'censored_frac': 0.34384}"}
+{"ts": "2026-12-17T11:55:59", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 0.7s"}
+{"ts": "2026-12-17T11:55:59", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T11:56:02", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=5421.0 POAS=2.73"}
+{"ts": "2026-12-17T11:56:02", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 3.0s"}
+{"ts": "2026-12-17T11:56:02", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T11:56:02", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:56:06", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[profit_aware] {'n': 300, 'p50_ms': 11.277, 'p95_ms': 13.532, 'p99_ms': 19.55389999999998, 'mean_ms': 12.06251, 'sla_ms': 15.0, 'sla_met_frac': 0.9766666666666667}"}
+{"ts": "2026-12-17T11:56:10", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[standard_roas] {'n': 300, 'p50_ms': 11.572, 'p95_ms': 14.7314, 'p99_ms': 16.335929999999998, 'mean_ms': 12.145633333333334, 'sla_ms': 15.0, 'sla_met_frac': 0.9666666666666667}"}
+{"ts": "2026-12-17T11:56:10", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 7.7s"}
+{"ts": "2026-12-17T11:56:10", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 23.0s"}
+{"ts": "2026-12-17T11:56:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:56:46", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:57:16", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T11:57:16", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T11:57:17", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T11:57:17", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 0.9s"}
+{"ts": "2026-12-17T11:57:17", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T11:57:18", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T11:57:18", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 0.9s"}
+{"ts": "2026-12-17T11:57:18", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T11:57:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 1.9s"}
+{"ts": "2026-12-17T11:57:20", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T11:57:21", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T11:57:21", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T11:57:22", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T11:57:22", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T11:57:22", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T11:57:23", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T11:57:23", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T11:57:23", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 3.1s"}
+{"ts": "2026-12-17T11:57:23", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T11:57:24", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T11:57:24", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T11:57:24", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T11:57:24", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T11:57:24", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.1s"}
+{"ts": "2026-12-17T11:57:24", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T11:57:26", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T11:57:27", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 3.0s"}
+{"ts": "2026-12-17T11:57:27", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T11:57:28", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.7760933250732025, 'beta': [3.0176871573585347, 0.20665469021732225, -0.24634912760392305, 0.7715115485487716, 0.643685445806323, 0.38192381519835733, 0.09254671119668532, 0.11180506653960354, 0.18395425019240916], 'final_nll': 0.30211363196392, 'n': 25000, 'censored_frac': 0.34384}"}
+{"ts": "2026-12-17T11:57:29", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 1.4s"}
+{"ts": "2026-12-17T11:57:29", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T11:57:32", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=6836.9 POAS=2.56"}
+{"ts": "2026-12-17T11:57:32", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 3.1s"}
+{"ts": "2026-12-17T11:57:32", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T11:57:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:57:36", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[profit_aware] {'n': 300, 'p50_ms': 12.593, 'p95_ms': 16.276100000000007, 'p99_ms': 20.036529999999996, 'mean_ms': 13.314506666666666, 'sla_ms': 15.0, 'sla_met_frac': 0.9033333333333333}"}
+{"ts": "2026-12-17T11:57:40", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[standard_roas] {'n': 300, 'p50_ms': 12.809000000000001, 'p95_ms': 15.88105, 'p99_ms': 16.955879999999997, 'mean_ms': 12.92994, 'sla_ms': 15.0, 'sla_met_frac': 0.8966666666666666}"}
+{"ts": "2026-12-17T11:57:40", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 8.4s"}
+{"ts": "2026-12-17T11:57:40", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 24.0s"}
+{"ts": "2026-12-17T11:57:56", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:58:20", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T11:59:49", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:00:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:03:49", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:04:36", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:05:19", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:05:25", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:05:37", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:05:43", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:06:56", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:07:03", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:07:38", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T12:07:38", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T12:07:40", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T12:07:40", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 1.5s"}
+{"ts": "2026-12-17T12:07:40", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T12:07:41", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T12:07:41", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 1.4s"}
+{"ts": "2026-12-17T12:07:41", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T12:07:44", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T12:07:45", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T12:07:45", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T12:07:45", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T12:07:45", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:07:45", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 3.3s"}
+{"ts": "2026-12-17T12:07:45", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T12:07:46", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T12:07:48", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T12:07:49", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T12:07:50", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T12:07:51", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T12:07:52", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T12:07:52", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T12:07:52", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 7.0s"}
+{"ts": "2026-12-17T12:07:52", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T12:07:53", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T12:07:53", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T12:07:53", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T12:07:53", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T12:07:53", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.8s"}
+{"ts": "2026-12-17T12:07:53", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T12:07:58", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T12:08:00", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 6.2s"}
+{"ts": "2026-12-17T12:08:00", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T12:08:01", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.7760933250732025, 'beta': [3.0176871573585347, 0.20665469021732225, -0.24634912760392305, 0.7715115485487716, 0.643685445806323, 0.38192381519835733, 0.09254671119668532, 0.11180506653960354, 0.18395425019240916], 'final_nll': 0.30211363196392, 'n': 25000, 'censored_frac': 0.34384}"}
+{"ts": "2026-12-17T12:08:02", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 2.2s"}
+{"ts": "2026-12-17T12:08:02", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T12:08:07", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=6836.9 POAS=2.56"}
+{"ts": "2026-12-17T12:08:07", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 5.2s"}
+{"ts": "2026-12-17T12:08:07", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T12:08:07", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:08:11", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[profit_aware] {'n': 300, 'p50_ms': 12.5275, 'p95_ms': 16.392349999999997, 'p99_ms': 18.195419999999995, 'mean_ms': 12.746263333333333, 'sla_ms': 15.0, 'sla_met_frac': 0.8333333333333334}"}
+{"ts": "2026-12-17T12:08:15", "level": "INFO", "logger": "dpa.pipeline", "msg": "latency[standard_roas] {'n': 300, 'p50_ms': 10.048, 'p95_ms': 13.912250000000002, 'p99_ms': 16.555149999999998, 'mean_ms': 10.406693333333333, 'sla_ms': 15.0, 'sla_met_frac': 0.9766666666666667}"}
+{"ts": "2026-12-17T12:08:15", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 7.7s"}
+{"ts": "2026-12-17T12:08:15", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 36.4s"}
+{"ts": "2026-12-17T12:08:22", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:08:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:09:26", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T12:09:26", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T12:09:28", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T12:09:28", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 1.5s"}
+{"ts": "2026-12-17T12:09:28", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T12:09:29", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T12:09:29", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 1.5s"}
+{"ts": "2026-12-17T12:09:29", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T12:09:31", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T12:09:31", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T12:09:32", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:09:33", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 3.3s"}
+{"ts": "2026-12-17T12:09:33", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T12:09:34", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T12:09:35", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T12:09:36", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T12:09:37", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T12:09:38", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T12:09:40", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T12:09:40", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T12:09:40", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 7.0s"}
+{"ts": "2026-12-17T12:09:40", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T12:09:40", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T12:09:41", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T12:09:41", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T12:09:41", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T12:09:41", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.8s"}
+{"ts": "2026-12-17T12:09:41", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T12:09:46", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T12:09:47", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 6.2s"}
+{"ts": "2026-12-17T12:09:47", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T12:09:49", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.7760933250732025, 'beta': [3.0176871573585347, 0.20665469021732225, -0.24634912760392305, 0.7715115485487716, 0.643685445806323, 0.38192381519835733, 0.09254671119668532, 0.11180506653960354, 0.18395425019240916], 'final_nll': 0.30211363196392, 'n': 25000, 'censored_frac': 0.34384}"}
+{"ts": "2026-12-17T12:09:50", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 2.2s"}
+{"ts": "2026-12-17T12:09:50", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T12:09:55", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=6836.9 POAS=2.56"}
+{"ts": "2026-12-17T12:09:55", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 5.3s"}
+{"ts": "2026-12-17T12:09:55", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T12:10:00", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:10:07", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 12.4s"}
+{"ts": "2026-12-17T12:10:07", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 41.2s"}
+{"ts": "2026-12-17T12:10:15", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:10:25", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T12:10:25", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T12:10:26", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 800, 'users': 5000, 'events': 40000, 'ctr': 0.05895, 'cvr_given_click': 0.1806615776081425, 'return_rate': 0.11971830985915492, 'purchases': 426, 'win_rate_logged': 0.345825, 'archetypes': {'standard': 571, 'profit_gem': 84, 'revenue_trap': 81, 'loss_leader': 64}, 'trap_mean_net_margin_pct': 0.04522551696546091, 'gem_mean_net_margin_pct': 0.5445361309591794}"}
+{"ts": "2026-12-17T12:10:26", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 0.2s"}
+{"ts": "2026-12-17T12:10:26", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T12:10:26", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 40000 rows, 44 features"}
+{"ts": "2026-12-17T12:10:26", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 0.3s"}
+{"ts": "2026-12-17T12:10:26", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/5 loss=7.7898"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/5 loss=7.4973"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/5 loss=7.3054"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/5 loss=7.0231"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/5 loss=6.9311"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 800 skus, 571 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 2.3s"}
+{"ts": "2026-12-17T12:10:28", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T12:10:29", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/3 train=1.3969 val=1.1001 {'ctr': 0.5628, 'ctcvr': 0.2103, 'ret': 0.6203, 'margin': 0.0561}"}
+{"ts": "2026-12-17T12:10:29", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/3 train=0.8499 val=0.4715 {'ctr': 0.2513, 'ctcvr': 0.0563, 'ret': 0.2937, 'margin': 0.0571}"}
+{"ts": "2026-12-17T12:10:29", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/3 train=0.5565 val=0.4242 {'ctr': 0.2347, 'ctcvr': 0.0512, 'ret': 0.239, 'margin': 0.0626}"}
+{"ts": "2026-12-17T12:10:29", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 1.0s"}
+{"ts": "2026-12-17T12:10:29", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T12:10:30", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=29"}
+{"ts": "2026-12-17T12:10:30", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=27"}
+{"ts": "2026-12-17T12:10:30", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=0"}
+{"ts": "2026-12-17T12:10:30", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=18"}
+{"ts": "2026-12-17T12:10:30", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 0.7s"}
+{"ts": "2026-12-17T12:10:30", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T12:10:34", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T12:10:36", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 5.7s"}
+{"ts": "2026-12-17T12:10:36", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T12:10:37", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 1.3010526361446682, 'beta': [-3.6048644984371703, 0.23261392601685635, -0.40081541220006384, -0.9775031743259514, 0.6521968280017744, 0.4586525277143086, -0.061439389621775434, -0.005660724741783933, 0.01985418130266203], 'final_nll': 0.6300788237034475, 'n': 4000, 'censored_frac': 0.35675}"}
+{"ts": "2026-12-17T12:10:38", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 2.0s"}
+{"ts": "2026-12-17T12:10:38", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T12:10:41", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=-1187.8 POAS=0.49 | B net=145.9 POAS=1.47"}
+{"ts": "2026-12-17T12:10:41", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 3.4s"}
+{"ts": "2026-12-17T12:10:41", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T12:10:46", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 800 skus, 571 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:10:53", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 12.3s"}
+{"ts": "2026-12-17T12:10:53", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 28.0s"}
+{"ts": "2026-12-17T12:11:00", "level": "INFO", "logger": "dpa.pipeline", "msg": "GPU: {'cuda_available': True, 'device': 'NVIDIA GeForce RTX 3090', 'compute_capability': '8.6', 'cuda_runtime': '13.2', 'torch': '2.15.0+cu132', 'total_vram_mb': 24575.5, 'free_vram_mb': 23336.0, 'allocated_mb': 0.0, 'reserved_mb': 0.0}"}
+{"ts": "2026-12-17T12:11:00", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 1_data_generation"}
+{"ts": "2026-12-17T12:11:01", "level": "INFO", "logger": "dpa.data", "msg": "synthetic data generated: {'skus': 5000, 'users': 50000, 'events': 250000, 'ctr': 0.059708, 'cvr_given_click': 0.17920546660414016, 'return_rate': 0.10504672897196261, 'purchases': 2675, 'win_rate_logged': 0.34484, 'archetypes': {'standard': 3528, 'profit_gem': 548, 'revenue_trap': 492, 'loss_leader': 432}, 'trap_mean_net_margin_pct': 0.041171520235918344, 'gem_mean_net_margin_pct': 0.5374403979156058}"}
+{"ts": "2026-12-17T12:11:01", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 1_data_generation done in 1.6s"}
+{"ts": "2026-12-17T12:11:01", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 2_feature_engineering"}
+{"ts": "2026-12-17T12:11:02", "level": "INFO", "logger": "dpa.features", "msg": "feature store built: 250000 rows, 44 features"}
+{"ts": "2026-12-17T12:11:03", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 2_feature_engineering done in 1.4s"}
+{"ts": "2026-12-17T12:11:03", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 3_two_tower_retrieval"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 1/30 loss=7.1008"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 2/30 loss=6.7865"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 3/30 loss=6.6962"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 4/30 loss=6.6925"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 5/30 loss=6.6682"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 6/30 loss=6.6844"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 7/30 loss=6.6551"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 8/30 loss=6.6506"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 9/30 loss=6.6403"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 10/30 loss=6.6213"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 11/30 loss=6.6263"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 12/30 loss=6.6275"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 13/30 loss=6.6089"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 14/30 loss=6.5932"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 15/30 loss=6.6046"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 16/30 loss=6.6011"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 17/30 loss=6.6095"}
+{"ts": "2026-12-17T12:11:05", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 18/30 loss=6.5769"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 19/30 loss=6.5890"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 20/30 loss=6.5972"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 21/30 loss=6.5602"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 22/30 loss=6.5813"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 23/30 loss=6.5567"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 24/30 loss=6.5655"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 25/30 loss=6.5430"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 26/30 loss=6.5308"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 27/30 loss=6.5084"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 28/30 loss=6.5058"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 29/30 loss=6.5073"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "two-tower epoch 30/30 loss=6.5123"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 3_two_tower_retrieval done in 3.5s"}
+{"ts": "2026-12-17T12:11:06", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 4_esmm_ple_training"}
+{"ts": "2026-12-17T12:11:08", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 1/8 train=1.2421 val=0.6124 {'ctr': 0.2904, 'ctcvr': 0.0817, 'ret': 0.4028, 'margin': 0.1295}"}
+{"ts": "2026-12-17T12:11:09", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 2/8 train=0.5008 val=0.4550 {'ctr': 0.2078, 'ctcvr': 0.0518, 'ret': 0.3153, 'margin': 0.1261}"}
+{"ts": "2026-12-17T12:11:10", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 3/8 train=0.4452 val=0.4520 {'ctr': 0.2052, 'ctcvr': 0.0508, 'ret': 0.3166, 'margin': 0.1256}"}
+{"ts": "2026-12-17T12:11:11", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 4/8 train=0.4307 val=0.4551 {'ctr': 0.205, 'ctcvr': 0.0505, 'ret': 0.3227, 'margin': 0.1276}"}
+{"ts": "2026-12-17T12:11:12", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 5/8 train=0.4196 val=0.4622 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3347, 'margin': 0.1324}"}
+{"ts": "2026-12-17T12:11:13", "level": "INFO", "logger": "dpa.esmm", "msg": "ESMM epoch 6/8 train=0.4073 val=0.4684 {'ctr': 0.2046, 'ctcvr': 0.0505, 'ret': 0.3476, 'margin': 0.1319}"}
+{"ts": "2026-12-17T12:11:13", "level": "INFO", "logger": "dpa.esmm", "msg": "early stopping at epoch 6"}
+{"ts": "2026-12-17T12:11:13", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 4_esmm_ple_training done in 7.0s"}
+{"ts": "2026-12-17T12:11:13", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 5_xgboost_gpu_baseline"}
+{"ts": "2026-12-17T12:11:14", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctr] device=cuda best_iter=65"}
+{"ts": "2026-12-17T12:11:15", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ctcvr] device=cuda best_iter=54"}
+{"ts": "2026-12-17T12:11:15", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[ret] device=cuda best_iter=17"}
+{"ts": "2026-12-17T12:11:15", "level": "INFO", "logger": "dpa.xgb", "msg": "xgb[margin] device=cuda best_iter=39"}
+{"ts": "2026-12-17T12:11:15", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 5_xgboost_gpu_baseline done in 1.9s"}
+{"ts": "2026-12-17T12:11:15", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 6_feature_visualisation"}
+{"ts": "2026-12-17T12:11:19", "level": "INFO", "logger": "dpa.viz", "msg": "feature plots saved: 5"}
+{"ts": "2026-12-17T12:11:21", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 6_feature_visualisation done in 6.3s"}
+{"ts": "2026-12-17T12:11:21", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 7_bid_shader_fit"}
+{"ts": "2026-12-17T12:11:23", "level": "INFO", "logger": "dpa.shader", "msg": "win-rate model fitted: {'sigma': 0.7760933250732025, 'beta': [3.0176871573585347, 0.20665469021732225, -0.24634912760392305, 0.7715115485487716, 0.643685445806323, 0.38192381519835733, 0.09254671119668532, 0.11180506653960354, 0.18395425019240916], 'final_nll': 0.30211363196392, 'n': 25000, 'censored_frac': 0.34384}"}
+{"ts": "2026-12-17T12:11:24", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 7_bid_shader_fit done in 2.2s"}
+{"ts": "2026-12-17T12:11:24", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 8_evaluation"}
+{"ts": "2026-12-17T12:11:29", "level": "INFO", "logger": "dpa.eval", "msg": "auction replay: A net=1357.9 POAS=1.12 | B net=6836.9 POAS=2.56"}
+{"ts": "2026-12-17T12:11:29", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 8_evaluation done in 5.7s"}
+{"ts": "2026-12-17T12:11:29", "level": "INFO", "logger": "dpa.pipeline", "msg": ">>> stage: 9_latency_benchmark"}
+{"ts": "2026-12-17T12:11:34", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:11:41", "level": "INFO", "logger": "dpa.pipeline", "msg": "<<< stage: 9_latency_benchmark done in 12.1s"}
+{"ts": "2026-12-17T12:11:41", "level": "INFO", "logger": "dpa.pipeline", "msg": "PIPELINE COMPLETE in 41.8s"}
+{"ts": "2026-12-17T12:11:49", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}
+{"ts": "2026-12-17T12:11:58", "level": "INFO", "logger": "dpa.retrieval", "msg": "SKU index built: 5000 skus, 3477 pass business filters, backend=torch-cuda"}

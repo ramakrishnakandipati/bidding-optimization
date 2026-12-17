@@ -1,0 +1,78 @@
+{
+  "timings_seconds": {
+    "1_data_generation": 1.56,
+    "2_feature_engineering": 1.37,
+    "3_two_tower_retrieval": 3.5,
+    "4_esmm_ple_training": 7.03,
+    "5_xgboost_gpu_baseline": 1.88,
+    "6_feature_visualisation": 6.33,
+    "7_bid_shader_fit": 2.24,
+    "8_evaluation": 5.65,
+    "9_latency_benchmark": 12.12
+  },
+  "total_seconds": 41.8,
+  "gpu": {
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3090",
+    "compute_capability": "8.6",
+    "cuda_runtime": "13.2",
+    "torch": "2.15.0+cu132",
+    "total_vram_mb": 24575.5,
+    "free_vram_mb": 23336.0,
+    "allocated_mb": 0.0,
+    "reserved_mb": 0.0
+  },
+  "data": {
+    "skus": 5000,
+    "users": 50000,
+    "events": 250000,
+    "ctr": 0.059708,
+    "cvr_given_click": 0.17920546660414016,
+    "return_rate": 0.10504672897196261,
+    "purchases": 2675,
+    "win_rate_logged": 0.34484,
+    "archetypes": {
+      "standard": 3528,
+      "profit_gem": 548,
+      "revenue_trap": 492,
+      "loss_leader": 432
+    },
+    "trap_mean_net_margin_pct": 0.041171520235918344,
+    "gem_mean_net_margin_pct": 0.5374403979156058
+  },
+  "retrieval": {
+    "recall@50_unfiltered": 0.0428380187416332,
+    "recall@50_filtered": 0.03748326639892905,
+    "random_recall@k": 0.01,
+    "final_loss": 6.512346824010213,
+    "backend": "torch-cuda",
+    "n_pass_filters": 3477,
+    "n_skus": 5000
+  },
+  "model_headline": {
+    "ESMM-PLE (CUDA)": {
+      "ctr_auc": 0.7269055874081993,
+      "ctcvr_auc": 0.8111232672082253,
+      "return_auc": 0.7429011666299801,
+      "margin_mae": 30.169710168740114
+    },
+    "XGBoost (GPU)": {
+      "ctr_auc": 0.7360759617214712,
+      "ctcvr_auc": 0.8179191668549046,
+      "return_auc": 0.7413970210580381,
+      "margin_mae": 36.211945826261385
+    }
+  },
+  "auction": {
+    "net_profit_delta": 5479.031890047507,
+    "net_profit_lift_pct": 403.48942921698904,
+    "poas_delta": 1.4409558210454818,
+    "ad_spend_change_pct": -60.67445374703118,
+    "return_writeoff_change_pct": -57.503895352355286,
+    "net_profit_delta_ci95": [
+      5172.085710615322,
+      5761.567066473048
+    ]
+  },
+  "quick": false
+}

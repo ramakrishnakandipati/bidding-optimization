@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# large regenerable data (rebuilt by scripts/run_pipeline.py)
+output/features/raw/
+output/features/*.parquet
+output/models/*.pt
+output/logs/*.jsonl

@@ -1,0 +1,79 @@
+seed: 42
+
+paths:
+  output: output
+
+cuda:
+  enabled: true
+  amp_bf16: true
+  use_faiss_gpu: true        # falls back to torch CUDA matmul when faiss-gpu is absent
+  xgb_device: cuda           # falls back to cpu automatically
+  use_cupy: true             # optional; numpy fallback
+
+data:
+  n_users: 50000
+  n_skus: 5000
+  n_events: 250000
+  holdout_frac: 0.2          # time-ordered split: last 20% of events = test
+  val_frac: 0.1
+
+business:
+  min_net_margin_floor: 0.03   # hard filter: expected net margin % must be >= floor
+  min_stock: 1
+  target_poas: 3.0             # default POAS target (profit / ad spend)
+  roas_target: 4.0             # revenue/ad spend target for Standard DPA
+  halo_attach_profit_cap: 60.0
+  margin_tiers:                # custom_label_0 tiers on net margin %
+    platinum: 0.40
+    gold: 0.25
+    silver: 0.10
+    bronze: 0.03
+
+retrieval:
+  emb_dim: 64
+  hidden: 128
+  epochs: 30
+  batch_size: 2048
+  lr: 0.002
+  temperature: 0.07
+  top_k: 50
+
+ranker:
+  esmm:
+    expert_dim: 96
+    n_shared_experts: 2
+    n_task_experts: 2
+    tower_hidden: 64
+    epochs: 8
+    batch_size: 4096
+    lr: 0.002
+    weight_decay: 0.00001
+    patience: 3
+    loss_weights: {ctr: 1.0, ctcvr: 1.0, ret: 0.5, margin: 0.3}
+  xgb:
+    n_estimators: 250
+    max_depth: 6
+    learning_rate: 0.08
+    subsample: 0.85
+    colsample_bytree: 0.85
+
+bidding:
+  bid_grid_points: 200
+  max_cpm_cap: 2000.0
+  carousel_k: 3
+  min_expected_profit: 0.0
+
+evaluation:
+  sim_candidates_per_auction: 20
+  sim_auctions: 20000
+  budget_min: 10000
+  budget_max: 500000
+
+api:
+  host: 127.0.0.1
+  port: 5055
+  sla_ms: 15.0
+  feed_secret: "dpa-demo-secret-change-me"
+
+ui:
+  port: 8512

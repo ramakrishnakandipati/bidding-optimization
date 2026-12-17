@@ -1,0 +1,15 @@
+{
+  "screenshots": [
+    "flask_swagger_ui.png",
+    "flask_health.png",
+    "flask_metrics.png",
+    "tab1_bid_simulator_bargain_hunter.png",
+    "tab1_bid_simulator.png",
+    "tab2_catalog_economics.png",
+    "tab3_model_performance.png",
+    "tab4_feed_enrichment.png",
+    "tab5_auction_simulator.png"
+  ],
+  "n_errors": 0,
+  "errors": []
+}

@@ -1,0 +1,84 @@
+{
+  "A_standard_roas": {
+    "auctions": 20000,
+    "bids_placed": 19591,
+    "wins": 17810.0,
+    "win_rate_of_bids": 0.9090909090909091,
+    "ad_spend": 11122.888448166374,
+    "gross_revenue": 41902.43218823068,
+    "return_write_offs": 4989.54670347287,
+    "contribution_margin": 12480.800575054087,
+    "net_profit": 1357.9121268877125,
+    "expected_clicks": 1462.1000846145537,
+    "expected_purchases": 217.31296319879385,
+    "ROAS": 3.767225787033616,
+    "POAS": 1.1220826886123783,
+    "avg_paid_cpm": 624.5305136533618,
+    "avg_item_net_margin_pct": 0.2978538457860597
+  },
+  "B_profit_aware": {
+    "auctions": 20000,
+    "bids_placed": 18076,
+    "wins": 12325.0,
+    "win_rate_of_bids": 0.6818433281699491,
+    "ad_spend": 4374.136641349793,
+    "gross_revenue": 25658.527522563534,
+    "return_write_offs": 2120.362988550938,
+    "contribution_margin": 11211.080658285011,
+    "net_profit": 6836.944016935219,
+    "expected_clicks": 835.7204306701032,
+    "expected_purchases": 90.72326411911506,
+    "ROAS": 5.8659638750209915,
+    "POAS": 2.56303850965786,
+    "avg_paid_cpm": 354.8995246531272,
+    "avg_item_net_margin_pct": 0.43693390621991995
+  },
+  "C_margin_rank_no_shading": {
+    "auctions": 20000,
+    "bids_placed": 18076,
+    "wins": 12947.0,
+    "win_rate_of_bids": 0.7162535959283027,
+    "ad_spend": 5436.2982224679,
+    "gross_revenue": 28822.250056364865,
+    "return_write_offs": 2402.068286856233,
+    "contribution_margin": 12728.007730384315,
+    "net_profit": 7291.709507916416,
+    "expected_clicks": 919.0792346486741,
+    "expected_purchases": 109.4972224337908,
+    "ROAS": 5.301815477532893,
+    "POAS": 2.3413004970515066,
+    "avg_paid_cpm": 419.88864002996064,
+    "avg_item_net_margin_pct": 0.44160354259273277
+  },
+  "lift_B_vs_A": {
+    "net_profit_delta": 5479.031890047507,
+    "net_profit_lift_pct": 403.48942921698904,
+    "poas_delta": 1.4409558210454818,
+    "ad_spend_change_pct": -60.67445374703118,
+    "return_writeoff_change_pct": -57.503895352355286,
+    "net_profit_delta_ci95": [
+      5172.085710615322,
+      5761.567066473048
+    ]
+  },
+  "config": {
+    "target_poas": 3.0,
+    "roas_target": 4.0,
+    "n_auctions": 20000,
+    "candidates_per_auction": 20,
+    "method": "expected-value counterfactual replay on time-held-out auctions"
+  },
+  "won_impressions_by_archetype": {
+    "A_standard_roas": {
+      "loss_leader": 2515.0,
+      "profit_gem": 2220.0,
+      "revenue_trap": 1997.0,
+      "standard": 11078.0
+    },
+    "B_profit_aware": {
+      "profit_gem": 2659.0,
+      "revenue_trap": 702.0,
+      "standard": 8964.0
+    }
+  }
+}

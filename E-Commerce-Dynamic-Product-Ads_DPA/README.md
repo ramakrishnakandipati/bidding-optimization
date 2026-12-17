@@ -1,0 +1,163 @@
+# DPA Profit Optimizer
+
+GPU-accelerated **E-Commerce Dynamic Product Ads (DPA)** bidding on **expected net contribution margin** instead of revenue (ROAS).
+It stops ad buyers from overpaying for high-price / low-margin / high-return SKUs ("Revenue Traps") and shifts spend to
+high-margin "Profit Gems", while still valuing loss-leaders that drive halo basket profit.
+
+$$\text{Expected Profit}_{u,i,c} = P(\text{click}\mid u,i,c)\;\times\;P(\text{purchase}\mid u,i,c,\text{click})\;\times\;\text{Expected Basket Net Margin}_i$$
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Offline["Offline pipeline (scripts/run_pipeline.py)"]
+        G[Synthetic generator<br/>catalog, users, RTB logs] --> F[Feature engineering<br/>unit economics, halo, behaviour]
+        F --> TT[Two-Tower retriever<br/>PyTorch CUDA]
+        F --> ES[ESMM-PLE ranker<br/>pCTR, pCTCVR, pReturn, margin]
+        F --> XG[XGBoost GPU baseline]
+        ES --> BS[Censored win-rate fit<br/>+ bid shader]
+        ES --> EV[Evaluator<br/>AUC, calibration, auction replay]
+        BS --> EV
+    end
+    subgraph Online["Online serving (Flask + CUDA)"]
+        REQ[POST /api/v1/bid] --> R1[Stage 1: Top-50 retrieval<br/>stock + margin-floor filters]
+        R1 --> R2[Stage 2: ESMM-PLE scoring]
+        R2 --> R3[Stage 3: POAS max CPM<br/>+ first-price shading]
+        R3 --> RES[BID / NO_BID + carousel + latency]
+    end
+    TT -.artifacts.-> R1
+    ES -.artifacts.-> R2
+    BS -.artifacts.-> R3
+    UI[Streamlit dashboard] --> REQ
+```
+
+```mermaid
+sequenceDiagram
+    participant X as Ad exchange
+    participant API as Flask API
+    participant GPU as CUDA engine
+    X->>API: bid request (user, floor CPM, target POAS, strategy)
+    API->>GPU: user tower -> SKU embeddings matmul -> filter -> Top-50
+    GPU->>GPU: ESMM-PLE on 50 candidates (pCTR, pCVR, pReturn, margin)
+    alt profit_aware
+        GPU->>GPU: EP = pCTCVR x margin ; MaxCPM = EP x 1000 / POAS ; shade over W(b)
+    else standard_roas
+        GPU->>GPU: score = pCTCVR x price ; bid = revenue CPM / ROAS target
+    end
+    GPU-->>API: carousel, bid, decision
+    API-->>X: BID (shaded CPM) or NO_BID  (+ latency ms, SLA flag)
+```
+
+## Mathematics
+
+| Quantity | Formula |
+|---|---|
+| Net SKU margin | $\text{Price} - \text{COGS} - \text{Shipping} - \text{Price}\times pReturn$ |
+| Halo profit | $\min\big((m_{halo}-1)\times 20,\;60\big)$ |
+| Expected basket margin | $\text{Net SKU margin} + \text{halo profit}$ |
+| ESMM | $pCTCVR = pCTR \times pCVR$; loss $=\text{BCE}(pCTR, y_{click}) + \text{BCE}(pCTR\,pCVR, y_{buy})$ over the **entire impression space**, plus masked BCE for $pReturn$ and masked Huber for margin (purchased rows only) |
+| Expected profit | $EP = pCTCVR \times \text{Predicted Net Basket Margin}$ |
+| Max profitable CPM | $\text{MaxCPM} = EP\times 1000 / \text{Target\_POAS}$ |
+| Win-rate curve | $\ln(\text{market}) = \beta^\top\phi + \sigma\varepsilon$, $W(b)=\Phi\big((\ln b-\mu)/\sigma\big)$; fitted by censored MLE (lost auctions: exact clearing price; won auctions: $\text{market}<\text{bid}$) |
+| Shaded bid | $b^\* = \arg\max_{\text{floor}\le b\le \text{MaxCPM}} (EP\times1000 - b)\,W(b)$ — the POAS target is the hard ceiling, surplus is measured against the impression's profit value |
+| POAS / ROAS | $\text{contribution margin}/\text{ad spend}$ ; $\text{revenue}/\text{ad spend}$ |
+| Standard DPA (Policy A) | rank by $pCTCVR\times \text{Price}$, bid $=\text{revenue CPM}/\text{ROAS target}$, no shading |
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate       # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                         # install a CUDA build of torch first for GPU (https://pytorch.org)
+playwright install chromium                             # only for scripts/capture_screenshots.py
+```
+
+Verify the GPU stack:
+
+```bash
+python - <<'EOF'
+import torch, xgboost
+print("torch", torch.__version__, "cuda", torch.version.cuda, "available", torch.cuda.is_available())
+if torch.cuda.is_available(): print(torch.cuda.get_device_name(0))
+import xgboost as xgb, numpy as np
+m = xgb.XGBClassifier(tree_method="hist", device="cuda", n_estimators=5).fit(np.random.rand(200, 4), np.random.randint(0, 2, 200))
+print("xgboost", xgboost.__version__, "GPU OK")
+EOF
+```
+
+Everything falls back to CPU when CUDA is unavailable. `faiss-gpu` is used when installed (Linux/conda); otherwise retrieval is exact
+CUDA matrix multiplication in PyTorch. `cupy`/`cudf` are optional.
+
+## Run
+
+```bash
+python scripts/run_pipeline.py            # data -> features -> train -> eval -> artifacts in output/   (~25 s on an RTX 3090)
+python scripts/run_pipeline.py --quick    # small smoke test
+python -m src.api.flask_app               # API on :5055, Swagger UI at /apidocs
+streamlit run src/ui/streamlit_app.py     # dashboard on :8501 (uses the API when running, else in-process GPU engine)
+python scripts/capture_screenshots.py     # Playwright: launches both, checks for console/HTTP errors, saves output/screenshots/
+pytest tests -q
+```
+
+All seeds are fixed to 42 (NumPy, PyTorch, CUDA, XGBoost). Hyper-parameters, POAS targets, margin floors and CUDA flags live in `config/config.yaml`.
+
+## API (curl)
+
+```bash
+curl -s localhost:5055/health
+
+curl -s -X POST localhost:5055/api/v1/bid -H "Content-Type: application/json" -d '{
+  "user_profile": {"persona": "luxury_buyer"},
+  "auction_context": {"floor_cpm": 8.0, "target_poas": 3.0, "device": "mobile", "exchange": "ex_alpha"},
+  "strategy": "profit_aware", "top_k": 3}'
+# strategy = "standard_roas" gives the revenue-ROAS baseline; user_profile may also be {"user_id": 123}
+
+curl -s -X POST localhost:5055/api/v1/feed/enrich -H "Content-Type: application/json" -d '{
+  "platform": "meta",
+  "skus": [{"sku_id": "A1", "price": 129.0, "cogs": 40.0, "shipping_cost": 8.0, "return_rate": 0.06, "halo_multiplier": 1.1}]}'
+
+curl -s localhost:5055/api/v1/metrics
+curl -s localhost:5055/api/v1/personas
+curl -s -X POST localhost:5055/api/v1/simulate/budget -H "Content-Type: application/json" -d '{"budget": 100000}'
+```
+
+`/api/v1/bid` returns `carousel[]` (`pCTR`, `pCVR`, `pReturn`, `Net_Margin`, ...), `Shaded_Bid_CPM`, `max_profitable_cpm`, `bid_decision`,
+`inference_latency_ms` with a retrieval/ranking/bidding breakdown, and an SLA flag against 15 ms. Request traces go to
+`output/logs/api_telemetry.jsonl`; GPU metadata and VRAM to `output/logs/gpu_telemetry.jsonl`.
+
+`/api/v1/feed/enrich` never returns raw COGS, shipping or margin dollars: only a keyed-HMAC SKU id, a margin tier (`custom_label_0`),
+a value multiplier normalised to the feed median (index 100 = median) and an HMAC signature. Change `api.feed_secret` in the config before real use.
+
+## Results from the reference run (RTX 3090)
+
+Synthetic data: 50,000 users, 5,000 SKUs (492 Revenue Traps at ~4% net margin, 548 Profit Gems at ~54%, 432 loss-leaders), 250,000 events, time-ordered 70/10/20 split.
+
+| Held-out test | ESMM-PLE (CUDA) | XGBoost (GPU) |
+|---|---|---|
+| pCTR AUC | 0.727 | 0.736 |
+| pCTCVR AUC | 0.811 | 0.818 |
+| pReturn AUC | 0.743 | 0.741 |
+| Margin MAE ($) | 30.2 | 36.2 |
+
+Counterfactual auction replay (20,000 held-out auctions, expected-value outcomes, target POAS 3, ROAS target 4):
+
+| Policy | Ad spend | Net profit | POAS | Return write-offs |
+|---|---|---|---|---|
+| A. Standard ROAS DPA | $11,123 | $1,358 | 1.12 | $4,990 |
+| B. Margin-aware + shading | $4,374 | $6,837 | 2.56 | $2,120 |
+| Ablation: margin ranking, bid at MaxCPM (no shading) | $5,436 | $7,292 | 2.34 | $2,402 |
+
+Bootstrap 95% CI of the net-profit difference B − A: [+$5,172, +$5,762]. Shading cuts spend ~20% and lifts POAS versus bidding at MaxCPM, at a ~6%
+lower absolute profit; the win-rate model is only as sharp as the ranker (σ ≈ 0.78 in log space), so on this data shading is a POAS-efficiency lever rather than a profit maximiser.
+Median `/bid` latency is ~9 ms (p95 ≈ 12 ms, 99% of requests under the 15 ms SLA; varies with machine load). Two-Tower recall@50 is 3.7% with business filters (random: 1%).
+
+## Caveats
+
+* Data is synthetic. Engagement rates are inflated (CTR ≈ 6%, CVR|click ≈ 18%) to give enough purchase/return labels, so CPM values are on a scaled-up grid and absolute dollars should not be read as production benchmarks.
+* The replay evaluates policies against the generator's latent ground-truth probabilities and market-price model; it demonstrates the mechanism, not real-world lift.
+* Refunds are written off at full price in the margin definition (matching the Net SKU Margin formula in expectation).
+
+## Layout
+
+```
+config/config.yaml   src/{utils,data,features,retrieval,models,evaluation,api,ui}   scripts/   tests/   output/{models,plots,features,metrics,screenshots,logs}
+```

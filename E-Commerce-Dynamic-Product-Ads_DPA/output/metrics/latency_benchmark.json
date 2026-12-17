@@ -1,0 +1,32 @@
+{
+  "profit_aware": {
+    "n": 300,
+    "p50_ms": 9.503499999999999,
+    "p95_ms": 11.47525,
+    "p99_ms": 12.708849999999996,
+    "mean_ms": 9.620946666666667,
+    "sla_ms": 15.0,
+    "sla_met_frac": 0.9966666666666667
+  },
+  "standard_roas": {
+    "n": 300,
+    "p50_ms": 8.243,
+    "p95_ms": 10.5272,
+    "p99_ms": 11.750669999999996,
+    "mean_ms": 8.505543333333334,
+    "sla_ms": 15.0,
+    "sla_met_frac": 1.0
+  },
+  "device": "NVIDIA GeForce RTX 3090",
+  "gpu_memory": {
+    "cuda_available": true,
+    "device": "NVIDIA GeForce RTX 3090",
+    "compute_capability": "8.6",
+    "cuda_runtime": "13.2",
+    "torch": "2.15.0+cu132",
+    "total_vram_mb": 24575.5,
+    "free_vram_mb": 23256.0,
+    "allocated_mb": 2.1,
+    "reserved_mb": 24.0
+  }
+}
