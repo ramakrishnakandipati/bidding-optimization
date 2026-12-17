@@ -1,0 +1,290 @@
+{
+  "n_impressions": 21344,
+  "budget_usd": 2901.426953125,
+  "seed": 7,
+  "naive_cpa": {
+    "impressions_offered": 21344,
+    "impressions_won": 8107,
+    "spend_usd": 2901.3984375,
+    "clicks": 106,
+    "applications": 35,
+    "approved_cards": 8,
+    "ecac_usd": 362.6748046875,
+    "cost_per_application_usd": 82.89709821428572,
+    "issuer_revenue_usd": 3000.0,
+    "net_issuer_profit_usd": 98.6015625,
+    "win_rate": 0.379825712143928
+  },
+  "approval_aware": {
+    "impressions_offered": 21344,
+    "impressions_won": 14097,
+    "spend_usd": 2629.014999707222,
+    "clicks": 228,
+    "applications": 57,
+    "approved_cards": 21,
+    "ecac_usd": 125.19119046224867,
+    "cost_per_application_usd": 46.12307017030214,
+    "issuer_revenue_usd": 7200.0,
+    "net_issuer_profit_usd": 4570.985000292778,
+    "win_rate": 0.6604666416791605
+  },
+  "naive_by_publisher": {
+    "Cash_Advance_Subprime": {
+      "won": 1299,
+      "spend_usd": 719.6961669921875,
+      "clicks": 33,
+      "applications": 10,
+      "approved_cards": 0,
+      "revenue_usd": 0.0
+    },
+    "Gaming_Casual": {
+      "won": 631,
+      "spend_usd": 158.71841430664062,
+      "clicks": 4,
+      "applications": 0,
+      "approved_cards": 0,
+      "revenue_usd": 0.0
+    },
+    "Mainstream_News": {
+      "won": 2395,
+      "spend_usd": 402.01934814453125,
+      "clicks": 15,
+      "applications": 2,
+      "approved_cards": 0,
+      "revenue_usd": 0.0
+    },
+    "Personal_Finance": {
+      "won": 2016,
+      "spend_usd": 811.8455810546875,
+      "clicks": 25,
+      "applications": 10,
+      "approved_cards": 4,
+      "revenue_usd": 1200.0
+    },
+    "Travel_Rewards": {
+      "won": 1766,
+      "spend_usd": 809.1188354492188,
+      "clicks": 29,
+      "applications": 13,
+      "approved_cards": 4,
+      "revenue_usd": 1800.0
+    }
+  },
+  "aware_by_publisher": {
+    "Cash_Advance_Subprime": {
+      "won": 73,
+      "spend_usd": 16.964910720825195,
+      "clicks": 4,
+      "applications": 1,
+      "approved_cards": 0,
+      "revenue_usd": 0.0
+    },
+    "Gaming_Casual": {
+      "won": 1658,
+      "spend_usd": 43.742339090347286,
+      "clicks": 14,
+      "applications": 1,
+      "approved_cards": 0,
+      "revenue_usd": 0.0
+    },
+    "Mainstream_News": {
+      "won": 3130,
+      "spend_usd": 128.0253517789841,
+      "clicks": 27,
+      "applications": 2,
+      "approved_cards": 0,
+      "revenue_usd": 0.0
+    },
+    "Personal_Finance": {
+      "won": 4715,
+      "spend_usd": 1113.9449050598146,
+      "clicks": 78,
+      "applications": 23,
+      "approved_cards": 9,
+      "revenue_usd": 2850.0
+    },
+    "Travel_Rewards": {
+      "won": 4521,
+      "spend_usd": 1326.3374930572509,
+      "clicks": 105,
+      "applications": 30,
+      "approved_cards": 12,
+      "revenue_usd": 4350.0
+    }
+  },
+  "pid_trace": [
+    {
+      "hour": 0,
+      "spend_usd": 102.63133803081513,
+      "planned_usd": 120.89278971354167,
+      "lambda": -0.007552746415231829,
+      "bids": 901
+    },
+    {
+      "hour": 1,
+      "spend_usd": 195.34986597061157,
+      "planned_usd": 241.78557942708335,
+      "lambda": -0.020464119015769482,
+      "bids": 766
+    },
+    {
+      "hour": 2,
+      "spend_usd": 302.1046228647232,
+      "planned_usd": 362.6783691406251,
+      "lambda": -0.25,
+      "bids": 804
+    },
+    {
+      "hour": 3,
+      "spend_usd": 391.9307955360412,
+      "planned_usd": 483.5711588541667,
+      "lambda": -0.25,
+      "bids": 592
+    },
+    {
+      "hour": 4,
+      "spend_usd": 467.78723345756526,
+      "planned_usd": 604.4639485677084,
+      "lambda": -0.25,
+      "bids": 468
+    },
+    {
+      "hour": 5,
+      "spend_usd": 518.7284955558777,
+      "planned_usd": 725.3567382812502,
+      "lambda": -0.25,
+      "bids": 312
+    },
+    {
+      "hour": 6,
+      "spend_usd": 551.3348267784119,
+      "planned_usd": 846.2495279947917,
+      "lambda": -0.25,
+      "bids": 202
+    },
+    {
+      "hour": 7,
+      "spend_usd": 578.8384807300567,
+      "planned_usd": 967.1423177083334,
+      "lambda": -0.25,
+      "bids": 181
+    },
+    {
+      "hour": 8,
+      "spend_usd": 612.8748153686523,
+      "planned_usd": 1088.035107421875,
+      "lambda": -0.25,
+      "bids": 206
+    },
+    {
+      "hour": 9,
+      "spend_usd": 643.4458298654556,
+      "planned_usd": 1208.9278971354167,
+      "lambda": -0.25,
+      "bids": 247
+    },
+    {
+      "hour": 10,
+      "spend_usd": 698.8932166204452,
+      "planned_usd": 1329.8206868489585,
+      "lambda": -0.25,
+      "bids": 353
+    },
+    {
+      "hour": 11,
+      "spend_usd": 794.2899338226317,
+      "planned_usd": 1450.7134765625003,
+      "lambda": -0.25,
+      "bids": 526
+    },
+    {
+      "hour": 12,
+      "spend_usd": 898.6222521476744,
+      "planned_usd": 1571.6062662760417,
+      "lambda": -0.25,
+      "bids": 586
+    },
+    {
+      "hour": 13,
+      "spend_usd": 1022.5430017166136,
+      "planned_usd": 1692.4990559895834,
+      "lambda": -0.25,
+      "bids": 738
+    },
+    {
+      "hour": 14,
+      "spend_usd": 1142.7267351570129,
+      "planned_usd": 1813.391845703125,
+      "lambda": -0.25,
+      "bids": 651
+    },
+    {
+      "hour": 15,
+      "spend_usd": 1284.2520979042051,
+      "planned_usd": 1934.2846354166668,
+      "lambda": -0.25,
+      "bids": 757
+    },
+    {
+      "hour": 16,
+      "spend_usd": 1427.8832510910033,
+      "planned_usd": 2055.1774251302086,
+      "lambda": -0.25,
+      "bids": 706
+    },
+    {
+      "hour": 17,
+      "spend_usd": 1572.546980342865,
+      "planned_usd": 2176.07021484375,
+      "lambda": -0.25,
+      "bids": 706
+    },
+    {
+      "hour": 18,
+      "spend_usd": 1747.1945139656068,
+      "planned_usd": 2296.9630045572917,
+      "lambda": -0.25,
+      "bids": 831
+    },
+    {
+      "hour": 19,
+      "spend_usd": 1954.561715423584,
+      "planned_usd": 2417.8557942708335,
+      "lambda": -0.25,
+      "bids": 1038
+    },
+    {
+      "hour": 20,
+      "spend_usd": 2116.1850113048554,
+      "planned_usd": 2538.7485839843753,
+      "lambda": -0.25,
+      "bids": 823
+    },
+    {
+      "hour": 21,
+      "spend_usd": 2290.1778246040344,
+      "planned_usd": 2659.641373697917,
+      "lambda": -0.25,
+      "bids": 901
+    },
+    {
+      "hour": 22,
+      "spend_usd": 2456.113892794609,
+      "planned_usd": 2780.534163411459,
+      "lambda": -0.25,
+      "bids": 894
+    },
+    {
+      "hour": 23,
+      "spend_usd": 2629.0149997072217,
+      "planned_usd": 2901.4269531250006,
+      "lambda": -0.25,
+      "bids": 902
+    }
+  ],
+  "circuit_breaker_events": [],
+  "uplift": {
+    "ecac_reduction_pct": 65.48114485920242,
+    "net_profit_delta_usd": 4472.383437792778
+  }
+}

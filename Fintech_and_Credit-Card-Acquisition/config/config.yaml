@@ -1,0 +1,79 @@
+seed: 42
+
+data:
+  n_rows: 150000
+  n_days: 14            # event days 0..13; snapshot taken at end of day 13
+  train_end_day: 10     # train: days 0-9, val: 10-11, test: 12-13
+  val_end_day: 12
+  max_underwriting_hours: 168
+
+esmm:
+  emb_dim: 8
+  cross_layers: 3
+  deep_dim: 32
+  expert_dim: 32
+  n_shared_experts: 2
+  n_task_experts: 2
+  ple_levels: 2
+  tower_dim: 16
+  dropout: 0.15
+  epochs: 8
+  ablation_epochs: 8
+  batch_size: 1024
+  lr: 0.0008
+  weight_decay: 0.02
+  aux_weight: 0.5        # conditional (click->app, app->approval) auxiliary BCE weight
+  bounty_weight: 0.3
+  bounty_scale: 100.0
+  huber_delta: 1.0
+  ipw_clip: 8.0
+
+shader:
+  hidden: 96
+  emb_dim: 8
+  epochs: 16
+  batch_size: 4096
+  lr: 0.003
+
+xgb:
+  n_estimators: 300
+  max_depth: 5
+  learning_rate: 0.06
+  subsample: 0.85
+  colsample_bytree: 0.9
+
+bidding:
+  grid_points: 256
+  min_surplus_cpm: 1.0       # DROP_UNPROFITABLE when expected surplus at b* is below this
+  bid_cap_cpm: 2000.0
+  naive_cpa_target_usd: 85.0 # naive bidder pays up to this per *application*
+  use_cupy: auto             # auto | true | false  (CuPy grid search with torch/NumPy fallback)
+  use_torch_compile: auto    # auto = only where triton is available
+
+pid:
+  kp: 0.9
+  ki: 0.25
+  kd: 0.05
+  lam_min: -0.25
+  lam_max: 3.0
+  target_ecac_usd: 150.0
+  ecac_weight: 0.5
+  horizon_hours: 24
+
+breaker:
+  oe_penalty_threshold: 0.65
+  oe_throttle_threshold: 0.40
+  min_applications: 60
+  min_expected_approvals: 5.0
+  window: 400
+
+ecoa:
+  air_threshold: 0.80
+
+api:
+  host: 127.0.0.1
+  port: 5000
+  sla_ms: 15.0
+
+ui:
+  port: 8501

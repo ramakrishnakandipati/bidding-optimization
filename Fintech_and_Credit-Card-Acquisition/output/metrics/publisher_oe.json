@@ -1,0 +1,283 @@
+{
+  "table": [
+    {
+      "dimension": "publisher",
+      "key": "Cash_Advance_Subprime",
+      "applications": 148,
+      "expected": 2.5318837203349496,
+      "observed": 2.0,
+      "oe_ratio": 0.7899256920595922
+    },
+    {
+      "dimension": "publisher",
+      "key": "Gaming_Casual",
+      "applications": 6,
+      "expected": 1.061911714224434,
+      "observed": 1.0,
+      "oe_ratio": 0.9416978705525899
+    },
+    {
+      "dimension": "publisher",
+      "key": "Mainstream_News",
+      "applications": 29,
+      "expected": 2.350391237414597,
+      "observed": 2.0,
+      "oe_ratio": 0.8509221648562546
+    },
+    {
+      "dimension": "publisher",
+      "key": "Personal_Finance",
+      "applications": 148,
+      "expected": 67.16153103335617,
+      "observed": 74.47060174953182,
+      "oe_ratio": 1.1088282325271228
+    },
+    {
+      "dimension": "publisher",
+      "key": "Travel_Rewards",
+      "applications": 160,
+      "expected": 83.14307002244227,
+      "observed": 82.43905776823546,
+      "oe_ratio": 0.9915325203409402
+    },
+    {
+      "dimension": "ssp",
+      "key": "ssp_alpha",
+      "applications": 100,
+      "expected": 43.22073645701017,
+      "observed": 41.15104656606217,
+      "oe_ratio": 0.9521134978112501
+    },
+    {
+      "dimension": "ssp",
+      "key": "ssp_beta",
+      "applications": 91,
+      "expected": 37.00929229415446,
+      "observed": 33.66389623875105,
+      "oe_ratio": 0.9096065920738557
+    },
+    {
+      "dimension": "ssp",
+      "key": "ssp_delta",
+      "applications": 76,
+      "expected": 17.760995559962975,
+      "observed": 17.625367545316173,
+      "oe_ratio": 0.9923637155254666
+    },
+    {
+      "dimension": "ssp",
+      "key": "ssp_epsilon",
+      "applications": 61,
+      "expected": 13.086704422007454,
+      "observed": 16.236360313662946,
+      "oe_ratio": 1.2406760166722208
+    },
+    {
+      "dimension": "ssp",
+      "key": "ssp_gamma",
+      "applications": 93,
+      "expected": 36.19011040683339,
+      "observed": 38.18803128960948,
+      "oe_ratio": 1.055206266582675
+    },
+    {
+      "dimension": "ssp",
+      "key": "ssp_zeta",
+      "applications": 70,
+      "expected": 8.980948587803956,
+      "observed": 15.044957564365458,
+      "oe_ratio": 1.6752080715389428
+    }
+  ],
+  "seed_events": [
+    {
+      "publisher": "Cash_Advance_Subprime",
+      "ssp": "ssp_alpha",
+      "n": 12,
+      "expected": 0.15142823816779977,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Cash_Advance_Subprime",
+      "ssp": "ssp_beta",
+      "n": 10,
+      "expected": 0.43285019764772137,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Cash_Advance_Subprime",
+      "ssp": "ssp_delta",
+      "n": 30,
+      "expected": 0.5853807750942349,
+      "observed": 0.9874022631062934
+    },
+    {
+      "publisher": "Cash_Advance_Subprime",
+      "ssp": "ssp_epsilon",
+      "n": 35,
+      "expected": 0.6162294713262331,
+      "observed": 0.9796325772418019
+    },
+    {
+      "publisher": "Cash_Advance_Subprime",
+      "ssp": "ssp_gamma",
+      "n": 17,
+      "expected": 0.31276514263151634,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Cash_Advance_Subprime",
+      "ssp": "ssp_zeta",
+      "n": 44,
+      "expected": 0.3876342654885597,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Gaming_Casual",
+      "ssp": "ssp_beta",
+      "n": 1,
+      "expected": 0.05764947831630707,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Gaming_Casual",
+      "ssp": "ssp_epsilon",
+      "n": 1,
+      "expected": 0.11235550791025162,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Gaming_Casual",
+      "ssp": "ssp_zeta",
+      "n": 4,
+      "expected": 0.8768290177910825,
+      "observed": 0.9830949697614247
+    },
+    {
+      "publisher": "Mainstream_News",
+      "ssp": "ssp_alpha",
+      "n": 5,
+      "expected": 0.3974872781816488,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Mainstream_News",
+      "ssp": "ssp_beta",
+      "n": 4,
+      "expected": 0.09789578336574686,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Mainstream_News",
+      "ssp": "ssp_delta",
+      "n": 7,
+      "expected": 0.5167514824930365,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Mainstream_News",
+      "ssp": "ssp_epsilon",
+      "n": 5,
+      "expected": 0.6447403964425631,
+      "observed": 0.0
+    },
+    {
+      "publisher": "Mainstream_News",
+      "ssp": "ssp_gamma",
+      "n": 3,
+      "expected": 0.4720246884971857,
+      "observed": 1.0
+    },
+    {
+      "publisher": "Mainstream_News",
+      "ssp": "ssp_zeta",
+      "n": 5,
+      "expected": 0.18888103025276667,
+      "observed": 0.9988962472406182
+    },
+    {
+      "publisher": "Personal_Finance",
+      "ssp": "ssp_alpha",
+      "n": 36,
+      "expected": 15.84594749655625,
+      "observed": 17.664761657945967
+    },
+    {
+      "publisher": "Personal_Finance",
+      "ssp": "ssp_beta",
+      "n": 37,
+      "expected": 14.227312511718967,
+      "observed": 8.751513452092201
+    },
+    {
+      "publisher": "Personal_Finance",
+      "ssp": "ssp_delta",
+      "n": 18,
+      "expected": 7.310974979531476,
+      "observed": 8.297992485505835
+    },
+    {
+      "publisher": "Personal_Finance",
+      "ssp": "ssp_epsilon",
+      "n": 13,
+      "expected": 5.292127528309752,
+      "observed": 7.676250369384214
+    },
+    {
+      "publisher": "Personal_Finance",
+      "ssp": "ssp_gamma",
+      "n": 37,
+      "expected": 15.941068498507002,
+      "observed": 20.944765383849365
+    },
+    {
+      "publisher": "Personal_Finance",
+      "ssp": "ssp_zeta",
+      "n": 7,
+      "expected": 1.806021135036124,
+      "observed": 2.619513913349771
+    },
+    {
+      "publisher": "Travel_Rewards",
+      "ssp": "ssp_alpha",
+      "n": 47,
+      "expected": 23.584211393201056,
+      "observed": 20.518098515608877
+    },
+    {
+      "publisher": "Travel_Rewards",
+      "ssp": "ssp_beta",
+      "n": 39,
+      "expected": 19.160547505059185,
+      "observed": 21.80594507932331
+    },
+    {
+      "publisher": "Travel_Rewards",
+      "ssp": "ssp_delta",
+      "n": 21,
+      "expected": 7.840094281711707,
+      "observed": 6.917807325719342
+    },
+    {
+      "publisher": "Travel_Rewards",
+      "ssp": "ssp_epsilon",
+      "n": 7,
+      "expected": 3.423945320777751,
+      "observed": 3.616481232424501
+    },
+    {
+      "publisher": "Travel_Rewards",
+      "ssp": "ssp_gamma",
+      "n": 36,
+      "expected": 15.930922446846798,
+      "observed": 12.065059507700202
+    },
+    {
+      "publisher": "Travel_Rewards",
+      "ssp": "ssp_zeta",
+      "n": 10,
+      "expected": 3.6016944792451513,
+      "observed": 6.6586339861776445
+    }
+  ]
+}

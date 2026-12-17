@@ -1,0 +1,19 @@
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14
+scikit-learn>=1.4
+joblib>=1.3
+pyyaml>=6.0
+torch>=2.2          # CUDA build recommended (tested with 2.15 + cu132)
+xgboost>=2.0
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
+flask>=3.0
+flasgger>=0.9.7
+pydantic>=2.5
+requests>=2.31
+streamlit>=1.35
+pytest>=8.0
+playwright>=1.44    # then: python -m playwright install chromium
+# optional: cupy-cuda12x  (vectorised GPU grid search; torch/NumPy fallback is automatic)

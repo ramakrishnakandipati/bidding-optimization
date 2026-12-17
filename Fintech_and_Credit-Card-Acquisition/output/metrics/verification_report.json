@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "API reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Streamlit reachable",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Swagger UI lists endpoints",
+      "passed": true,
+      "detail": "9 operations"
+    },
+    {
+      "check": "/health ok + model loaded",
+      "passed": true,
+      "detail": "gpu=NVIDIA GeForce RTX 3090 cuda=True"
+    },
+    {
+      "check": "POST /api/v1/bid schema",
+      "passed": true,
+      "detail": "decision=BID"
+    },
+    {
+      "check": "bid latency < 15ms SLA",
+      "passed": true,
+      "detail": "1.7497 ms"
+    },
+    {
+      "check": "subprime trap is dropped",
+      "passed": true,
+      "detail": "pApproval=0.001 EV=1.22"
+    },
+    {
+      "check": "validation error returns 422",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "Streamlit tab '1 \u00b7 Live Bid Simulator' renders",
+      "passed": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "check": "Streamlit tab '2 \u00b7 Adverse Selection Replay' renders",
+      "passed": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "check": "Streamlit tab '3 \u00b7 Model Diagnostics' renders",
+      "passed": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "check": "Streamlit tab '4 \u00b7 Supply Quality & Circuit Breaker' renders",
+      "passed": true,
+      "detail": "exceptions=0"
+    },
+    {
+      "check": "Streamlit tab '5 \u00b7 Fair Lending (ECOA)' renders",
+      "passed": true,
+      "detail": "exceptions=0"
+    }
+  ],
+  "screenshots": [
+    "api_bid_response.png",
+    "health.png",
+    "swagger_apidocs.png",
+    "tab1_live_bid_simulator.png",
+    "tab2_adverse_selection_replay.png",
+    "tab3_model_diagnostics.png",
+    "tab4_circuit_breaker.png",
+    "tab5_fair_lending_ecoa.png"
+  ]
+}

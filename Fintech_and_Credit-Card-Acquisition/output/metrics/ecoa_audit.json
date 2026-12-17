@@ -1,0 +1,62 @@
+{
+  "feature_exclusion": {
+    "protected_columns": [
+      "shadow_protected_group"
+    ],
+    "leaked_columns": [],
+    "tensor_width": 14,
+    "expected_width": 14,
+    "tensor_width_matches_schema": true,
+    "passed": true
+  },
+  "selection_parity": {
+    "selection_rate": {
+      "Cohort_A": 0.7298958931059923,
+      "Cohort_B": 0.6785016864903248,
+      "Cohort_C": 0.6734054669703873
+    },
+    "reference_group": "Cohort_A",
+    "air": {
+      "Cohort_A": 1.0,
+      "Cohort_B": 0.9295869354779281,
+      "Cohort_C": 0.9226048171127307
+    },
+    "min_air": 0.9226048171127307,
+    "n": {
+      "Cohort_A": 12199,
+      "Cohort_B": 5633,
+      "Cohort_C": 3512
+    }
+  },
+  "mean_expected_value_cpm_by_group": {
+    "Cohort_A": 325.76873779296875,
+    "Cohort_B": 297.9660949707031,
+    "Cohort_C": 290.3227844238281
+  },
+  "value_parity_ratio": {
+    "Cohort_A": 1.0,
+    "Cohort_B": 0.9146552765909213,
+    "Cohort_C": 0.8911928946611596
+  },
+  "proxy_leakage_auc": {
+    "Cohort_A": 0.5320147063654752,
+    "Cohort_B": 0.4780491794678158,
+    "Cohort_C": 0.4739899176674014
+  },
+  "air_threshold": 0.8,
+  "air_passed": true,
+  "compliant": true,
+  "min_air_within_publisher": {
+    "Cash_Advance_Subprime": 0.7367294520547945,
+    "Travel_Rewards": 0.9986089715201699,
+    "Mainstream_News": 0.9075279106858054,
+    "Personal_Finance": 0.9929887342611001,
+    "Gaming_Casual": 1.0
+  },
+  "decision_rule": "selection = final decision is BID at lambda=0 (no circuit breaker) on held-out test traffic",
+  "cohorts": [
+    "Cohort_A",
+    "Cohort_B",
+    "Cohort_C"
+  ]
+}

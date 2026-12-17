@@ -1,0 +1,13 @@
+model,head,roc_auc,pr_auc,logloss,ece
+ESMM (raw),ctr,0.62891,0.02785,0.08086,0.00247
+ESMM (raw),cvr,0.62836,0.25974,0.4752,0.03867
+ESMM (raw),approval,0.72202,0.45378,0.56664,0.05858
+ESMM (raw),approved_per_impression,0.78105,0.00285,0.00766,0.00056
+ESMM (calibrated),ctr,0.6194,0.02422,0.0807,0.00275
+ESMM (calibrated),cvr,0.62836,0.25974,0.4752,0.03867
+ESMM (calibrated),approval,0.72202,0.45378,0.56664,0.05858
+ESMM (calibrated),approved_per_impression,0.78466,0.00315,0.0076,0.00059
+XGBoost CUDA,ctr,0.63883,0.02702,0.08105,0.00404
+XGBoost CUDA,cvr,0.63069,0.26196,0.52133,0.0872
+XGBoost CUDA,approval,0.68517,0.43845,0.68835,0.14432
+XGBoost CUDA,approved_per_impression,0.75708,0.00293,0.00823,0.00089
