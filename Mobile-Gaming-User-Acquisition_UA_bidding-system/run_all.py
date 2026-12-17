@@ -29,13 +29,13 @@ EXPECTED = {
     "data": ["impressions.parquet", "mmp_postbacks.parquet", "d0d1_telemetry.parquet", "pseudo_labels.parquet", "test_eval.parquet"],
     "models": ["student_dcnv2_ple.pt", "bid_shader.pt", "encoder.json", "calibrators.json", "model_meta.json", "teacher_xgb_d30_total.json",
                "teacher_xgb_d30_payer.json", "teacher_xgb_d7_total.json"],
-    "metrics": ["data_summary.json", "teacher_metrics.json", "evaluation.json", "evaluation_summary.csv", "auction_benchmark.json", "training_history.json",
+    "metrics": ["data_summary.json", "flow_examples.json", "teacher_metrics.json", "evaluation.json", "evaluation_summary.csv", "auction_benchmark.json", "training_history.json",
                 "pipeline_summary.json", "auction_budget_sweep.json", "api_latency.json", "verification_report.json"],
     "plots": ["ltv_heavy_tail_distribution.png", "calibration_reliability_curves.png", "pltv_decile_lift.png", "bid_shading_surplus_curves.png",
               "pid_budget_pacing_trajectory.png", "auction_strategy_comparison.png", "teacher_feature_importance.png", "student_teacher_alignment.png",
               "training_convergence.png", "segment_ltv_heatmap.png", "engine_latency_percentiles.png", "api_latency_histogram.png"],
     "logs": ["pipeline.log", "api.log", "flask_stdout.log", "streamlit_stdout.log"],
-    "screenshots": ["flask_swagger_ui.png", "flask_health.png", "tab1_bid_inspector.png", "tab2_cohort_explorer.png", "tab3_auction_simulator.png",
+    "screenshots": ["flask_swagger_ui.png", "flask_health.png", "tab0_end_to_end_flow.png", "tab1_bid_inspector.png", "tab2_cohort_explorer.png", "tab3_auction_simulator.png",
                     "tab4_distillation_diagnostics.png", "tab5_api_latency_monitor.png"],
 }
 

@@ -42,5 +42,5 @@
   "meets_r2_target": true,
   "n_pseudo_labelled": 2551,
   "pseudo_vs_truth_r2_d30": 0.8426062908003953,
-  "fit_seconds": 5.2
+  "fit_seconds": 7.3
 }

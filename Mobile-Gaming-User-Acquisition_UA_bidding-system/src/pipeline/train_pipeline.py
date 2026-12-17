@@ -219,6 +219,46 @@ def ltv_eval(pred: dict, df: pd.DataFrame, mask: np.ndarray, tag: str) -> dict:
             "top_decile_revenue_share": dl[0]["share_of_revenue"], "top3_decile_revenue_share": dl[2]["cum_share"], "decile_lift": dl}
 
 
+def build_flow_examples(test_df: pd.DataFrame, teacher, vcal: dict, mature_t, recent_t) -> dict:
+    """Two concrete installers per case for the end-to-end flow tab: raw record -> telemetry -> teacher -> student."""
+    from ..data.features import TELEMETRY_COLS
+    imp_cols = ["publisher_bundle_id", "creative_id", "device_tier", "publisher_genre", "ad_format", "os", "skan_privacy_flag", "connection_type",
+                "country_tier", "hour_of_day", "floor_price_ecpm"]
+    pl30 = vcal["pltv30"].cpu().numpy()
+    pipm = vcal["pipm"].cpu().numpy()
+
+    def pick(mask, kind, k=2):
+        d = test_df[mask]
+        if kind == "whale":
+            d = d[d.ltv_d30 >= 100].sort_values("ltv_d30")
+        elif kind == "payer":
+            d = d[(d.iap_d30 > 0) & (d.ltv_d30 < 100)].sort_values("ltv_d30")
+        else:
+            d = d[d.iap_d30 == 0].sort_values("ltv_d30")
+        return d.iloc[np.linspace(len(d) // 3, 2 * len(d) // 3, k).astype(int)] if len(d) >= k else d
+
+    def pack(row, group):
+        i = int(np.where(test_df.imp_id.values == row.imp_id)[0][0])
+        tp = teacher.predict(test_df.iloc[[i]], 30)
+        return {"group": group, "imp_id": int(row.imp_id), "impression": {c: (row[c].item() if hasattr(row[c], "item") else row[c]) for c in imp_cols},
+                "auction": {"logged_bid_ecpm": float(row.logged_bid_ecpm), "won": int(row.won), "observed_clearing_ecpm": float(row.market_clearing_ecpm),
+                            "true_clearing_ecpm": float(row.gt_clearing_ecpm)},
+                "outcome": {"clicked": int(row.clicked), "installed": int(row.installed), "d30_matured": int(row.d30_matured), "ltv_d7": float(row.ltv_d7), "ltv_d30": float(row.ltv_d30),
+                            "attribution": row.attribution},
+                "telemetry": {c: float(row[c]) for c in TELEMETRY_COLS},
+                "teacher": {"pred_ltv_d30": float(tp["total"][0]), "p_pay": float(tp["p_pay"][0]), "pseudo_iap_d30": float(tp["y_iap"][0]), "pseudo_iaa_d30": float(tp["iaa"][0])},
+                "student": {"pIPM_calibrated": float(pipm[i]), "pLTV_D30_calibrated": float(pl30[i])}}
+
+    ex = {"mature": [], "recent": []}
+    for kind in ("whale", "nonpayer"):
+        for _, r in pick(mature_t, kind).head(2).iterrows():
+            ex["mature"].append(pack(r, f"mature {kind}"))
+    for kind in ("whale", "nonpayer"):
+        for _, r in pick(recent_t, kind).head(2).iterrows():
+            ex["recent"].append(pack(r, f"recent {kind}"))
+    return ex
+
+
 def run(cfg: dict | None = None) -> dict:
     t_all = time.time()
     cfg = cfg or load_config()
@@ -359,6 +399,7 @@ def run(cfg: dict | None = None) -> dict:
         lat.append((_t.perf_counter() - t0) * 1000)
     ev["latency_engine_single_ms"] = latency_percentiles(lat)
     ev["gpu"] = gpu_info()
+    save_json(build_flow_examples(test_df, teacher, vcal, mature_t, recent_t), out_dir("metrics") / "flow_examples.json")
     save_json(ev, out_dir("metrics") / "evaluation.json")
     save_json({"student": tinfo, "student_no_distill": None if ablation is None else ablation[1], "shader": shist}, out_dir("metrics") / "training_history.json")
     # flat CSV summary

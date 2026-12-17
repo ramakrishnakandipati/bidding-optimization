@@ -172,6 +172,40 @@ class UAEngine:
             arr = self.graphs[b].run(cat, cont, floor, target_roas, pacing_lambda, pm, lm, n)
         return {k: arr[i] for i, k in enumerate(OUT_KEYS)}
 
+    @torch.inference_mode()
+    def trace(self, rec: dict, target_roas: float = 1.5, pacing_lambda: float = 1.0) -> dict:
+        """Stage-by-stage values for one impression (raw model output -> calibrated -> E[V] -> shading -> final bid)."""
+        cat, cont = self.encoder.transform_records([rec])
+        c, k = torch.as_tensor(cat, device=self.device), torch.as_tensor(cont, device=self.device)
+        floor = torch.tensor([float(rec["floor_price_ecpm"])], device=self.device)
+        with amp_ctx(self.device, self.amp, cache=False):
+            out = self.student(c, k)
+            mu, sg = self.shader(c, k)
+        d = UAMultiTaskNet.decode(out)
+        mu, sg = mu.float(), sg.float()
+        pm, lm = self.mult.pipm, self.mult.ltv
+        pipm_cal = (self.cal_pipm(d["pipm"]) * pm).clamp(1e-6, 0.999)
+        pay_cal = self.cal_pay(d["p_pay30"])
+        raw30 = pay_cal * d["cond_mean30"] + d["iaa30"]
+        pltv30 = self.cal_ltv(raw30) * lm
+        ev = pipm_cal * pltv30 * 1000.0 / target_roas
+        sh = optimal_shaded_bid(mu, sg, ev, floor, self.cfg["shader"]["grid_points"])
+        bid = torch.minimum(pacing_lambda * sh["bid"], ev)
+        ok = bool((bid >= floor) & (ev > floor) & (bid > 0))
+        wp = float(lognormal_cdf(bid, mu, sg)[0]) if ok else 0.0
+        f = lambda t: float(t[0])
+        return {
+            "stage2_student": {"pCTR": f(d["pctr"]), "pCTI": f(d["pcti"]), "pIPM_raw": f(d["pipm"]), "p_pay_D30_raw": f(d["p_pay30"]),
+                               "cond_spend_mean_D30": f(d["cond_mean30"]), "pIAA_D30": f(d["iaa30"]), "p_pay_D7_raw": f(d["p_pay7"]), "whale_score": f(d["whale_score"])},
+            "stage3_calibration": {"pIPM_calibrated": f(pipm_cal), "p_pay_D30_calibrated": f(pay_cal), "pLTV_D30_before": f(raw30), "pLTV_D30_calibrated": f(pltv30),
+                                   "live_pipm_multiplier": pm, "live_ltv_multiplier": lm},
+            "stage4_shading": {"expected_value_ecpm": f(ev), "floor_ecpm": float(floor[0]), "clearing_median_ecpm": float(torch.exp(mu)[0]), "clearing_sigma": f(sg),
+                               "shaded_bid_ecpm": f(sh["bid"]), "win_prob_at_shaded": f(sh["win_prob"]), "expected_surplus_ecpm": f(sh["surplus"]),
+                               "unshaded_win_prob": float(lognormal_cdf(ev, mu, sg)[0]), "unshaded_surplus_ecpm": 0.0},
+            "stage5_pacing": {"pacing_lambda": pacing_lambda, "final_bid_ecpm": float(bid[0]) if ok else 0.0, "final_win_probability": wp,
+                              "decision": "BID" if ok else "NO_BID"},
+        }
+
     def warmup(self) -> None:
         recs = [{"publisher_bundle_id": "x", "creative_id": "x", "device_tier": "Mid-Range", "publisher_genre": "Puzzle", "ad_format": "Playable",
                  "os": "iOS", "skan_privacy_flag": 0, "connection_type": "Wi-Fi", "country_tier": 1, "hour_of_day": 12, "floor_price_ecpm": 5.0}]

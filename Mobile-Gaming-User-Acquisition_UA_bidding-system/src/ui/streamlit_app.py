@@ -95,14 +95,146 @@ with st.sidebar:
         st.error(f"API offline at {API}")
     st.caption(f"Endpoint: `{API}` · Swagger: `{API}/apidocs/`")
 
-TABS = ["1. RTB Bid Inspector", "2. Whale & Cohort Explorer", "3. Auction Strategy Simulator", "4. Distillation & Diagnostics", "5. API & Latency Monitor"]
+TABS = ["0. End-to-End Flow", "1. RTB Bid Inspector", "2. Whale & Cohort Explorer", "3. Auction Strategy Simulator", "4. Distillation & Diagnostics", "5. API & Latency Monitor"]
 tabs = st.tabs(TABS)
 opts, _ = api_get("/v1/options")
 if "publisher_genre" not in opts:
     opts = {"publisher_genre": ["4X Strategy"], "ad_format": ["Playable"], "device_tier": ["Flagship GPU"], "os": ["iOS", "Android"], "connection_type": ["Wi-Fi"], "country_tier": [1, 2, 3]}
 
-# ================================================================== TAB 1
+# ================================================================== TAB 0 (end-to-end flow)
+EX_A = {"publisher_bundle_id": "com.studio0042", "publisher_genre": "4X Strategy", "ad_format": "Playable", "creative_id": "cr_017", "device_tier": "Flagship GPU",
+        "os": "iOS", "skan_privacy_flag": 1, "connection_type": "Wi-Fi", "hour_of_day": 20, "country_tier": 1, "floor_price_ecpm": 6.0}
+EX_B = {"publisher_bundle_id": "com.studio0310", "publisher_genre": "Hyper-Casual", "ad_format": "Interstitial", "creative_id": "cr_101", "device_tier": "Budget",
+        "os": "Android", "skan_privacy_flag": 0, "connection_type": "4G", "hour_of_day": 4, "country_tier": 3, "floor_price_ecpm": 3.0}
+
+
+@st.cache_data(show_spinner="Running GPU auction simulation…", ttl=600)
+def flow_sim():
+    out, code, _ = api_post("/v1/simulate_auction", {"n_impressions": 20000, "target_roas": 1.5, "budget_fraction": 0.15, "seed": 0})
+    return out if code == 200 else {}
+
+
 with tabs[0]:
+    st.subheader("End-to-end flow: raw impression → teacher → student → calibration → shading → pacing → bid")
+    ev, tm, ds, fx = load_json_file("evaluation.json"), load_json_file("teacher_metrics.json"), load_json_file("data_summary.json"), load_json_file("flow_examples.json")
+    lat_m, sweep = load_json_file("api_latency.json"), load_json_file("auction_budget_sweep.json")
+    sim0 = flow_sim()
+    st.graphviz_chart("""digraph G { rankdir=LR; bgcolor="transparent"; node [shape=box, style="rounded,filled", fillcolor="#1d2433", fontcolor="#e6e9ef", color="#4cc38a", fontname="Helvetica"]; edge [color="#9aa4b2"];
+      D [label="0 Data\\n150k impressions\\n+ MMP + D0/D1"]; T [label="1 Teacher\\nGPU XGBoost\\nD30 pseudo-labels"]; S [label="2 Student\\nDCNv2+PLE\\nESMM + ZILLN"]; C [label="3 Calibration\\nisotonic / Platt / power"];
+      H [label="4 Censored shader\\nb* = argmax (EV-b)F(b|x)"]; P [label="5 PID pacing\\nlambda_t + auction"]; A [label="6 Flask API\\nBID / NO_BID", fillcolor="#14352a"];
+      D -> T -> S -> C -> H -> P -> A; D -> S [style=dashed, label="impression features"]; T -> S [style=dashed, label=""]; }""")
+    if not (ev and tm and sim0):
+        st.warning("Run `python run_all.py` first.")
+    else:
+        R0 = sim0["results"]
+        best = R0["shaded_pid"]
+        st.markdown("#### Overall metrics")
+        m = st.columns(6)
+        m[0].metric("Teacher D30 R²", f"{tm['d30']['r2_raw']:.3f}", "target > 0.70", delta_color="off")
+        m[1].metric("pIPM AUC", f"{ev['pipm_raw']['auc']:.3f}", f"oracle {ev['oracle_pipm_auc']:.2f}", delta_color="off")
+        m[2].metric("pLTV D30 Gini", f"{ev['ltv_all']['gini_d30']:.2f}", f"top-decile {ev['ltv_all']['top_decile_lift']:.1f}×", delta_color="off")
+        m[3].metric("Shader win-prob AUC", f"{ev['shader']['win_auc']:.3f}")
+        m[4].metric("Shaded+PID profit / ROAS", f"${best['net_profit']:,.0f}", f"ROAS {best['roas_d30']:.2f}", delta_color="off")
+        m[5].metric("Inference p99", f"{lat_m['sequential_inference_ms']['p99_ms']:.2f} ms" if lat_m else "–", "SLA < 15 ms", delta_color="off")
+        ex_rows = fx.get("mature", []) + fx.get("recent", [])
+
+        st.markdown("---\n#### Stage 0 · Data generation  (`output/data`)")
+        c = st.columns(5)
+        c[0].metric("Impressions", f"{ds['n_impressions']:,}"); c[1].metric("Installers", f"{ds['n_installers']:,}"); c[2].metric("IPM / 1k imps", f"{ds['ipm_per_1000']:.1f}")
+        c[3].metric("Whales", f"{ds['whale_share']:.2%}", f"{ds['whale_revenue_share']:.0%} of D30 revenue", delta_color="off"); c[4].metric("Logged win rate", f"{ds['win_rate_logged']:.0%}")
+        st.caption("Two real examples (a whale and a non-payer) from the held-out split: impression context, auction log (clearing observed when won, censored at our bid when lost) and MMP postback.")
+        d0 = [{"example": e["group"], "genre": e["impression"]["publisher_genre"], "format": e["impression"]["ad_format"], "device": e["impression"]["device_tier"], "OS": e["impression"]["os"],
+               "SKAN": e["impression"]["skan_privacy_flag"], "floor": round(e["impression"]["floor_price_ecpm"], 2), "logged bid": round(e["auction"]["logged_bid_ecpm"], 1),
+               "won": e["auction"]["won"], "observed price": round(e["auction"]["observed_clearing_ecpm"], 1), "clicked": e["outcome"]["clicked"], "installed": e["outcome"]["installed"],
+               "attribution": e["outcome"]["attribution"], "LTV D7 $": round(e["outcome"]["ltv_d7"], 2), "LTV D30 $": round(e["outcome"]["ltv_d30"], 2)} for e in fx.get("mature", [])]
+        st.dataframe(pd.DataFrame(d0), use_container_width=True, hide_index=True)
+
+        st.markdown("---\n#### Stage 1 · Teacher distillation  (GPU XGBoost on impression + D0/D1 telemetry)")
+        c = st.columns(5)
+        c[0].metric("D30 R²", f"{tm['d30']['r2_raw']:.3f}"); c[1].metric("D7 R²", f"{tm['d7']['r2_raw']:.3f}"); c[2].metric("Payer AUC (D30)", f"{tm['d30']['payer_auc']:.3f}")
+        c[3].metric("LightGBM D30 R²", f"{tm['lightgbm_baseline_d30']['r2_raw']:.3f}"); c[4].metric("Pseudo-labelled", f"{tm['n_pseudo_labelled']:,}")
+        st.caption("Four mature installers (true D30 known) and four recent installers (D30 not yet observed → the teacher's value becomes the student's training label).")
+        d1 = [{"example": e["group"], "tutorial": int(e["telemetry"]["tutorial_completed"]), "D0 sessions": int(e["telemetry"]["d0_sessions"]), "D1 retained": int(e["telemetry"]["d1_retained"]),
+               "D1 level": int(e["telemetry"]["d1_level_reached"]), "D0 ad views": int(e["telemetry"]["d0_ad_views"]), "D0 IAP": int(e["telemetry"]["d0_iap_count"]),
+               "teacher P(pay)": round(e["teacher"]["p_pay"], 2), "teacher D30 $": round(e["teacher"]["pred_ltv_d30"], 2), "true D30 $": round(e["outcome"]["ltv_d30"], 2),
+               "label used for student": "true D30" if e["outcome"]["d30_matured"] else "teacher pseudo-label"} for e in ex_rows]
+        st.dataframe(pd.DataFrame(d1), use_container_width=True, hide_index=True)
+
+        st.markdown("---\n#### Stage 2 · Student  (impression-time features only: DCNv2 + PLE + ESMM + ZILLN)")
+        roas0 = 1.5
+        lam_arr = sim0["pacing"]["lambda"]
+        lamA, lamB = lam_arr[int(EX_A["hour_of_day"] / 24 * len(lam_arr))], lam_arr[int(EX_B["hour_of_day"] / 24 * len(lam_arr))]
+        trA, ca, _ = api_post("/v1/trace", {"impression": EX_A, "target_roas": roas0, "pacing_lambda": lamA}, 20)
+        trB, cb, _ = api_post("/v1/trace", {"impression": EX_B, "target_roas": roas0, "pacing_lambda": lamB}, 20)
+        c = st.columns(6)
+        c[0].metric("pCTR AUC", f"{ev['ctr']['auc']:.3f}"); c[1].metric("pIPM AUC", f"{ev['pipm_raw']['auc']:.3f}"); c[2].metric("pIPM LogLoss", f"{ev['pipm_raw']['logloss']:.4f}")
+        c[3].metric("pLTV Gini D30", f"{ev['ltv_all']['gini_d30']:.2f}"); c[4].metric("Whale AUC", f"{ev['ltv_all']['whale_auc']:.2f}"); c[5].metric("ZILLN NLL", f"{ev['ltv_all']['zilln_nll_d30']:.3f}")
+        ab = ev.get("ablation_no_distill")
+        if ab:
+            msd = ab["multi_seed"]
+            st.caption(f"Distillation ablation on fresh cohorts (Gini, {ab['n_seeds']} seeds): **{msd['distill']['gini_recent']['mean']:.2f}** with pseudo-labels vs {msd['no_distill']['gini_recent']['mean']:.2f} mature-only.")
+        if ca == 200 and cb == 200:
+            st.caption("Two live impressions through the real model (`POST /v1/trace`): **A** = Flagship GPU · 4X Strategy · Playable · iOS/SKAN · 20h · tier-1 country; **B** = Budget · Hyper-Casual · Interstitial · Android · 04h · tier-3 country.")
+            def two(stage, fmts):
+                return pd.DataFrame([{"quantity": k, "A  (high value)": fmt_(trA[stage][key]), "B  (low value)": fmt_(trB[stage][key])} for k, key, fmt_ in fmts])
+            pct = lambda v: f"{v:.2%}"; usd = lambda v: f"${v:,.2f}"; num = lambda v: f"{v:.3f}"
+            st.dataframe(two("stage2_student", [("pCTR", "pCTR", pct), ("pCTI | click", "pCTI", pct), ("pIPM = pCTR×pCTI (raw)", "pIPM_raw", pct), ("P(pay) D30 (raw)", "p_pay_D30_raw", pct),
+                                                  ("E[spend | payer] D30", "cond_spend_mean_D30", usd), ("pIAA D30", "pIAA_D30", usd), ("whale score P(IAP ≥ $100)", "whale_score", pct)]), use_container_width=True, hide_index=True)
+
+            st.markdown("---\n#### Stage 3 · Post-hoc calibration  (isotonic pIPM · Platt P(pay) · power-law pLTV · live MMP multipliers)")
+            c = st.columns(4)
+            c[0].metric("pIPM ECE raw → isotonic", f"{ev['pipm_raw']['ece']:.4f} → {ev['pipm_calibrated']['ece']:.4f}")
+            c[1].metric("Σpred/Σtrue D30 (raw)", f"{ev['ltv_all_uncalibrated']['bias_ratio_d30']:.2f}"); c[2].metric("Σpred/Σtrue D30 (calibrated)", f"{ev['ltv_all']['bias_ratio_d30']:.2f}")
+            c[3].metric("Gini raw → calibrated", f"{ev['ltv_all_uncalibrated']['gini_d30']:.2f} → {ev['ltv_all']['gini_d30']:.2f}")
+            st.dataframe(two("stage3_calibration", [("pIPM calibrated", "pIPM_calibrated", pct), ("P(pay) D30 calibrated", "p_pay_D30_calibrated", pct), ("pLTV D30 before power calibration", "pLTV_D30_before", usd),
+                                                      ("pLTV D30 calibrated (used for bidding)", "pLTV_D30_calibrated", usd), ("live pIPM multiplier", "live_pipm_multiplier", num), ("live LTV multiplier", "live_ltv_multiplier", num)]),
+                         use_container_width=True, hide_index=True)
+
+            st.markdown("---\n#### Stage 4 · Censored first-price bid shading  (b* = argmax (E[V] − b)·F(b|x))")
+            sh = ev["shader"]
+            c = st.columns(5)
+            c[0].metric("Censored NLL (test)", f"{sh['censored_nll_test']:.3f}"); c[1].metric("P(win) AUC", f"{sh['win_auc']:.3f}"); c[2].metric("P(win) ECE", f"{sh['win_ece']:.3f}")
+            c[3].metric("Predicted win rate", f"{sh['pred_win_rate']:.1%}"); c[4].metric("Actual win rate", f"{sh['actual_win_rate']:.1%}")
+            st.dataframe(two("stage4_shading", [("E[V] = pIPM×pLTV×1000/ROAS (eCPM)", "expected_value_ecpm", usd), ("floor (eCPM)", "floor_ecpm", usd), ("median market clearing price", "clearing_median_ecpm", usd),
+                                                  ("optimal shaded bid b*", "shaded_bid_ecpm", usd), ("P(win) at b*", "win_prob_at_shaded", pct), ("P(win) if bidding E[V]", "unshaded_win_prob", pct),
+                                                  ("expected surplus at b* (eCPM)", "expected_surplus_ecpm", usd)]), use_container_width=True, hide_index=True)
+
+            st.markdown("---\n#### Stage 5 · PID pacing & auction outcome")
+            c = st.columns(4)
+            for col, key in zip(c, ["naive_cpi", "unshaded_value", "shaded_unpaced", "shaded_pid"]):
+                r = R0[key]
+                col.metric(STRAT[key][0], f"${r['net_profit']:,.0f}", f"ROAS {r['roas_d30']:.2f} · whales {r['whale_capture_rate']:.0%}", delta_color="off")
+            st.caption(f"20k held-out impressions, daily budget ${sim0['budget']:,.0f}. λ_t is read from the PID trajectory at each example's hour, then applied to its bid:")
+            fin = lambda tr: tr["stage5_pacing"]
+            st.dataframe(pd.DataFrame([
+                {"quantity": "hour of day", "A  (high value)": f"{EX_A['hour_of_day']}h", "B  (low value)": f"{EX_B['hour_of_day']}h"},
+                {"quantity": "PID λ_t at that hour", "A  (high value)": f"{lamA:.2f}", "B  (low value)": f"{lamB:.2f}"},
+                {"quantity": "final bid = min(λ·b*, E[V])", "A  (high value)": usd(fin(trA)["final_bid_ecpm"]), "B  (low value)": usd(fin(trB)["final_bid_ecpm"])},
+                {"quantity": "P(win) at final bid", "A  (high value)": pct(fin(trA)["final_win_probability"]), "B  (low value)": pct(fin(trB)["final_win_probability"])},
+                {"quantity": "decision", "A  (high value)": fin(trA)["decision"], "B  (low value)": fin(trB)["decision"]}]), use_container_width=True, hide_index=True)
+            if sweep:
+                st.caption("Budget sweep (mean net profit, 5 resamples) – PID pays off when the budget binds:")
+                st.dataframe(pd.DataFrame([{"budget × unshaded spend": r["budget_fraction"], **{STRAT[k][0]: round(r[k]["net_profit"]) for k in ("naive_cpi", "unshaded_value", "shaded_unpaced", "shaded_pid")}} for r in sweep]),
+                             use_container_width=True, hide_index=True)
+
+            st.markdown("---\n#### Stage 6 · Serving  (Flask + waitress, FP16, CUDA-graph replay)")
+            bA, _, _ = api_post("/v1/bid", {"impression": EX_A, "target_roas": roas0, "pacing_lambda": lamA}, 20)
+            bB, _, _ = api_post("/v1/bid", {"impression": EX_B, "target_roas": roas0, "pacing_lambda": lamB}, 20)
+            if lat_m:
+                c = st.columns(4)
+                sq, rt = lat_m["sequential_inference_ms"], lat_m["sequential_roundtrip_ms"]
+                c[0].metric("Inference p50 / p99", f"{sq['p50_ms']:.2f} / {sq['p99_ms']:.2f} ms"); c[1].metric("HTTP p50 / p99", f"{rt['p50_ms']:.2f} / {rt['p99_ms']:.2f} ms")
+                c[2].metric("Throughput (8 clients)", f"{lat_m['throughput_rps']:.0f} req/s"); c[3].metric("SLA", f"< {lat_m['sla_ms']:.0f} ms", "PASS", delta_color="off")
+            if "results" in bA and "results" in bB:
+                st.dataframe(pd.DataFrame([{"quantity": k, "A  (high value)": f(bA), "B  (low value)": f(bB)} for k, f in [
+                    ("decision", lambda b: b["bid_decision"]), ("pIPM", lambda b: pct(b["pIPM"])), ("pLTV D7 / D30", lambda b: f"${b['pLTV_D7']:.2f} / ${b['pLTV_D30']:.2f}"),
+                    ("E[V] eCPM", lambda b: usd(b["expected_value_ecpm"])), ("bid eCPM", lambda b: usd(b["optimal_shaded_bid_ecpm"])), ("P(win)", lambda b: pct(b["win_probability"])),
+                    ("inference latency", lambda b: f"{b['inference_latency_ms']:.2f} ms")]]), use_container_width=True, hide_index=True)
+        else:
+            st.error("trace endpoint unavailable")
+
+# ================================================================== TAB 1
+with tabs[1]:
     st.subheader("Real-time RTB bid inspector")
     c1, c2, c3, c4 = st.columns(4)
     genre = c1.selectbox("Publisher genre", opts["publisher_genre"], index=opts["publisher_genre"].index("4X Strategy") if "4X Strategy" in opts["publisher_genre"] else 0)
@@ -155,7 +287,7 @@ with tabs[0]:
         st.error(f"/v1/bid failed: {res}")
 
 # ================================================================== TAB 2
-with tabs[1]:
+with tabs[2]:
     st.subheader("Whale & high-retention cohort explorer")
     df = load_data()
     inst = df[df.installed == 1].copy()
@@ -209,7 +341,7 @@ with tabs[1]:
     st.dataframe(pd.DataFrame(cmp), use_container_width=True, hide_index=True)
 
 # ================================================================== TAB 3
-with tabs[2]:
+with tabs[3]:
     st.subheader("Auction strategy & bid shading simulator")
     s1, s2, s3, s4 = st.columns(4)
     n_imp = s1.select_slider("Impressions", [5000, 10000, 20000, 30000, 40000], 20000)
@@ -256,7 +388,7 @@ with tabs[2]:
         st.error(sim)
 
 # ================================================================== TAB 4
-with tabs[3]:
+with tabs[4]:
     st.subheader("Teacher–student distillation & model diagnostics")
     tm, ev, hist = load_json_file("teacher_metrics.json"), load_json_file("evaluation.json"), load_json_file("training_history.json")
     if tm and ev:
@@ -303,7 +435,7 @@ with tabs[3]:
         st.warning("Run `python run_all.py` to generate metrics.")
 
 # ================================================================== TAB 5
-with tabs[4]:
+with tabs[5]:
     st.subheader("Production API & latency monitor")
     a, b = st.columns([1, 1])
     with a:

@@ -1,0 +1,406 @@
+{
+  "mature": [
+    {
+      "group": "mature whale",
+      "imp_id": 4538,
+      "impression": {
+        "publisher_bundle_id": "com.studio0307",
+        "creative_id": "cr_111",
+        "device_tier": "Mid-Range",
+        "publisher_genre": "RPG",
+        "ad_format": "Interstitial",
+        "os": "iOS",
+        "skan_privacy_flag": 1,
+        "connection_type": "Wi-Fi",
+        "country_tier": 2,
+        "hour_of_day": 12,
+        "floor_price_ecpm": 9.0754
+      },
+      "auction": {
+        "logged_bid_ecpm": 209.1815,
+        "won": 1,
+        "observed_clearing_ecpm": 136.2359,
+        "true_clearing_ecpm": 136.2359
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 1,
+        "ltv_d7": 127.56381023441878,
+        "ltv_d30": 358.13459639378476,
+        "attribution": "SKAN4"
+      },
+      "telemetry": {
+        "tutorial_completed": 1.0,
+        "tutorial_duration_sec": 121.0,
+        "d0_sessions": 4.0,
+        "d1_retained": 1.0,
+        "d1_level_reached": 16.0,
+        "d0_ad_views": 2.0,
+        "d0_iap_count": 3.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 67.86473846435547,
+        "p_pay": 0.92885822057724,
+        "pseudo_iap_d30": 25.232881546020508,
+        "pseudo_iaa_d30": 0.25271904468536377
+      },
+      "student": {
+        "pIPM_calibrated": 0.13364055752754211,
+        "pLTV_D30_calibrated": 6.216301918029785
+      }
+    },
+    {
+      "group": "mature whale",
+      "imp_id": 70401,
+      "impression": {
+        "publisher_bundle_id": "com.studio0307",
+        "creative_id": "cr_052",
+        "device_tier": "Budget",
+        "publisher_genre": "RPG",
+        "ad_format": "Rewarded Video",
+        "os": "Android",
+        "skan_privacy_flag": 0,
+        "connection_type": "4G",
+        "country_tier": 1,
+        "hour_of_day": 19,
+        "floor_price_ecpm": 14.0695
+      },
+      "auction": {
+        "logged_bid_ecpm": 855.8451,
+        "won": 1,
+        "observed_clearing_ecpm": 283.73,
+        "true_clearing_ecpm": 283.73
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 1,
+        "ltv_d7": 247.6610287459098,
+        "ltv_d30": 536.3614707396343,
+        "attribution": "GAID"
+      },
+      "telemetry": {
+        "tutorial_completed": 1.0,
+        "tutorial_duration_sec": 173.8,
+        "d0_sessions": 7.0,
+        "d1_retained": 1.0,
+        "d1_level_reached": 18.0,
+        "d0_ad_views": 3.0,
+        "d0_iap_count": 6.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 388.33343505859375,
+        "p_pay": 0.9822381138801575,
+        "pseudo_iap_d30": 330.853515625,
+        "pseudo_iaa_d30": 0.24082347750663757
+      },
+      "student": {
+        "pIPM_calibrated": 0.1489361673593521,
+        "pLTV_D30_calibrated": 5.997536659240723
+      }
+    },
+    {
+      "group": "mature nonpayer",
+      "imp_id": 119742,
+      "impression": {
+        "publisher_bundle_id": "com.studio0515",
+        "creative_id": "cr_223",
+        "device_tier": "Mid-Range",
+        "publisher_genre": "Hyper-Casual",
+        "ad_format": "Interstitial",
+        "os": "Android",
+        "skan_privacy_flag": 0,
+        "connection_type": "4G",
+        "country_tier": 1,
+        "hour_of_day": 12,
+        "floor_price_ecpm": 10.5203
+      },
+      "auction": {
+        "logged_bid_ecpm": 26.4586,
+        "won": 1,
+        "observed_clearing_ecpm": 24.8239,
+        "true_clearing_ecpm": 24.8239
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 1,
+        "ltv_d7": 0.07006155565200897,
+        "ltv_d30": 0.16365462395805802,
+        "attribution": "GAID"
+      },
+      "telemetry": {
+        "tutorial_completed": 0.0,
+        "tutorial_duration_sec": 251.2,
+        "d0_sessions": 3.0,
+        "d1_retained": 0.0,
+        "d1_level_reached": 7.0,
+        "d0_ad_views": 6.0,
+        "d0_iap_count": 0.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 0.0,
+        "p_pay": 0.0021384006831794977,
+        "pseudo_iap_d30": 0.0,
+        "pseudo_iaa_d30": 0.21630123257637024
+      },
+      "student": {
+        "pIPM_calibrated": 0.004201680887490511,
+        "pLTV_D30_calibrated": 5.308789253234863
+      }
+    },
+    {
+      "group": "mature nonpayer",
+      "imp_id": 133053,
+      "impression": {
+        "publisher_bundle_id": "com.studio0048",
+        "creative_id": "cr_039",
+        "device_tier": "Flagship GPU",
+        "publisher_genre": "RPG",
+        "ad_format": "Interstitial",
+        "os": "iOS",
+        "skan_privacy_flag": 1,
+        "connection_type": "Wi-Fi",
+        "country_tier": 1,
+        "hour_of_day": 19,
+        "floor_price_ecpm": 14.331
+      },
+      "auction": {
+        "logged_bid_ecpm": 223.5773,
+        "won": 0,
+        "observed_clearing_ecpm": 223.5773,
+        "true_clearing_ecpm": 243.0612
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 1,
+        "ltv_d7": 0.11153417679752774,
+        "ltv_d30": 0.2799953754724654,
+        "attribution": "SKAN4"
+      },
+      "telemetry": {
+        "tutorial_completed": 1.0,
+        "tutorial_duration_sec": 264.5,
+        "d0_sessions": 2.0,
+        "d1_retained": 1.0,
+        "d1_level_reached": 7.0,
+        "d0_ad_views": 2.0,
+        "d0_iap_count": 0.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 0.7928462028503418,
+        "p_pay": 0.05125052481889725,
+        "pseudo_iap_d30": 0.0,
+        "pseudo_iaa_d30": 0.20911666750907898
+      },
+      "student": {
+        "pIPM_calibrated": 0.036151278764009476,
+        "pLTV_D30_calibrated": 12.63135814666748
+      }
+    }
+  ],
+  "recent": [
+    {
+      "group": "recent whale",
+      "imp_id": 65658,
+      "impression": {
+        "publisher_bundle_id": "com.studio0214",
+        "creative_id": "cr_249",
+        "device_tier": "Mid-Range",
+        "publisher_genre": "4X Strategy",
+        "ad_format": "Rewarded Video",
+        "os": "iOS",
+        "skan_privacy_flag": 1,
+        "connection_type": "5G",
+        "country_tier": 1,
+        "hour_of_day": 1,
+        "floor_price_ecpm": 8.0024
+      },
+      "auction": {
+        "logged_bid_ecpm": 171.682,
+        "won": 1,
+        "observed_clearing_ecpm": 150.3374,
+        "true_clearing_ecpm": 150.3374
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 0,
+        "ltv_d7": 285.5065494590906,
+        "ltv_d30": 473.84579998795783,
+        "attribution": "SKAN4"
+      },
+      "telemetry": {
+        "tutorial_completed": 0.0,
+        "tutorial_duration_sec": 124.5,
+        "d0_sessions": 3.0,
+        "d1_retained": 1.0,
+        "d1_level_reached": 17.0,
+        "d0_ad_views": 1.0,
+        "d0_iap_count": 10.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 592.9469604492188,
+        "p_pay": 0.9692955017089844,
+        "pseudo_iap_d30": 544.0020751953125,
+        "pseudo_iaa_d30": 0.2702382504940033
+      },
+      "student": {
+        "pIPM_calibrated": 0.028966709971427917,
+        "pLTV_D30_calibrated": 6.274144172668457
+      }
+    },
+    {
+      "group": "recent whale",
+      "imp_id": 66195,
+      "impression": {
+        "publisher_bundle_id": "com.studio0117",
+        "creative_id": "cr_263",
+        "device_tier": "Flagship GPU",
+        "publisher_genre": "4X Strategy",
+        "ad_format": "Playable",
+        "os": "iOS",
+        "skan_privacy_flag": 1,
+        "connection_type": "Wi-Fi",
+        "country_tier": 2,
+        "hour_of_day": 20,
+        "floor_price_ecpm": 15.2453
+      },
+      "auction": {
+        "logged_bid_ecpm": 281.8582,
+        "won": 1,
+        "observed_clearing_ecpm": 272.3567,
+        "true_clearing_ecpm": 272.3567
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 0,
+        "ltv_d7": 418.97751747118684,
+        "ltv_d30": 773.0681263972793,
+        "attribution": "SKAN4"
+      },
+      "telemetry": {
+        "tutorial_completed": 1.0,
+        "tutorial_duration_sec": 164.8,
+        "d0_sessions": 8.0,
+        "d1_retained": 0.0,
+        "d1_level_reached": 19.0,
+        "d0_ad_views": 3.0,
+        "d0_iap_count": 12.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 643.9332275390625,
+        "p_pay": 0.9968198537826538,
+        "pseudo_iap_d30": 616.6206665039062,
+        "pseudo_iaa_d30": 0.3431026339530945
+      },
+      "student": {
+        "pIPM_calibrated": 0.05726872384548187,
+        "pLTV_D30_calibrated": 16.90035057067871
+      }
+    },
+    {
+      "group": "recent nonpayer",
+      "imp_id": 111104,
+      "impression": {
+        "publisher_bundle_id": "com.studio0185",
+        "creative_id": "cr_249",
+        "device_tier": "Mid-Range",
+        "publisher_genre": "RPG",
+        "ad_format": "Playable",
+        "os": "Android",
+        "skan_privacy_flag": 0,
+        "connection_type": "5G",
+        "country_tier": 1,
+        "hour_of_day": 15,
+        "floor_price_ecpm": 7.0951
+      },
+      "auction": {
+        "logged_bid_ecpm": 458.299,
+        "won": 1,
+        "observed_clearing_ecpm": 207.221,
+        "true_clearing_ecpm": 207.221
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 0,
+        "ltv_d7": 0.0709994019831792,
+        "ltv_d30": 0.17357810524053952,
+        "attribution": "GAID"
+      },
+      "telemetry": {
+        "tutorial_completed": 0.0,
+        "tutorial_duration_sec": 280.5,
+        "d0_sessions": 1.0,
+        "d1_retained": 0.0,
+        "d1_level_reached": 4.0,
+        "d0_ad_views": 5.0,
+        "d0_iap_count": 0.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 0.0,
+        "p_pay": 0.002382950158789754,
+        "pseudo_iap_d30": 0.0,
+        "pseudo_iaa_d30": 0.13907834887504578
+      },
+      "student": {
+        "pIPM_calibrated": 0.05730659142136574,
+        "pLTV_D30_calibrated": 5.641886234283447
+      }
+    },
+    {
+      "group": "recent nonpayer",
+      "imp_id": 15714,
+      "impression": {
+        "publisher_bundle_id": "com.studio0495",
+        "creative_id": "cr_195",
+        "device_tier": "Flagship GPU",
+        "publisher_genre": "RPG",
+        "ad_format": "Rewarded Video",
+        "os": "iOS",
+        "skan_privacy_flag": 1,
+        "connection_type": "4G",
+        "country_tier": 2,
+        "hour_of_day": 19,
+        "floor_price_ecpm": 7.1681
+      },
+      "auction": {
+        "logged_bid_ecpm": 96.3268,
+        "won": 1,
+        "observed_clearing_ecpm": 64.7494,
+        "true_clearing_ecpm": 64.7494
+      },
+      "outcome": {
+        "clicked": 1,
+        "installed": 1,
+        "d30_matured": 0,
+        "ltv_d7": 0.09011881903210349,
+        "ltv_d30": 0.2898208113320831,
+        "attribution": "SKAN4"
+      },
+      "telemetry": {
+        "tutorial_completed": 1.0,
+        "tutorial_duration_sec": 171.9,
+        "d0_sessions": 4.0,
+        "d1_retained": 1.0,
+        "d1_level_reached": 11.0,
+        "d0_ad_views": 6.0,
+        "d0_iap_count": 0.0
+      },
+      "teacher": {
+        "pred_ltv_d30": 0.3277411460876465,
+        "p_pay": 0.13066275417804718,
+        "pseudo_iap_d30": 0.0,
+        "pseudo_iaa_d30": 0.223316490650177
+      },
+      "student": {
+        "pIPM_calibrated": 0.05726872384548187,
+        "pLTV_D30_calibrated": 7.873905181884766
+      }
+    }
+  ]
+}

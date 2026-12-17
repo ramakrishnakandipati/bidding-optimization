@@ -231,6 +231,31 @@ def create_app(engine: UAEngine | None = None) -> Flask:
             body.update(items[0])
         return jsonify(body)
 
+    @app.post("/v1/trace")
+    def trace():
+        """Stage-by-stage trace of one impression: student heads, calibration, E[V], shading, pacing.
+        ---
+        tags: [bidding]
+        consumes: [application/json]
+        parameters:
+          - in: body
+            name: body
+            required: true
+            schema:
+              type: object
+              properties:
+                impression: {type: object}
+                target_roas: {type: number, example: 1.5}
+                pacing_lambda: {type: number, example: 1.0}
+        responses:
+          200:
+            description: per-stage values
+        """
+        req = BidRequest.model_validate(request.get_json(force=True))
+        if req.impression is None:
+            return err("'impression' is required", 422)
+        return jsonify(eng.trace(req.impression.model_dump(), req.target_roas, req.pacing_lambda))
+
     @app.post("/v1/simulate_auction")
     def simulate_auction():
         """GPU auction benchmark: Naive CPI vs Unshaded pIPMxpLTV vs Censored Bid Shading (+PID pacing) on held-out impressions.

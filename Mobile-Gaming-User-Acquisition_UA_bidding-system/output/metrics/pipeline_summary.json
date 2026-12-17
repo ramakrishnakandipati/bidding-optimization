@@ -1,32 +1,32 @@
 {
-  "total_seconds": 50.4,
+  "total_seconds": 111.5,
   "teacher_d30_r2": 0.8716181289770112,
-  "pipm_auc": 0.6593230916918527,
-  "ltv_gini_d30": 0.5375536627619242,
+  "pipm_auc": 0.6593680733692707,
+  "ltv_gini_d30": 0.5468335053067855,
   "auction": {
     "naive_cpi": {
-      "net_profit": -605.3124389648438,
-      "roas_d30": 0.4915017329296838,
-      "win_rate": 0.2408827245235443,
+      "net_profit": -599.31787109375,
+      "roas_d30": 0.494053681952056,
+      "win_rate": 0.23997735977172852,
       "whale_capture_rate": 0.0625
     },
     "unshaded_value": {
-      "net_profit": -1034.0963592529297,
-      "roas_d30": 0.1314177553870383,
-      "win_rate": 0.21145962178707123,
-      "whale_capture_rate": 0.0
+      "net_profit": -592.1572265625,
+      "roas_d30": 0.5001556941289403,
+      "win_rate": 0.21095725893974304,
+      "whale_capture_rate": 0.0625
     },
     "shaded_pid": {
-      "net_profit": 4314.4619140625,
-      "roas_d30": 4.6485996111912185,
-      "win_rate": 0.7548597455024719,
+      "net_profit": 4360.3203125,
+      "roas_d30": 4.705261550602908,
+      "win_rate": 0.7536098957061768,
       "whale_capture_rate": 0.375
     },
     "shaded_unpaced": {
-      "net_profit": 879.2803955078125,
-      "roas_d30": 1.7387346040657214,
-      "win_rate": 0.6443785429000854,
-      "whale_capture_rate": 0.1875
+      "net_profit": 1420.92578125,
+      "roas_d30": 2.1993682624414546,
+      "win_rate": 0.6410930752754211,
+      "whale_capture_rate": 0.25
     }
   }
 }

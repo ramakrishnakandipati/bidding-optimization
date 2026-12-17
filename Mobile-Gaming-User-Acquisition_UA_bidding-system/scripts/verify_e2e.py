@@ -26,7 +26,7 @@ API = f"http://{CFG['api']['host']}:{CFG['api']['port']}"
 UI = f"http://127.0.0.1:{CFG['ui']['port']}"
 SLA = CFG["api"]["latency_sla_ms"]
 SHOTS, LOGS, METRICS = out_dir("screenshots"), out_dir("logs"), out_dir("metrics")
-TABS = [("1. RTB Bid Inspector", "tab1_bid_inspector"), ("2. Whale & Cohort Explorer", "tab2_cohort_explorer"),
+TABS = [("0. End-to-End Flow", "tab0_end_to_end_flow"), ("1. RTB Bid Inspector", "tab1_bid_inspector"), ("2. Whale & Cohort Explorer", "tab2_cohort_explorer"),
         ("3. Auction Strategy Simulator", "tab3_auction_simulator"), ("4. Distillation & Diagnostics", "tab4_distillation_diagnostics"),
         ("5. API & Latency Monitor", "tab5_api_latency_monitor")]
 checks: list[dict] = []
@@ -82,6 +82,8 @@ def api_tests() -> dict:
     whale = requests.post(f"{API}/v1/bid", json=one, timeout=10).json()["pLTV_D30"]
     cheap = requests.post(f"{API}/v1/bid", json={"impression": {**one["impression"], "device_tier": "Budget", "publisher_genre": "Hyper-Casual", "ad_format": "Interstitial"}}, timeout=10).json()["pLTV_D30"]
     check("pLTV ranks Flagship×4X×Playable above Budget×Hyper-Casual", whale > cheap, f"{whale:.2f} vs {cheap:.2f}")
+    tr = requests.post(f"{API}/v1/trace", json=one, timeout=10).json()
+    check("POST /v1/trace returns all stages", all(k in tr for k in ("stage2_student", "stage3_calibration", "stage4_shading", "stage5_pacing")))
     batch = requests.post(f"{API}/v1/bid", json={"impressions": sample_records(64), "target_roas": 1.5}, timeout=15).json()
     check("POST /v1/bid batch (64)", batch.get("batch_size") == 64 and len(batch["results"]) == 64, f"batch latency {batch.get('batch_inference_latency_ms', 0):.2f} ms")
     bad = requests.post(f"{API}/v1/bid", json={"impression": {"publisher_genre": "Nope"}}, timeout=10)
@@ -194,7 +196,10 @@ def screenshots() -> list[str]:
             cur["n"] = slug
             page.get_by_role("tab", name=label).click()
             page.wait_for_timeout(1500)
-            if slug == "tab1_bid_inspector":
+            if slug == "tab0_end_to_end_flow":
+                page.get_by_text("Overall metrics").first.wait_for(timeout=120000)
+                page.get_by_text("Stage 6").first.wait_for(timeout=120000)
+            elif slug == "tab1_bid_inspector":
                 page.get_by_text("Real-time RTB bid inspector").first.wait_for(timeout=60000)
                 page.get_by_text("Win probability").first.wait_for(timeout=60000)
             elif slug == "tab2_cohort_explorer":
@@ -220,7 +225,7 @@ def screenshots() -> list[str]:
         browser.close()
     check("Playwright: zero console/HTTP/Streamlit errors", len(errors) == 0, f"{len(errors)} errors {errors[:3]}")
     sizes = {s: (SHOTS / s).stat().st_size for s in shots}
-    check("screenshots captured and non-trivial", all(v > 20_000 for v in sizes.values()) and len(shots) == 7, f"{len(shots)} files")
+    check("screenshots captured and non-trivial", all(v > 20_000 for v in sizes.values()) and len(shots) == 8, f"{len(shots)} files")
     save_json({"screenshots": shots, "sizes": sizes, "errors": errors}, LOGS / "screenshot_report.json")
     return shots
 
