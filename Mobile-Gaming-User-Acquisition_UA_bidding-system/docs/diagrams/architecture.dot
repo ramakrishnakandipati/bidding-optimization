@@ -1,0 +1,52 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, rankdir=TB, compound=true, ranksep=0.7, nodesep=0.3];
+  node  [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F2F0FB", color="#6C4DF6", penwidth=1.4, margin="0.16,0.09"];
+  edge  [fontname="Arial", fontsize=10.5, color="#5E5A78", arrowsize=0.8];
+  subgraph cluster_data { label="1  Data layer  (output/data, parquet)"; labeljust=l; fontcolor="#6C4DF6"; fontsize=13; style="rounded,filled"; color="#6C4DF6"; fillcolor="#F7F6FD"; penwidth=1.6;
+    gen [label="synthetic_generator.py\n150k impressions + auction log", color="#6C4DF6", fillcolor="white" ];
+    imp [label="impressions.parquet\ncontext, our bid, win flag", color="#8A87A0", fillcolor="white" ];
+    mmp [label="mmp_postbacks.parquet\nD7 / D30 revenue", color="#8A87A0", fillcolor="white" ];
+    tel [label="d0d1_telemetry.parquet\nearly behaviour (training only)", color="#8A87A0", fillcolor="white" ];
+    gen -> imp; gen -> mmp; gen -> tel;
+    { rank=same; imp; mmp; tel; }
+
+  }
+  subgraph cluster_train { label="2  Offline training pipeline  (train_pipeline.py, GPU)"; labeljust=l; fontcolor="#6C4DF6"; fontsize=13; style="rounded,filled"; color="#6C4DF6"; fillcolor="#F7F6FD"; penwidth=1.6;
+    teach [label="Teacher\nGPU XGBoost", color="#6C4DF6", fillcolor="#EFEAFF" ];
+    stu [label="Student\nDCNv2 + PLE, ESMM + ZILLN", color="#6C4DF6", fillcolor="#EFEAFF" ];
+    shd [label="Survival shader\ncensored log-normal", color="#6C4DF6", fillcolor="#EFEAFF" ];
+    cal [label="Calibrators\nisotonic / Platt / power", color="#6C4DF6", fillcolor="#EFEAFF" ];
+    teach -> stu [label="pseudo-labels"];
+    { rank=same; teach; stu; shd; cal; }
+
+  }
+  subgraph cluster_art { label="3  Artifacts  (output/models)"; labeljust=l; fontcolor="#E09A1A"; fontsize=13; style="rounded,filled"; color="#E09A1A"; fillcolor="#FDF6E6"; penwidth=1.6;
+    a1 [label="student_dcnv2_ple.pt", color="#E09A1A", fillcolor="white" ];
+    a2 [label="bid_shader.pt", color="#E09A1A", fillcolor="white" ];
+    a3 [label="teacher_xgb_*.json", color="#E09A1A", fillcolor="white" ];
+    a4 [label="encoder.json, calibrators.json", color="#E09A1A", fillcolor="white" ];
+    { rank=same; a1; a2; a3; a4; }
+
+  }
+  subgraph cluster_serve { label="4  Serving layer  (Flask + waitress, keep-alive)"; labeljust=l; fontcolor="#129A68"; fontsize=13; style="rounded,filled"; color="#129A68"; fillcolor="#EAF7F1"; penwidth=1.6;
+    api [label="flask_app.py\nPydantic v2, Swagger /apidocs/", color="#129A68", fillcolor="white" ];
+    eng [label="UAEngine\nFP16 + CUDA-graph replay:\nencode, student + shader, calibrate,\nE[V], shading", color="#129A68", fillcolor="#DDF3EA" ];
+    live [label="LiveMultipliers\n/v1/calibrate", color="#129A68", fillcolor="white" ];
+    api -> eng; eng -> live [dir=back];
+    { rank=same; api; eng; live; }
+
+  }
+  subgraph cluster_cli { label="5  Consumers"; labeljust=l; fontcolor="#2D7FD3"; fontsize=13; style="rounded,filled"; color="#2D7FD3"; fillcolor="#EAF2FB"; penwidth=1.6;
+    dsp [label="Exchange / DSP\nPOST /v1/bid", color="#2D7FD3", fillcolor="white" ];
+    ui [label="Streamlit command center\n6 tabs", color="#2D7FD3", fillcolor="white" ];
+    ver [label="verify_e2e.py\nREST, latency, Playwright", color="#2D7FD3", fillcolor="white" ];
+    { rank=same; dsp; ui; ver; }
+
+  }
+  imp -> teach [ltail=cluster_data, lhead=cluster_train, label="  features, labels"];
+  stu -> a1 [ltail=cluster_train, lhead=cluster_art, label="  save"];
+  a1 -> api [ltail=cluster_art, lhead=cluster_serve, label="  load once"];
+  api -> dsp [ltail=cluster_serve, lhead=cluster_cli, dir=both, label="  HTTP / JSON"];
+  run [label="run_all.py: generate, train, serve, verify, README", color="#5E5A78", fillcolor="#EEEEF4"]; run -> gen [style=dotted, arrowhead=none];
+
+}

@@ -1,0 +1,16 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, rankdir=TB, nodesep=0.2, ranksep=0.28];
+  node  [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F2F0FB", color="#6C4DF6", penwidth=1.4, margin="0.16,0.09"];
+  edge  [fontname="Arial", fontsize=10.5, color="#5E5A78", arrowsize=0.8];
+  s0 [label=<<B>1  HTTP request</B><BR/><FONT POINT-SIZE="10.5">POST /v1/bid  {impression, target_roas, pacing_lambda}</FONT>>, color="#2D7FD3", fillcolor="white", width=7.2];
+  s1 [label=<<B>2  Validate + encode</B><BR/><FONT POINT-SIZE="10.5">Pydantic v2; FeatureEncoder.transform_records -&gt; int / float tensors</FONT>>, color="#2D7FD3", fillcolor="white", width=7.2];
+  s2 [label=<<B>3  Forward pass (one CUDA graph)</B><BR/><FONT POINT-SIZE="10.5">student: pCTR, pCTI, p_pay, mu, sigma, pIAA   |   shader: median clearing price, sigma</FONT>>, color="#129A68", fillcolor="white", width=7.2];
+  s3 [label=<<B>4  Calibrate</B><BR/><FONT POINT-SIZE="10.5">pIPM isotonic x live multiplier;  p_pay Platt;  pLTV power-law x live multiplier</FONT>>, color="#129A68", fillcolor="white", width=7.2];
+  s4 [label=<<B>5  Expected value</B><BR/><FONT POINT-SIZE="10.5">E[V] = pIPM x pLTV30 x 1000 / target ROAS   (eCPM)</FONT>>, color="#129A68", fillcolor="white", width=7.2];
+  s5 [label=<<B>6  Shade</B><BR/><FONT POINT-SIZE="10.5">b* = argmax (E[V] - b) F(b|x)  on a 128-point grid in [floor, E[V]]</FONT>>, color="#129A68", fillcolor="white", width=7.2];
+  s6 [label=<<B>7  Pace + floor check</B><BR/><FONT POINT-SIZE="10.5">bid = min(lambda x b*, E[V]);  NO_BID if bid &lt; floor or E[V] &lt;= floor</FONT>>, color="#E09A1A", fillcolor="white", width=7.2];
+  s7 [label=<<B>8  Response</B><BR/><FONT POINT-SIZE="10.5">BID / NO_BID + pIPM, pLTV D7/D30, E[V], b*, P(win), surplus, latency   (inference p50 1.09 ms)</FONT>>, color="#2D7FD3", fillcolor="white", width=7.2];
+  s0 -> s1 -> s2 -> s3 -> s4 -> s5 -> s6 -> s7;
+  s7 -> s0 [style=dashed, constraint=false, label="next request"];
+
+}

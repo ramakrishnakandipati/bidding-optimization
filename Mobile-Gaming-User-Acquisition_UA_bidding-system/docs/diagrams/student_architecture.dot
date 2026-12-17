@@ -1,0 +1,17 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, rankdir=TB, ranksep=0.4];
+  node  [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F2F0FB", color="#6C4DF6", penwidth=1.4, margin="0.16,0.09"];
+  edge  [fontname="Arial", fontsize=10.5, color="#5E5A78", arrowsize=0.8];
+  cat [label="9 categorical IDs\nbundle, creative, device tier, genre,\nformat, OS, SKAN flag, connection, country", color="#2D7FD3", fillcolor="#EAF2FB"];
+  con [label="4 continuous\nhour (sin/cos), floor price, ...", color="#2D7FD3", fillcolor="#EAF2FB"];
+  emb [label="Embeddings (16-d each)\nid dropout 0.05"]; x0 [label="x0 = concat(embeddings, continuous)"];
+  dcn [label="DCNv2\n3 cross layers  x_{l+1} = x0 * (W x_l + b) + x_l\n+ deep MLP 256 - 128", fillcolor="#EFEAFF"];
+  ple [label="PLE (2 levels)\n2 shared + 2 task experts per task\ngates mix shared and task experts", fillcolor="#EFEAFF"];
+  h1 [label="pCTR  (BCE)", color="#129A68", fillcolor="#EAF7F1"];
+  h2 [label="pCTI | click  (BCE on pCTR x pCTI)", color="#129A68", fillcolor="#EAF7F1"];
+  h3 [label="ZILLN D7 / D30\np_pay, mu, sigma", color="#129A68", fillcolor="#EAF7F1"];
+  h4 [label="pIAA D7 / D30\nad revenue", color="#129A68", fillcolor="#EAF7F1"];
+  dec [label="decode()\npIPM = pCTR x pCTI\npLTV = p_pay exp(mu + sigma^2/2) + pIAA", color="#E09A1A", fillcolor="#FDF6E6"];
+  cat -> emb -> x0; con -> x0; x0 -> dcn -> ple; ple -> h1; ple -> h2; ple -> h3; ple -> h4; h1 -> dec; h2 -> dec; h3 -> dec; h4 -> dec;
+
+}

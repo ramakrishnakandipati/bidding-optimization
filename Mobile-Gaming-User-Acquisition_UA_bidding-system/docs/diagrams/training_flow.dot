@@ -1,0 +1,17 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, rankdir=TB, ranksep=0.45, nodesep=0.5];
+  node  [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F2F0FB", color="#6C4DF6", penwidth=1.4, margin="0.16,0.09"];
+  edge  [fontname="Arial", fontsize=10.5, color="#5E5A78", arrowsize=0.8];
+  s0 [label="Generate  150k impressions + MMP + D0/D1", fillcolor="#EFEAFF"];
+  split [label="Time-ordered split  (train 70% / val 10% / test 20%)\nmature if event day < 60 of the 90-day horizon", fillcolor="#EFEAFF"];
+  mat [label="Mature cohorts\ntrue D30 label", color="#129A68", fillcolor="#EAF7F1"]; imm [label="Immature cohorts (D1-D29)\nD30 not yet observed", color="#E09A1A", fillcolor="#FDF6E6"];
+  t [label="Teacher (GPU XGBoost)\nimpression + D0/D1 telemetry\nD30 R2 0.87 | payer AUC 0.96", fillcolor="#EFEAFF"];
+  pl [label="Pseudo-labels\n2,551 installers", color="#E09A1A", fillcolor="#FDF6E6"];
+  st [label="Student (impression features only)\nESMM + ZILLN + IAA loss, EMA 0.97\npIPM AUC 0.659 | pLTV Gini 0.55", fillcolor="#EFEAFF"];
+  sh [label="Survival shader\nwon rows: density, lost rows: survival\nwin AUC 0.900", fillcolor="#EFEAFF"];
+  ca [label="Calibrators (validation split)\npIPM ECE 0.0049 to 0.0043", fillcolor="#EFEAFF"];
+  ev [label="Evaluation: ranking, calibration, auction simulation, budget sweep, 12 plots", color="#8A87A0"]; out [label="Artifacts + metrics + plots", color="#E09A1A", fillcolor="#FDF6E6"];
+  s0 -> split; split -> mat; split -> imm; mat -> t [label="fit"]; imm -> t [label="predict"]; t -> pl; mat -> st [label="true labels"]; pl -> st [label="soft labels (weight 0.7)"]; split -> sh [label="auction log"]; st -> ca; ca -> ev; sh -> ev; st -> ev; ev -> out;
+  { rank=same; mat; imm; } { rank=same; pl; sh; } { rank=same; st; }
+
+}

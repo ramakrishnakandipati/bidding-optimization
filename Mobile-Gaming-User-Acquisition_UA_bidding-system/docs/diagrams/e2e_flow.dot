@@ -1,0 +1,17 @@
+digraph G {
+  graph [fontname="Arial", fontsize=13, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.55, rankdir=TB, nodesep=0.3, ranksep=0.5];
+  node  [fontname="Arial", fontsize=12, shape=box, style="rounded,filled", fillcolor="#F2F0FB", color="#6C4DF6", penwidth=1.4, margin="0.16,0.09"];
+  edge  [fontname="Arial", fontsize=10.5, color="#5E5A78", arrowsize=0.8];
+  st0 [label=<<B>0  Data</B><BR/><FONT POINT-SIZE="11.5">150,000 impressions     |     7,415 installers     |     whales 1.16% = 86% of D30 revenue</FONT>>, color="#6C4DF6", fillcolor="#EFEAFF", width=9.5];
+  st1 [label=<<B>1  Teacher</B><BR/><FONT POINT-SIZE="11.5">D30 R2 0.872     |     payer AUC 0.963     |     2,551 pseudo-labels</FONT>>, color="#6C4DF6", fillcolor="#EFEAFF", width=9.5];
+  st2 [label=<<B>2  Student</B><BR/><FONT POINT-SIZE="11.5">pIPM AUC 0.659     |     pLTV Gini 0.55     |     top-decile lift 3.9x</FONT>>, color="#129A68", fillcolor="#EAF7F1", width=9.5];
+  st3 [label=<<B>3  Calibration</B><BR/><FONT POINT-SIZE="11.5">pIPM ECE 0.0043     |     LTV bias 0.46 &#8594; 1.08</FONT>>, color="#129A68", fillcolor="#EAF7F1", width=9.5];
+  st4 [label=<<B>4  Bid shading</B><BR/><FONT POINT-SIZE="11.5">win AUC 0.900     |     win rate 49.6% pred / 51.4% actual</FONT>>, color="#129A68", fillcolor="#EAF7F1", width=9.5];
+  st5 [label=<<B>5  Pacing + auction</B><BR/><FONT POINT-SIZE="11.5">profit $4,360 (ROAS 4.71)     |     vs static CPI $-599     |     whale capture 38%</FONT>>, color="#129A68", fillcolor="#EAF7F1", width=9.5];
+  st6 [label=<<B>6  Serving</B><BR/><FONT POINT-SIZE="11.5">inference p99 1.84 ms     |     HTTP p99 5.04 ms     |     469 req/s</FONT>>, color="#129A68", fillcolor="#EAF7F1", width=9.5];
+  st0 -> st1 -> st2 -> st3 -> st4 -> st5 -> st6;
+  exA [label=<<B>Example A: Flagship / 4X Strategy / Playable / iOS</B><BR/>pCTR 11.4% x pCTI 64.0% &#8594; pIPM 5.73% | pLTV D30 $56.54<BR/>E[V] $2,160 eCPM &#8594; shaded b* $939 (P(win) 68%) &#8594; x lambda 0.66 = final $623 | BID>, shape=box, style="rounded,filled", color="#129A68", fillcolor="white", width=9.5];
+  exB [label=<<B>Example B: Budget / Hyper-Casual / Interstitial / Android</B><BR/>pCTR 6.0% x pCTI 34.8% &#8594; pIPM 2.90% | pLTV D30 $5.03<BR/>E[V] $97 eCPM &#8594; shaded b* $15 (P(win) 96%) &#8594; x lambda 1.01 = final $15 | BID>, shape=box, style="rounded,filled", color="#8A87A0", fillcolor="white", width=9.5];
+  st6 -> exA [style=invis]; exA -> exB [style=invis];
+
+}
