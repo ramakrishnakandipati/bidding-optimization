@@ -53,15 +53,15 @@
     }
   ],
   "floor_cpm": 8.0,
-  "inference_latency_ms": 10.137,
+  "inference_latency_ms": 6.473,
   "latency_breakdown_ms": {
-    "bidding": 1.445,
-    "ranking": 4.431,
-    "retrieval": 2.609
+    "bidding": 1.012,
+    "ranking": 2.456,
+    "retrieval": 1.935
   },
   "max_profitable_cpm": 6375.0854,
   "reason": "ok",
-  "request_id": "6b0669e2",
+  "request_id": "99b921e9",
   "retrieval_backend": "torch-cuda",
   "sla_met": true,
   "sla_ms": 15.0,

@@ -196,3 +196,11 @@ def test_latency_sla_p50(engine):
     for _ in range(30):
         engine.bid({"user_profile": {"persona": "general"}, "auction_context": {"floor_cpm": 6}})
     assert engine.latency_stats()["p50_ms"] < CFG["api"]["sla_ms"]
+
+
+@needs_art
+def test_bid_trace_has_stage_details(client):
+    j = client.post("/api/v1/bid", json={"user_profile": {"persona": "bargain_hunter"}, "auction_context": {"floor_cpm": 8}, "trace": True}).get_json()
+    t = j["trace"]
+    assert t["retrieval"]["returned_after_filters"] > 0 and len(t["ranking"]["top_by_profit"]) == 5
+    assert len(t["bidding"]["curve"]) == 40 and t["bidding"]["max_cpm"] >= 0

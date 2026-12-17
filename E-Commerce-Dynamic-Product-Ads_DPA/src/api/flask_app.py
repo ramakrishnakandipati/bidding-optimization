@@ -203,12 +203,60 @@ class InferenceEngine:
                "inference_latency_ms": round(latency, 3),
                "latency_breakdown_ms": {"retrieval": round(t_ret.ms, 3), "ranking": round(t_rank.ms, 3), "bidding": round(t_bid.ms, 3)},
                "sla_ms": self.cfg["api"]["sla_ms"], "sla_met": bool(latency <= self.cfg["api"]["sla_ms"])}
+        if req.get("trace"):
+            out["trace"] = self._trace(strategy, ux, idx, rscore[keep], sku_ids, p, price, rev_cpm, ep, floor, max_cpm, bid_cpm, win_p,
+                                       decision, lead, exchange, prof)
         self.latencies.append(latency)
         self.latencies = self.latencies[-5000:]
         append_jsonl(LOG_DIR / "api_telemetry.jsonl", {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "request_id": out["request_id"],
                                                         "strategy": strategy, "decision": decision, "latency_ms": out["inference_latency_ms"],
                                                         "breakdown": out["latency_breakdown_ms"], "sla_met": out["sla_met"]})
         return out
+
+    def _trace(self, strategy, ux, idx, rscore, sku_ids, p, price, rev_cpm, ep, floor, max_cpm, bid_cpm, win_p, decision, lead,
+               exchange, prof) -> dict:
+        """Stage-by-stage explanation of one bid request (used by the end-to-end flow view)."""
+        sk = self.skus_i
+        b = self.cfg["business"]
+
+        def row(i):
+            r = sk.loc[int(sku_ids[i])]
+            return {"sku_id": int(sku_ids[i]), "category": r.category, "segment": r.archetype, "price": float(r.retail_price),
+                    "net_margin_pct": float(r.net_margin_pct), "retrieval_score": float(rscore[i])}
+
+        # what the filters removed: same user, unfiltered top-k
+        idx_u, _ = self.retriever.retrieve_from_x(ux, self.cfg["retrieval"]["top_k"], apply_filters="none")
+        raw_ids = self.retriever.sku_ids[idx_u.squeeze(0).cpu().numpy()]
+        dropped = []
+        for sid in raw_ids:
+            r = sk.loc[int(sid)]
+            why = "out of stock" if r.stock_qty < b["min_stock"] else ("net margin below floor" if r.net_margin_pct < b["min_net_margin_floor"] else None)
+            if why:
+                dropped.append({"sku_id": int(sid), "reason": why, "segment": r.archetype, "price": float(r.retail_price),
+                                "net_margin_pct": float(r.net_margin_pct)})
+        n = len(sku_ids)
+
+        def rank_row(i):
+            r = sk.loc[int(sku_ids[i])]
+            return {"sku_id": int(sku_ids[i]), "segment": r.archetype, "price": float(r.retail_price), "pCTR": float(p["pctr"][i]),
+                    "pCVR": float(p["pcvr"][i]), "pReturn": float(p["pret"][i]), "Net_Margin": float(p["margin"][i]),
+                    "revenue_score": float(p["pctcvr"][i] * price[i]), "expected_profit": float(ep[i])}
+
+        by_rev = np.argsort(-(p["pctcvr"] * price))[:5]
+        by_ep = np.argsort(-ep)[:5]
+        ex = EXCHANGES.index(exchange)
+        hi = max(max_cpm, floor * 1.5, 1.0)
+        grid = np.linspace(max(floor, 0.5), hi, 40)
+        w = self.shader.win_prob(grid, np.full(40, ex), np.full(40, p["pctcvr"][lead]), np.full(40, price[lead]), np.full(40, floor))
+        value = float(ep[lead]) * 1000.0
+        return {
+            "retrieval": {"backend": self.retriever.backend, "k": int(self.cfg["retrieval"]["top_k"]), "returned_after_filters": int(n),
+                          "dropped_by_filters": len(dropped), "dropped_examples": dropped[:4], "top": [row(i) for i in range(min(5, n))]},
+            "ranking": {"top_by_revenue": [rank_row(i) for i in by_rev], "top_by_profit": [rank_row(i) for i in by_ep],
+                        "top3_overlap": int(len(set(by_rev[:3]) & set(by_ep[:3])))},
+            "bidding": {"lead_sku": int(sku_ids[lead]), "expected_profit": float(ep[lead]), "profit_cpm_value": value, "max_cpm": float(max_cpm),
+                        "shaded_bid": float(bid_cpm), "win_probability": float(win_p), "decision": decision,
+                        "curve": [{"bid": float(g), "win_prob": float(wi), "surplus": float((value - g) * wi)} for g, wi in zip(grid, w)]}}
 
     @staticmethod
     def _default(prof: dict, key: str, default: float) -> float:

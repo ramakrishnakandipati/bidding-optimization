@@ -22,9 +22,9 @@ API = f"http://{CFG['api']['host']}:{CFG['api']['port']}"
 UI = f"http://127.0.0.1:{CFG['ui']['port']}"
 SHOTS = out_dir("screenshots")
 LOGS = out_dir("logs")
-TABS = ["1. Live RTB Bid Simulator", "2. Catalog Economics & Revenue Traps", "3. Model Performance & GPU Telemetry",
+TABS = ["0. End-to-End Flow", "1. Live RTB Bid Simulator", "2. Catalog Economics & Revenue Traps", "3. Model Performance & GPU Telemetry",
         "4. Feed Enrichment & CAPI", "5. Auction Counterfactual Simulator"]
-SLUGS = ["tab1_bid_simulator", "tab2_catalog_economics", "tab3_model_performance", "tab4_feed_enrichment", "tab5_auction_simulator"]
+SLUGS = ["tab0_end_to_end_flow", "tab1_bid_simulator", "tab2_catalog_economics", "tab3_model_performance", "tab4_feed_enrichment", "tab5_auction_simulator"]
 
 
 def wait_http(url: str, timeout: float = 180.0) -> None:
@@ -92,11 +92,14 @@ def main() -> int:
                 current["name"] = slug
                 page.get_by_role("tab", name=label).click()
                 page.wait_for_timeout(1500)
+                if slug == "tab0_end_to_end_flow":
+                    page.get_by_text("Overall metrics", exact=True).last.wait_for(timeout=90000)
+                    page.wait_for_timeout(2500)
                 if slug == "tab1_bid_simulator":
                     page.get_by_text("Profit-Aware DPA").first.wait_for(timeout=60000)
                     # interact: switch persona to Bargain Hunter, capture second state
                     page.get_by_role("tab", name=label).click()
-                    sel = page.locator('[data-testid="stSelectbox"]').first
+                    sel = page.locator('[data-testid="stSelectbox"]:visible').first
                     sel.click()
                     page.get_by_role("option", name="Bargain Hunter").click()
                     page.wait_for_timeout(2500)
@@ -107,8 +110,8 @@ def main() -> int:
                     page.get_by_role("option", name="High-Intent Luxury Buyer").click()
                     page.wait_for_timeout(2500)
                 elif slug == "tab4_feed_enrichment":
-                    page.get_by_text("Sanitised output").wait_for(timeout=60000)
-                    page.get_by_text("Google Enhanced Conversions").click()
+                    page.get_by_text("Sanitised output (safe to send)").wait_for(timeout=60000)
+                    page.get_by_text("Google Enhanced Conversions", exact=True).last.click()
                     page.wait_for_timeout(2500)
                 elif slug == "tab5_auction_simulator":
                     page.get_by_text("Net profit - Profit-Aware").wait_for(timeout=60000)
@@ -120,7 +123,11 @@ def main() -> int:
                 exc = page.locator('div[data-testid="stException"]')
                 if exc.count():
                     errors.append({"where": slug, "type": "streamlit_exception", "text": exc.first.inner_text()[:300]})
+                height = page.evaluate("() => (document.querySelector('[data-testid=\"stMain\"]') || document.body).scrollHeight")
+                page.set_viewport_size({"width": 1500, "height": int(min(max(height + 80, 1400), 14000))})
+                page.wait_for_timeout(2500)
                 page.screenshot(path=str(SHOTS / f"{slug}.png"), full_page=True)
+                page.set_viewport_size({"width": 1500, "height": 2500})
                 shots.append(f"{slug}.png")
             browser.close()
     finally:

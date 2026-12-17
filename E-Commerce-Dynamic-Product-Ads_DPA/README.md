@@ -48,6 +48,34 @@ sequenceDiagram
     API-->>X: BID (shaded CPM) or NO_BID  (+ latency ms, SLA flag)
 ```
 
+## End-to-end flow (Streamlit tab 0)
+
+The dashboard's first tab walks one impression through the whole system. Every stage shows its own metrics from the last pipeline run plus
+live examples (stages 3-6 use two personas you pick; stages 1, 2, 7 use real catalog / event rows).
+
+| Stage | What it shows | Metrics at that stage | Examples |
+|---|---|---|---|
+| 1. Data | Catalog economics, users, 250k auction events | users/SKUs, CTR 5.97%, CVR 17.9%, return 10.5%, trap vs gem net margin 4.1% / 53.7% | purchase on a Revenue Trap ($160 realised margin) vs on a Profit Gem ($345) |
+| 2. Features | Net SKU margin and halo build-up, margin tier | 44 features, 175k/25k/50k split, 421 traps flagged, 26.8% of SKUs fail the margin floor, 605 loss-leaders rescued by halo | Trap (3.5%, bronze), Gem (53%, platinum), Loss-leader (-35% standalone, +$38.6 halo) |
+| 3. Retrieval | Two-Tower Top-50 + stock / margin filters | recall@50 4.3% unfiltered, 3.7% filtered (random 1%), 3,477 / 5,000 SKUs pass filters | two personas: kept candidates and which SKUs the filters dropped |
+| 4. Ranking | ESMM-PLE vs XGBoost; revenue ranking vs profit ranking | pCTCVR AUC 0.811 / 0.818, return AUC 0.743 / 0.741, margin MAE $30.2 / $36.2 | two personas: top-3 by pCTCVR x price vs by pCTCVR x margin, with overlap |
+| 5. Bid shading | Max CPM, win-rate curve, shaded bid | win-rate sigma 0.78, 25k fit auctions, shading vs max-CPM bid: spend -20%, POAS 2.56 vs 2.34 | two personas: P(win) / surplus curves with shaded bid and max CPM marked |
+| 6. Decision + replay | BID / NO_BID per policy, 20k-auction replay | net profit $1,358 -> $6,837, POAS 1.12 -> 2.56, write-offs -58%, CI of lift [$5,172, $5,762] | two personas: Standard vs Profit-Aware decisions, bids and latency |
+| 7. Feed / CAPI | Margin tiers + value multipliers, COGS hidden | tier counts, "no raw COGS in response" check | Meta CAPI payload and Google Enhanced Conversions payload |
+| Overall | Model quality, business impact, latency, per-stage runtime | p50/p95/p99 bid latency, SLA share, ~32 s total pipeline | - |
+
+`/api/v1/bid` accepts `"trace": true` to return the per-stage details (`trace.retrieval`, `trace.ranking`, `trace.bidding`) that this tab renders.
+
+### Screenshots (`output/screenshots/`)
+
+![End-to-end flow](output/screenshots/tab0_end_to_end_flow.png)
+
+| | |
+|---|---|
+| ![Bid simulator](output/screenshots/tab1_bid_simulator.png) | ![Catalog](output/screenshots/tab2_catalog_economics.png) |
+| ![Model performance](output/screenshots/tab3_model_performance.png) | ![Feed enrichment](output/screenshots/tab4_feed_enrichment.png) |
+| ![Auction simulator](output/screenshots/tab5_auction_simulator.png) | ![Swagger](output/screenshots/flask_swagger_ui.png) |
+
 ## Mathematics
 
 | Quantity | Formula |
@@ -90,7 +118,7 @@ CUDA matrix multiplication in PyTorch. `cupy`/`cudf` are optional.
 ## Run
 
 ```bash
-python scripts/run_pipeline.py            # data -> features -> train -> eval -> artifacts in output/   (~25 s on an RTX 3090)
+python scripts/run_pipeline.py            # data -> features -> train -> eval -> artifacts in output/   (~30-40 s on an RTX 3090)
 python scripts/run_pipeline.py --quick    # small smoke test
 python -m src.api.flask_app               # API on :5055, Swagger UI at /apidocs
 streamlit run src/ui/streamlit_app.py     # dashboard on :8501 (uses the API when running, else in-process GPU engine)
@@ -120,7 +148,7 @@ curl -s localhost:5055/api/v1/personas
 curl -s -X POST localhost:5055/api/v1/simulate/budget -H "Content-Type: application/json" -d '{"budget": 100000}'
 ```
 
-`/api/v1/bid` returns `carousel[]` (`pCTR`, `pCVR`, `pReturn`, `Net_Margin`, ...), `Shaded_Bid_CPM`, `max_profitable_cpm`, `bid_decision`,
+`/api/v1/bid` (add `"trace": true` for stage-by-stage details) returns `carousel[]` (`pCTR`, `pCVR`, `pReturn`, `Net_Margin`, ...), `Shaded_Bid_CPM`, `max_profitable_cpm`, `bid_decision`,
 `inference_latency_ms` with a retrieval/ranking/bidding breakdown, and an SLA flag against 15 ms. Request traces go to
 `output/logs/api_telemetry.jsonl`; GPU metadata and VRAM to `output/logs/gpu_telemetry.jsonl`.
 
@@ -155,6 +183,13 @@ Median `/bid` latency is ~9 ms (p95 ≈ 12 ms, 99% of requests under the 15 ms S
 * Data is synthetic. Engagement rates are inflated (CTR ≈ 6%, CVR|click ≈ 18%) to give enough purchase/return labels, so CPM values are on a scaled-up grid and absolute dollars should not be read as production benchmarks.
 * The replay evaluates policies against the generator's latent ground-truth probabilities and market-price model; it demonstrates the mechanism, not real-world lift.
 * Refunds are written off at full price in the margin definition (matching the Net SKU Margin formula in expectation).
+
+## Presentation
+
+`presentation/DPA_Profit_Optimizer_End_to_End.pptx` (49 slides): table of contents, executive summary, end-to-end flow with stage metrics and two examples per stage,
+all models and their comparison across the flow, overall / flow-level / stage-level metrics, a ten-scenario story told with the Streamlit screenshots,
+appendix (A1-A9) and a glossary with abbreviations. Rebuild with `python presentation/export_deck_data.py && cd presentation && node build_deck.js`
+(needs `npm install pptxgenjs`; numbers are read from `output/`).
 
 ## Layout
 

@@ -1,16 +1,16 @@
 {
   "timings_seconds": {
-    "1_data_generation": 1.56,
-    "2_feature_engineering": 1.37,
-    "3_two_tower_retrieval": 3.5,
-    "4_esmm_ple_training": 7.03,
-    "5_xgboost_gpu_baseline": 1.88,
-    "6_feature_visualisation": 6.33,
-    "7_bid_shader_fit": 2.24,
-    "8_evaluation": 5.65,
-    "9_latency_benchmark": 12.12
+    "1_data_generation": 1.47,
+    "2_feature_engineering": 1.4,
+    "3_two_tower_retrieval": 3.44,
+    "4_esmm_ple_training": 7.07,
+    "5_xgboost_gpu_baseline": 1.74,
+    "6_feature_visualisation": 5.15,
+    "7_bid_shader_fit": 1.26,
+    "8_evaluation": 2.99,
+    "9_latency_benchmark": 7.31
   },
-  "total_seconds": 41.8,
+  "total_seconds": 31.9,
   "gpu": {
     "cuda_available": true,
     "device": "NVIDIA GeForce RTX 3090",

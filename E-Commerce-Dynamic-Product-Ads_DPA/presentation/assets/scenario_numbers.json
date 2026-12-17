@@ -1,0 +1,267 @@
+{
+ "luxury_buyer": {
+  "profit": {
+   "decision": "BID",
+   "bid": 2000.0,
+   "max": 6375.0854,
+   "win": 0.4535,
+   "lat": 4.378,
+   "carousel": [
+    [
+     2910,
+     "profit_gem",
+     706,
+     398.4,
+     19.125
+    ],
+    [
+     2774,
+     "profit_gem",
+     886,
+     547.6,
+     18.639
+    ],
+    [
+     2768,
+     "profit_gem",
+     1051,
+     617.9,
+     18.368
+    ]
+   ]
+  },
+  "standard": {
+   "decision": "BID",
+   "bid": 2000.0,
+   "max": 8472.6645,
+   "win": 0.4535,
+   "lat": 3.426,
+   "carousel": [
+    [
+     2910,
+     "profit_gem",
+     706,
+     398.4,
+     19.125
+    ],
+    [
+     2768,
+     "profit_gem",
+     1051,
+     617.9,
+     18.368
+    ],
+    [
+     3028,
+     "profit_gem",
+     725,
+     410.0,
+     17.329
+    ]
+   ]
+  },
+  "dropped": 1,
+  "overlap": 2
+ },
+ "bargain_hunter": {
+  "profit": {
+   "decision": "BID",
+   "bid": 162.0786,
+   "max": 261.402,
+   "win": 0.8955,
+   "lat": 4.121,
+   "carousel": [
+    [
+     3187,
+     "standard",
+     108,
+     48.7,
+     0.784
+    ],
+    [
+     3373,
+     "standard",
+     140,
+     59.3,
+     0.696
+    ],
+    [
+     3318,
+     "standard",
+     105,
+     47.4,
+     0.686
+    ]
+   ]
+  },
+  "standard": {
+   "decision": "BID",
+   "bid": 434.8947,
+   "max": 434.8947,
+   "win": 0.9943,
+   "lat": 3.876,
+   "carousel": [
+    [
+     3187,
+     "standard",
+     108,
+     48.7,
+     0.784
+    ],
+    [
+     4073,
+     "standard",
+     91,
+     39.1,
+     0.634
+    ],
+    [
+     3659,
+     "standard",
+     140,
+     60.3,
+     0.618
+    ]
+   ]
+  },
+  "dropped": 43,
+  "overlap": 2
+ },
+ "frequent_returner": {
+  "profit": {
+   "decision": "BID",
+   "bid": 206.541,
+   "max": 329.2168,
+   "win": 0.8926,
+   "lat": 4.213,
+   "carousel": [
+    [
+     2570,
+     "profit_gem",
+     152,
+     66.7,
+     0.988
+    ],
+    [
+     1929,
+     "profit_gem",
+     123,
+     65.6,
+     0.975
+    ],
+    [
+     2156,
+     "profit_gem",
+     150,
+     79.7,
+     0.96
+    ]
+   ]
+  },
+  "standard": {
+   "decision": "BID",
+   "bid": 563.1918,
+   "max": 563.1918,
+   "win": 0.9943,
+   "lat": 3.593,
+   "carousel": [
+    [
+     2570,
+     "profit_gem",
+     152,
+     66.7,
+     0.988
+    ],
+    [
+     2094,
+     "profit_gem",
+     132,
+     52.4,
+     0.769
+    ],
+    [
+     1900,
+     "profit_gem",
+     136,
+     59.9,
+     0.846
+    ]
+   ]
+  },
+  "dropped": 7,
+  "overlap": 1
+ },
+ "general": {
+  "profit": {
+   "decision": "BID",
+   "bid": 65.5462,
+   "max": 98.1708,
+   "win": 0.8819,
+   "lat": 4.147,
+   "carousel": [
+    [
+     4173,
+     "standard",
+     137,
+     71.8,
+     0.295
+    ],
+    [
+     3676,
+     "standard",
+     140,
+     58.7,
+     0.242
+    ],
+    [
+     3885,
+     "standard",
+     96,
+     47.1,
+     0.239
+    ]
+   ]
+  },
+  "standard": {
+   "decision": "BID",
+   "bid": 144.186,
+   "max": 144.186,
+   "win": 0.9851,
+   "lat": 3.487,
+   "carousel": [
+    [
+     3676,
+     "standard",
+     140,
+     58.7,
+     0.242
+    ],
+    [
+     4173,
+     "standard",
+     137,
+     71.8,
+     0.295
+    ],
+    [
+     4884,
+     "standard",
+     137,
+     32.4,
+     0.124
+    ]
+   ]
+  },
+  "dropped": 8,
+  "overlap": 2
+ },
+ "returner_floor400": {
+  "profit": "NO_BID",
+  "standard": "NO_BID"
+ },
+ "returner_poas8": {
+  "decision": "BID",
+  "bid": 123.4563,
+  "max": 123.4563
+ }
+}

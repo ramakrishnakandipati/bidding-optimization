@@ -1,0 +1,319 @@
+{
+ "archetypes": [
+  {
+   "archetype": "loss_leader",
+   "n": 432,
+   "price": 16.5311,
+   "gross": 0.0528,
+   "net": -0.3506,
+   "ret": 0.0548,
+   "halo": 32.9637
+  },
+  {
+   "archetype": "profit_gem",
+   "n": 548,
+   "price": 250.19,
+   "gross": 0.6453,
+   "net": 0.5374,
+   "ret": 0.0541,
+   "halo": 3.1278
+  },
+  {
+   "archetype": "revenue_trap",
+   "n": 492,
+   "price": 878.0597,
+   "gross": 0.1983,
+   "net": 0.0412,
+   "ret": 0.1152,
+   "halo": 2.5339
+  },
+  {
+   "archetype": "standard",
+   "n": 3528,
+   "price": 137.9193,
+   "gross": 0.4218,
+   "net": 0.1396,
+   "ret": 0.1129,
+   "halo": 2.8785
+  }
+ ],
+ "categories": [
+  {
+   "category": "Accessories",
+   "n": 1100,
+   "price": 36.8291,
+   "net": 0.073,
+   "ret": 0.0639
+  },
+  {
+   "category": "Apparel",
+   "n": 1200,
+   "price": 93.3781,
+   "net": 0.2648,
+   "ret": 0.1637
+  },
+  {
+   "category": "Electronics",
+   "n": 1500,
+   "price": 410.1573,
+   "net": 0.0523,
+   "ret": 0.0976
+  },
+  {
+   "category": "Home",
+   "n": 800,
+   "price": 128.7931,
+   "net": 0.0183,
+   "ret": 0.0857
+  },
+  {
+   "category": "Luxury Goods",
+   "n": 400,
+   "price": 479.9853,
+   "net": 0.4117,
+   "ret": 0.0667
+  }
+ ],
+ "xgb_top": {
+  "ctr": [
+   {
+    "feature": "cat_Luxury_Goods",
+    "importance": 0.1548
+   },
+   {
+    "feature": "cat_view_share",
+    "importance": 0.1367
+   },
+   {
+    "feature": "frequency_7d",
+    "importance": 0.071
+   },
+   {
+    "feature": "recency_days",
+    "importance": 0.0341
+   },
+   {
+    "feature": "u_hist_purchases",
+    "importance": 0.0286
+   },
+   {
+    "feature": "u_view_share_2",
+    "importance": 0.027
+   },
+   {
+    "feature": "abs_price_gap",
+    "importance": 0.0266
+   },
+   {
+    "feature": "cart_abandons_30d",
+    "importance": 0.0238
+   }
+  ],
+  "ctcvr": [
+   {
+    "feature": "cat_Luxury_Goods",
+    "importance": 0.1111
+   },
+   {
+    "feature": "frequency_7d",
+    "importance": 0.1069
+   },
+   {
+    "feature": "cart_abandons_30d",
+    "importance": 0.0639
+   },
+   {
+    "feature": "cat_view_share",
+    "importance": 0.0587
+   },
+   {
+    "feature": "cat_Electronics",
+    "importance": 0.0367
+   },
+   {
+    "feature": "u_hist_purchases",
+    "importance": 0.0366
+   },
+   {
+    "feature": "recency_days",
+    "importance": 0.0294
+   },
+   {
+    "feature": "price_gap",
+    "importance": 0.0227
+   }
+  ],
+  "ret": [
+   {
+    "feature": "base_return_rate",
+    "importance": 0.0915
+   },
+   {
+    "feature": "u_hist_return_rate",
+    "importance": 0.066
+   },
+   {
+    "feature": "ex_beta",
+    "importance": 0.043
+   },
+   {
+    "feature": "u_avg_view_price_log",
+    "importance": 0.0407
+   },
+   {
+    "feature": "u_view_share_4",
+    "importance": 0.0324
+   },
+   {
+    "feature": "expected_basket_margin",
+    "importance": 0.0319
+   },
+   {
+    "feature": "cat_Apparel",
+    "importance": 0.0312
+   },
+   {
+    "feature": "hist_ret",
+    "importance": 0.0303
+   }
+  ],
+  "margin": [
+   {
+    "feature": "cat_Luxury_Goods",
+    "importance": 0.315
+   },
+   {
+    "feature": "expected_basket_margin",
+    "importance": 0.0958
+   },
+   {
+    "feature": "net_sku_margin",
+    "importance": 0.0767
+   },
+   {
+    "feature": "u_view_share_3",
+    "importance": 0.0665
+   },
+   {
+    "feature": "u_view_share_4",
+    "importance": 0.0517
+   },
+   {
+    "feature": "dev_desktop",
+    "importance": 0.035
+   },
+   {
+    "feature": "net_margin_pct",
+    "importance": 0.0334
+   },
+   {
+    "feature": "abs_price_gap",
+    "importance": 0.0333
+   }
+  ]
+ },
+ "sim_by_archetype": [
+  {
+   "policy": "A_standard_roas",
+   "archetype": "loss_leader",
+   "wins": 2515.0,
+   "spend": 513.34,
+   "net": 1171.31,
+   "margin": 1684.65
+  },
+  {
+   "policy": "A_standard_roas",
+   "archetype": "profit_gem",
+   "wins": 2220.0,
+   "spend": 2492.0,
+   "net": 4157.73,
+   "margin": 6649.72
+  },
+  {
+   "policy": "A_standard_roas",
+   "archetype": "revenue_trap",
+   "wins": 1997.0,
+   "spend": 2343.16,
+   "net": -2078.96,
+   "margin": 264.2
+  },
+  {
+   "policy": "A_standard_roas",
+   "archetype": "standard",
+   "wins": 11078.0,
+   "spend": 5774.38,
+   "net": -1892.16,
+   "margin": 3882.22
+  },
+  {
+   "policy": "B_profit_aware",
+   "archetype": "profit_gem",
+   "wins": 2659.0,
+   "spend": 2289.57,
+   "net": 5746.83,
+   "margin": 8036.4
+  },
+  {
+   "policy": "B_profit_aware",
+   "archetype": "revenue_trap",
+   "wins": 702.0,
+   "spend": 205.74,
+   "net": -111.96,
+   "margin": 93.78
+  },
+  {
+   "policy": "B_profit_aware",
+   "archetype": "standard",
+   "wins": 8964.0,
+   "spend": 1878.83,
+   "net": 1202.08,
+   "margin": 3080.91
+  },
+  {
+   "policy": "C_margin_rank_no_shading",
+   "archetype": "profit_gem",
+   "wins": 2982.0,
+   "spend": 2933.57,
+   "net": 6077.35,
+   "margin": 9010.91
+  },
+  {
+   "policy": "C_margin_rank_no_shading",
+   "archetype": "revenue_trap",
+   "wins": 703.0,
+   "spend": 207.04,
+   "net": -112.21,
+   "margin": 94.84
+  },
+  {
+   "policy": "C_margin_rank_no_shading",
+   "archetype": "standard",
+   "wins": 9262.0,
+   "spend": 2295.69,
+   "net": 1326.57,
+   "margin": 3622.26
+  }
+ ],
+ "esmm_epochs": 6,
+ "esmm_train_seconds": 6.92428731918335,
+ "esmm_val_loss": [
+  0.6124150156974792,
+  0.455000638961792,
+  0.4519743323326111,
+  0.4550776481628418,
+  0.4621991813182831,
+  0.4684249460697174
+ ],
+ "esmm_train_loss": [
+  1.2421021988225538,
+  0.5007845960384192,
+  0.44517459910969404,
+  0.43068746910538785,
+  0.41963630152303116,
+  0.4073377307071242
+ ],
+ "traps": 421,
+ "rescued": 605,
+ "fail_floor": 0.2678,
+ "trap_price_max": 3200.0
+}
