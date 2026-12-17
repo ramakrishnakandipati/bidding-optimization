@@ -1,0 +1,226 @@
+{
+ "High-Intent Last-Minute Miami Booker": {
+  "raw": {
+   "pctr": 0.22598007321357727,
+   "pcvr": 0.2930852174758911,
+   "pctcvr": 0.06623142212629318,
+   "predicted_booking_value": 1453.134765625,
+   "unshaded_cpm": 172.2506561279297,
+   "shaded_bid_cpm": 78.39199829101562,
+   "shading_ratio_pct": 54.48957824707031,
+   "expected_surplus_cpm": 70.3886947631836,
+   "predicted_win_prob": 0.7499435544013977,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 29.092287063598633,
+    "p50": 55.6996955871582,
+    "p90": 106.64185333251953
+   },
+   "clearing_distribution": {
+    "mu": 4.019974708557129,
+    "sigma": 0.5068086981773376
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.186,
+    "valuation_ms": 0.164,
+    "shading_ms": 0.206,
+    "total_ms": 0.605
+   }
+  },
+  "final": {
+   "pctr": 0.22598007321357727,
+   "pcvr": 0.2930852174758911,
+   "pctcvr": 0.06623142212629318,
+   "predicted_booking_value": 1453.134765625,
+   "unshaded_cpm": 172.2506561279297,
+   "shaded_bid_cpm": 60.0,
+   "shading_ratio_pct": 65.16704559326172,
+   "expected_surplus_cpm": 62.67313003540039,
+   "predicted_win_prob": 0.5583319664001465,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 29.092287063598633,
+    "p50": 55.6996955871582,
+    "p90": 106.64185333251953
+   },
+   "clearing_distribution": {
+    "mu": 4.019974708557129,
+    "sigma": 0.5068086981773376
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.164,
+    "valuation_ms": 0.152,
+    "shading_ms": 0.203,
+    "total_ms": 0.569
+   }
+  }
+ },
+ "Casual Travel Blog Window Shopper": {
+  "raw": {
+   "pctr": 0.0068780104629695415,
+   "pcvr": 0.03165262192487717,
+   "pctcvr": 0.00021770707098767161,
+   "predicted_booking_value": 1159.1368408203125,
+   "unshaded_cpm": 0.45164597034454346,
+   "shaded_bid_cpm": 0.3851054310798645,
+   "shading_ratio_pct": 14.73289680480957,
+   "expected_surplus_cpm": 0.002753507811576128,
+   "predicted_win_prob": 0.041380904614925385,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 0.4554515480995178,
+    "p50": 0.7318509817123413,
+    "p90": 1.1759886741638184
+   },
+   "clearing_distribution": {
+    "mu": -0.312178373336792,
+    "sigma": 0.3700885474681854
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.166,
+    "valuation_ms": 0.161,
+    "shading_ms": 0.203,
+    "total_ms": 0.58
+   }
+  },
+  "final": {
+   "pctr": 0.0068780104629695415,
+   "pcvr": 0.03165262192487717,
+   "pctcvr": 0.00021770707098767161,
+   "predicted_booking_value": 1159.1368408203125,
+   "unshaded_cpm": 0.45164597034454346,
+   "shaded_bid_cpm": 0.0,
+   "shading_ratio_pct": 100.0,
+   "expected_surplus_cpm": 0.0,
+   "predicted_win_prob": 0.0,
+   "no_bid": true,
+   "clearing_price_quantiles": {
+    "p10": 0.4554515480995178,
+    "p50": 0.7318509817123413,
+    "p90": 1.1759886741638184
+   },
+   "clearing_distribution": {
+    "mu": -0.312178373336792,
+    "sigma": 0.3700885474681854
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.163,
+    "valuation_ms": 0.149,
+    "shading_ms": 0.204,
+    "total_ms": 0.563
+   }
+  }
+ },
+ "Platinum Loyalty Luxury Suite Searcher": {
+  "raw": {
+   "pctr": 0.09194587916135788,
+   "pcvr": 0.3088323175907135,
+   "pctcvr": 0.02839585952460766,
+   "predicted_booking_value": 1961.431640625,
+   "unshaded_cpm": 99.68254089355469,
+   "shaded_bid_cpm": 54.3594856262207,
+   "shading_ratio_pct": 45.4673957824707,
+   "expected_surplus_cpm": 29.246761322021484,
+   "predicted_win_prob": 0.6452954411506653,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 24.539154052734375,
+    "p50": 45.442466735839844,
+    "p90": 84.15193176269531
+   },
+   "clearing_distribution": {
+    "mu": 3.8164470195770264,
+    "sigma": 0.48080551624298096
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.166,
+    "valuation_ms": 0.152,
+    "shading_ms": 0.203,
+    "total_ms": 0.568
+   }
+  },
+  "final": {
+   "pctr": 0.09194587916135788,
+   "pcvr": 0.3088323175907135,
+   "pctcvr": 0.02839585952460766,
+   "predicted_booking_value": 1961.431640625,
+   "unshaded_cpm": 99.68254089355469,
+   "shaded_bid_cpm": 54.360313415527344,
+   "shading_ratio_pct": 45.46656799316406,
+   "expected_surplus_cpm": 29.246761322021484,
+   "predicted_win_prob": 0.6453072428703308,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 24.539154052734375,
+    "p50": 45.442466735839844,
+    "p90": 84.15193176269531
+   },
+   "clearing_distribution": {
+    "mu": 3.8164470195770264,
+    "sigma": 0.48080551624298096
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.156,
+    "valuation_ms": 0.155,
+    "shading_ms": 0.204,
+    "total_ms": 0.562
+   }
+  }
+ },
+ "Low-Margin Off-Peak Prospect": {
+  "raw": {
+   "pctr": 0.02696325071156025,
+   "pcvr": 0.11527319997549057,
+   "pctcvr": 0.003108140081167221,
+   "predicted_booking_value": 1101.570068359375,
+   "unshaded_cpm": 6.127786159515381,
+   "shaded_bid_cpm": 1.9081588983535767,
+   "shading_ratio_pct": 68.86054992675781,
+   "expected_surplus_cpm": 3.921623945236206,
+   "predicted_win_prob": 0.9293768405914307,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 0.7882288098335266,
+    "p50": 1.1896227598190308,
+    "p90": 1.795420527458191
+   },
+   "clearing_distribution": {
+    "mu": 0.17363619804382324,
+    "sigma": 0.32117560505867004
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.17,
+    "valuation_ms": 0.153,
+    "shading_ms": 0.203,
+    "total_ms": 0.574
+   }
+  },
+  "final": {
+   "pctr": 0.02696325071156025,
+   "pcvr": 0.11527319997549057,
+   "pctcvr": 0.003108140081167221,
+   "predicted_booking_value": 1101.570068359375,
+   "unshaded_cpm": 6.127786159515381,
+   "shaded_bid_cpm": 1.9085733890533447,
+   "shading_ratio_pct": 68.8537826538086,
+   "expected_surplus_cpm": 3.921624183654785,
+   "predicted_win_prob": 0.9294682741165161,
+   "no_bid": false,
+   "clearing_price_quantiles": {
+    "p10": 0.7882288098335266,
+    "p50": 1.1896227598190308,
+    "p90": 1.795420527458191
+   },
+   "clearing_distribution": {
+    "mu": 0.17363619804382324,
+    "sigma": 0.32117560505867004
+   },
+   "latency_breakdown_ms": {
+    "feature_ms": 0.167,
+    "valuation_ms": 0.149,
+    "shading_ms": 0.203,
+    "total_ms": 0.565
+   }
+  }
+ }
+}

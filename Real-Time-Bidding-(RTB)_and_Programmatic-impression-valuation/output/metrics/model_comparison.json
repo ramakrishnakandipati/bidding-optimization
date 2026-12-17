@@ -1,0 +1,76 @@
+{
+  "valuation": {
+    "pctr": {
+      "constant_rate": {
+        "auc": 0.5,
+        "logloss": 0.20810001836605807,
+        "ece": 0.0
+      },
+      "logistic_regression": {
+        "auc": 0.6825393151475612,
+        "logloss": 0.19761025561956586,
+        "ece": 0.00996115513888822
+      },
+      "dcnv2_esmm": {
+        "auc": 0.6649225414561252,
+        "logloss": 0.19914160668849945,
+        "ece": 0.011785399665552428
+      }
+    },
+    "pctcvr": {
+      "constant_rate": {
+        "auc": 0.5,
+        "logloss": 0.059634643782600125,
+        "ece": 0.0
+      },
+      "logistic_regression": {
+        "auc": 0.7002932351336607,
+        "logloss": 0.05814270522465313,
+        "ece": 0.006361758038651256
+      },
+      "dcnv2_esmm": {
+        "auc": 0.7059260774686308,
+        "logloss": 0.057217102497816086,
+        "ece": 0.003633771555130589
+      }
+    },
+    "value_log_mae": {
+      "constant_mean": 0.4288169616531651,
+      "dcnv2_esmm": 0.4038344922993293
+    }
+  },
+  "selection_bias": {
+    "naive_cvr_clicked_only_logreg": {
+      "corr_vs_truth": 0.7221756214014737,
+      "rmse_vs_truth": 0.07870767658990796,
+      "mean_pred": 0.14281750003325827,
+      "mean_truth": 0.13922212434107414
+    },
+    "esmm_pcvr": {
+      "corr_vs_truth": 0.7160286313223753,
+      "rmse_vs_truth": 0.06366530722964024,
+      "mean_pred": 0.12594588100910187,
+      "mean_truth": 0.13922212434107414
+    }
+  },
+  "clearing_price": {
+    "won_only_context_free (ignores censoring)": {
+      "censored_nll": 2.521573781967163,
+      "win_prob_ece": 0.2787802995369039,
+      "mean_win_prob": 0.7725741267204285,
+      "actual_win_rate": 0.4937938451766968
+    },
+    "censored_context_free": {
+      "censored_nll": 2.090155839920044,
+      "win_prob_ece": 0.023725934937813446,
+      "mean_win_prob": 0.4961879253387451,
+      "actual_win_rate": 0.4937938451766968
+    },
+    "censored_neural_contextual (ours)": {
+      "censored_nll": 1.5042800903320312,
+      "win_prob_ece": 0.013508140508702937,
+      "mean_win_prob": 0.4857695400714874,
+      "actual_win_rate": 0.4937938451766968
+    }
+  }
+}
