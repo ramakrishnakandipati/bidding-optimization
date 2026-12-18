@@ -1,0 +1,85 @@
+{
+  "budget": 10000.0,
+  "p0_sure": 0.25,
+  "policies": [
+    {
+      "policy": "Standard pCVR Bidder",
+      "lambda": 1.0,
+      "total_spend": 10000.0,
+      "budget": 10000.0,
+      "budget_utilization_pct": 100.0,
+      "incremental_conversions": 445.54961711580506,
+      "incremental_margin": 13647.957990462617,
+      "iROAS": 1.3647957990462618,
+      "iCPA": 22.444189414264155,
+      "pct_budget_wasted_on_sure_things": 28.008962381096055,
+      "pct_budget_on_sleeping_dogs": 10.181054215110963,
+      "impressions_won": 1505087.5592792078,
+      "impressions_bid_on_pct": 100.0
+    },
+    {
+      "policy": "Raw Uplift Bidder",
+      "lambda": 8.0,
+      "total_spend": 7386.71152571944,
+      "budget": 10000.0,
+      "budget_utilization_pct": 73.8671152571944,
+      "incremental_conversions": 479.31641200039303,
+      "incremental_margin": 14678.396114362613,
+      "iROAS": 1.987135420579862,
+      "iCPA": 15.410929692333136,
+      "pct_budget_wasted_on_sure_things": 18.3108088523798,
+      "pct_budget_on_sleeping_dogs": 4.0227388861355875,
+      "impressions_won": 1142990.7090922075,
+      "impressions_bid_on_pct": 79.53257790368272
+    },
+    {
+      "policy": "Quadrant-Aware Calibrated Uplift Bidder",
+      "lambda": 8.0,
+      "total_spend": 3729.0099150642227,
+      "budget": 10000.0,
+      "budget_utilization_pct": 37.29009915064223,
+      "incremental_conversions": 445.49192320081846,
+      "incremental_margin": 13603.641702805035,
+      "iROAS": 3.648057262559128,
+      "iCPA": 8.37054438220031,
+      "pct_budget_wasted_on_sure_things": 7.133544149305478,
+      "pct_budget_on_sleeping_dogs": 0.9453126998136377,
+      "impressions_won": 594569.8532163354,
+      "impressions_bid_on_pct": 36.018996833861024
+    }
+  ],
+  "summary": {
+    "iROAS_lift_pct": 167.29692933612785,
+    "incremental_conversion_lift_pct": -0.012948931560097243,
+    "sure_thing_spend_saved_usd": 2534.885669486521
+  },
+  "quadrant_confusion": {
+    "LOST_CAUSE": {
+      "LOST_CAUSE": 6756,
+      "PERSUADABLE": 757,
+      "SLEEPING_DOG": 788,
+      "SURE_THING": 116
+    },
+    "PERSUADABLE": {
+      "LOST_CAUSE": 778,
+      "PERSUADABLE": 7271,
+      "SLEEPING_DOG": 154,
+      "SURE_THING": 193
+    },
+    "SLEEPING_DOG": {
+      "LOST_CAUSE": 748,
+      "PERSUADABLE": 75,
+      "SLEEPING_DOG": 1509,
+      "SURE_THING": 82
+    },
+    "SURE_THING": {
+      "LOST_CAUSE": 162,
+      "PERSUADABLE": 543,
+      "SLEEPING_DOG": 79,
+      "SURE_THING": 3993
+    }
+  },
+  "quadrant_accuracy": 0.8135727378770204,
+  "serving_model": "dragonnet",
+  "auuc": 0.01914209667510194
+}

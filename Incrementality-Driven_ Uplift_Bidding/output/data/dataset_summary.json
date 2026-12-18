@@ -1,0 +1,65 @@
+{
+  "n_rows": 120000,
+  "splits": {
+    "train": 71998,
+    "val": 23998,
+    "test": 24004
+  },
+  "treatment_share": 0.849875,
+  "features": [
+    "days_since_last_visit",
+    "cart_abandonment_value",
+    "prior_orders_90d",
+    "loyalty_tier",
+    "is_branded_search_user",
+    "organic_pageviews_7d",
+    "ad_impressions_7d",
+    "ad_clicks_30d",
+    "hours_since_last_ad",
+    "device_type",
+    "publisher_quality_score",
+    "hour_of_day",
+    "geo_tier",
+    "market_clearing_cpm",
+    "predicted_margin_rate"
+  ],
+  "ground_truth_columns_not_for_training": [
+    "quadrant",
+    "p0_true",
+    "tau_true"
+  ],
+  "outcome": "converted",
+  "treatment": "treatment",
+  "quadrant_share": {
+    "LOST_CAUSE": 0.3507,
+    "PERSUADABLE": 0.3498,
+    "SURE_THING": 0.199,
+    "SLEEPING_DOG": 0.1006
+  },
+  "conv_rate_treated": 0.19647987449134677,
+  "conv_rate_control": 0.1643075215098529,
+  "observed_ate": 0.032172352981493874,
+  "true_ate": 0.02735240275,
+  "per_quadrant": {
+    "LOST_CAUSE": {
+      "p0_mean": 0.015943125564374317,
+      "tau_mean": 0.0,
+      "n": 42082
+    },
+    "PERSUADABLE": {
+      "p0_mean": 0.12511010626384883,
+      "tau_mean": 0.08995937814205048,
+      "n": 41971
+    },
+    "SLEEPING_DOG": {
+      "p0_mean": 0.1402579884009942,
+      "tau_mean": -0.04483675062137531,
+      "n": 12070
+    },
+    "SURE_THING": {
+      "p0_mean": 0.530179894877916,
+      "tau_mean": 0.0020012082757465345,
+      "n": 23877
+    }
+  }
+}

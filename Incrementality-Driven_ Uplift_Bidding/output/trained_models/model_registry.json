@@ -1,0 +1,71 @@
+{
+  "created": "2026-12-17T20:29:04",
+  "device": "cuda:0",
+  "features": [
+    "days_since_last_visit",
+    "cart_abandonment_value",
+    "prior_orders_90d",
+    "loyalty_tier",
+    "is_branded_search_user",
+    "organic_pageviews_7d",
+    "ad_impressions_7d",
+    "ad_clicks_30d",
+    "hours_since_last_ad",
+    "device_type",
+    "publisher_quality_score",
+    "hour_of_day",
+    "geo_tier",
+    "market_clearing_cpm",
+    "predicted_margin_rate"
+  ],
+  "models": {
+    "x_learner": {
+      "main_file": "x_learner_cuda.joblib",
+      "files": [
+        "x_learner_cuda.joblib"
+      ],
+      "train_seconds": 3.2,
+      "device": "cuda",
+      "n_trees_or_params": null,
+      "val_qini": 0.0042046905142453335
+    },
+    "dr_learner": {
+      "main_file": "dr_learner_cuda.joblib",
+      "files": [
+        "dr_learner_cuda.joblib",
+        "dr_learner_final.json"
+      ],
+      "train_seconds": 3.88,
+      "device": "cuda",
+      "n_trees_or_params": 200,
+      "val_qini": 0.0052857964737455885
+    },
+    "dragonnet": {
+      "main_file": "dragonnet_cuda.pt",
+      "files": [
+        "dragonnet_cuda.pt"
+      ],
+      "train_seconds": 3.85,
+      "device": "cuda:0",
+      "n_trees_or_params": 52612,
+      "epochs_run": 25,
+      "val_qini": 0.006982947311538917
+    }
+  },
+  "calibrators": {
+    "x_learner": "calibrator_x_learner.joblib",
+    "dr_learner": "calibrator_dr_learner.joblib",
+    "dragonnet": "calibrator_dragonnet.joblib"
+  },
+  "baseline": {
+    "file": "baseline_organic_pcvr.joblib",
+    "train_seconds": 0.91,
+    "device": "cuda"
+  },
+  "serving_model": "dragonnet",
+  "val_qini": {
+    "x_learner": 0.0042046905142453335,
+    "dr_learner": 0.0052857964737455885,
+    "dragonnet": 0.006982947311538917
+  }
+}

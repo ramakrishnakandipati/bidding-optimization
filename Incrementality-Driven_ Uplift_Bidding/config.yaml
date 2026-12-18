@@ -1,0 +1,49 @@
+seed: 42
+paths:
+  data: output/data
+  models: output/trained_models
+  viz: output/feature_visualizations
+  plots: output/plots
+  screenshots: output/screenshots
+  metrics: output/metrics
+  logs: output/logs
+data:
+  n_rows: 120000
+  treat_frac: 0.85
+  quadrant_mix: {sure_thing: 0.20, persuadable: 0.35, lost_cause: 0.35, sleeping_dog: 0.10}
+  splits: {train: 0.6, val: 0.2, test: 0.2}
+xgb:
+  n_estimators: 300
+  max_depth: 5
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+dragonnet:
+  hidden: 128
+  depth: 3
+  dropout: 0.1
+  epochs: 40
+  batch_size: 2048
+  lr: 0.001
+  weight_decay: 0.0001
+  alpha_prop: 1.0
+  beta_targeted: 0.5
+  patience: 8
+bidding:
+  p0_sure: 0.25        # mu0 above this => organic "sure thing"
+  tau_min: 0.04        # min calibrated uplift to bid (Persuadable)
+  tau_sure: 0.05       # high-baseline users below this uplift are Sure Things
+  order_value: 80.0    # avg order value proxy ($)
+  exposure_divisor: 100  # impressions per attribution window: per-impression value = tau*V/divisor
+  tau_block: -0.003    # calibrated uplift below this (beyond noise) => SLEEPING_DOG hard block
+  min_cpm: 0.10
+  max_cpm: 25.0
+  sure_thing_floor_cpm: 0.0
+  shading_alpha: 0.15
+  ghost_epsilon: 0.05
+  pacing: {kp: 0.5, ki: 0.05, kd: 0.0, lambda_min: 0.2, lambda_max: 2.0}
+api:
+  host: 127.0.0.1
+  port: 5055
+ui:
+  port: 8512
