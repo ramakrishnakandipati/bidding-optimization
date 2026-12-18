@@ -13,6 +13,7 @@ from src.models.monotonicity_net import MonotoneCVR
 from src.optimizer.capacity_bidder import CapacityBidder
 from src.evaluation.counterfactual_sim import run_backtest
 from src.evaluation import plotting
+from src.evaluation.flows import build_flows
 
 log = get_logger("pipeline")
 
@@ -57,9 +58,11 @@ def main():
                      "batch_50k_seconds": tb, "batch_items_per_sec": 50000 / tb, "batch_device": str(bidder.device)}
     (OUT / "metrics" / "model_metrics.json").write_text(json.dumps(mm, indent=2))
     plotting.make_all(bidder, bt, m_xgb)
+    log.info("== 6/6 end-to-end flows (5 flows x 2 examples) =="); fr = build_flows(cfg, bidder, df)
     u = bt["uplift_vs_static"]
     log.info("RESULT incremental net margin vs Static ROAS: %+.0f | wasted spend -%.1f%% | single p50 %.2f ms | 50k batch %.3fs",
              u["incremental_net_margin_delta"], u["wasted_spend_reduction_pct"], mm["serving"]["single_ms_p50"], tb)
+    log.info("flows: %d/%d stage checks passed", fr["overall"]["checks_passed"], fr["overall"]["checks_total"])
     log.info("pipeline finished in %.1fs", time.time() - t0)
 
 

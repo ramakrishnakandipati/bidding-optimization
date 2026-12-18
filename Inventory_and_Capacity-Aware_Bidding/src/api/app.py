@@ -294,6 +294,35 @@ def create_app(cfg: dict | None = None, bidder: CapacityBidder | None = None) ->
         out["screenshots"] = sorted(str(p.relative_to(OUT.parent)).replace("\\", "/") for p in (OUT / "screenshots").glob("*.png"))
         return jsonify(out)
 
+    @app.get("/api/v1/flows")
+    def flows():
+        """End-to-end flow report: 5 flows x 2 examples with per-stage, per-flow and overall metrics.
+        ---
+        tags: [Flows]
+        parameters:
+          - {in: query, name: id, type: string, enum: [A, B, C, D, E], description: "Return a single flow (plus overall metrics)"}
+          - {in: query, name: rebuild, type: boolean, default: false, description: "Recompute instead of reading output/metrics/flows_report.json"}
+          - {in: query, name: series, type: boolean, default: false, description: "Include plot series (price-gap and load-factor curves)"}
+        responses:
+          200: {description: Flow report}
+          404: {description: Unknown flow id}
+        """
+        fp = OUT / "metrics" / "flows_report.json"
+        if request.args.get("rebuild", "false").lower() == "true" or not fp.exists():
+            from ..evaluation.flows import build_flows
+            rep = build_flows(cfg, bidder)
+        else:
+            rep = json.loads(fp.read_text())
+        fid = request.args.get("id")
+        if fid:
+            sel = [f for f in rep["flows"] if f["id"] == fid.upper()]
+            if not sel: return err(f"unknown flow id {fid}", 404)
+            rep = {"flows": sel, "overall": rep["overall"], "stages": rep["stages"], "generated": rep["generated"]}
+        if request.args.get("series", "false").lower() != "true":
+            for f in rep["flows"]:
+                for e in f["examples"]: e.pop("series", None)
+        return jsonify(rep)
+
     @app.get("/metrics")
     def prom():
         """Prometheus-style metrics.

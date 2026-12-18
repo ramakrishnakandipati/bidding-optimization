@@ -156,9 +156,9 @@
     "device": "cuda"
   },
   "train_seconds": {
-    "shadow": 2.33,
-    "xgb": 0.41,
-    "monotone": 2.65
+    "shadow": 2.54,
+    "xgb": 0.43,
+    "monotone": 2.96
   },
   "pctr": {
     "logloss": 0.3689168691635132,
@@ -283,10 +283,10 @@
     "best_iteration": 37
   },
   "serving": {
-    "single_ms_p50": 2.637550001963973,
-    "single_ms_p95": 3.1750300113344565,
-    "batch_50k_seconds": 0.16107009997358546,
-    "batch_items_per_sec": 310423.8465624576,
+    "single_ms_p50": 2.9138500103726983,
+    "single_ms_p95": 3.5421850043348972,
+    "batch_50k_seconds": 0.13881460000993684,
+    "batch_items_per_sec": 360192.6598241167,
     "batch_device": "cuda"
   }
 }

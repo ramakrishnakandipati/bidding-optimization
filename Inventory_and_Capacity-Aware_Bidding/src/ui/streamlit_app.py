@@ -18,6 +18,7 @@ from src.utils.gpu_utils import OUT, load_config, gpu_info
 from src.optimizer.capacity_bidder import CapacityBidder, THROTTLE, SUPPRESS, BOOST, STANDARD, ACTIONS
 from src.optimizer.scenarios import scenario_frame, grid_frame
 from src.data.synthetic_generator import booking_share, TAU
+from src.evaluation.flows import build_flows, STAGES
 
 st.set_page_config(page_title="Capacity-Aware Bidding Command Center", page_icon="📈", layout="wide")
 CFG = load_config()
@@ -66,7 +67,7 @@ with st.sidebar:
     if st.button("Clear all overrides"): bidder.overrides.clear(); st.rerun()
 
 tabs = st.tabs(["1 · Live Bid & Parity Simulator", "2 · Elasticity & Load Factor Explorer", "3 · Price-Parity Matrix",
-                "4 · Batch Optimizer & Circuit Breaker", "5 · Backtest & Diagnostics"])
+                "4 · Batch Optimizer & Circuit Breaker", "5 · Backtest & Diagnostics", "6 · End-to-End Flows"])
 
 # ============================================================== TAB 1
 with tabs[0]:
@@ -257,3 +258,133 @@ with tabs[4]:
             st.dataframe(pd.DataFrame({p: bt[p]["realized"] for p in pol}).T.round(3))
         st.markdown("##### Saved charts (`output/plots/`)")
         for p in sorted((OUT / "plots").glob("*.png")): st.image(str(p), caption=p.name, width="stretch")
+
+# ============================================================== TAB 6
+def fmt(v):
+    if v is None: return "–"
+    if isinstance(v, bool): return str(v)
+    if isinstance(v, (int, np.integer)): return f"{v:,}"
+    if isinstance(v, (float, np.floating)):
+        a = abs(v)
+        return f"{v:,.0f}" if a >= 1000 else (f"{v:.2f}" if a >= 10 else f"{v:.4f}" if a < 1 else f"{v:.3f}")
+    return str(v)
+
+
+def kv_table(m, skip=("policies", "uplift_vs_static", "seg_action_mix", "probes")):
+    return pd.DataFrame([{"metric": k, "value": fmt(v)} for k, v in m.items() if k not in skip and not isinstance(v, (dict, list))])
+
+
+def checks_md(checks):
+    return "\n".join(f"- {'✅' if c['pass'] else '❌'} {c['name']}" + (f" — `{c['detail']}`" if c.get("detail") else "") for c in checks)
+
+
+def policy_df(pol):
+    names = {"Static_ROAS_Bidder": "Static ROAS", "Heuristic_Rule_Bidder": "Heuristic rules", "GPU_Capacity_Aware_Bidder": "Capacity-aware"}
+    cols = ["auctions_won_pct", "spend", "incremental_conversions", "total_net_margin", "incremental_net_margin", "wasted_spend", "revpam"]
+    return pd.DataFrame({names[k]: {c: (v["expected"] if "expected" in v else v)[c] for c in cols} for k, v in pol.items()}).T.round(3)
+
+
+def policy_bars(pol, title):
+    names = {"Static_ROAS_Bidder": "Static ROAS", "Heuristic_Rule_Bidder": "Heuristic", "GPU_Capacity_Aware_Bidder": "Capacity-aware"}
+    cols = {"Static ROAS": GRAY, "Heuristic": BLUE, "Capacity-aware": ORANGE}
+    fig = make_subplots(rows=1, cols=3, subplot_titles=("Incremental net margin ($)", "Wasted spend ($)", "Spend ($)"))
+    for j, k in enumerate(("incremental_net_margin", "wasted_spend", "spend"), 1):
+        for p, v in pol.items():
+            e = v["expected"] if "expected" in v else v
+            fig.add_trace(go.Bar(x=[names[p]], y=[e[k]], marker_color=cols[names[p]], showlegend=False, text=[f"{e[k]:,.0f}"], textposition="outside"), 1, j)
+    fig.update_layout(height=300, margin=dict(t=40, b=10), title=title); return fig
+
+
+def render_example(f, e, key):
+    with st.container(border=True):
+        st.markdown(f"##### Example {e['example']} · {e['label']}")
+        st.caption(f"checks passed: **{e['checks_passed']}/{e['checks_total']}**" + (f" · segment {e['segment_rows']:,} held-out auctions" if f["id"] != "E" else ""))
+        if "stages" not in e: st.warning(e.get("error", "no data")); return
+        for k, stg in enumerate(e["stages"]):
+            ok = all(c["pass"] for c in stg["checks"])
+            with st.expander(f"{'✅' if ok else '⚠️'} {stg['stage']}", expanded=True):
+                m = stg["metrics"]
+                if stg["stage"].startswith("S5") and f["id"] != "E":
+                    up = m["uplift_vs_static"]; c = st.columns(3)
+                    c[0].metric("Δ incremental margin vs Static", f"${up['incremental_net_margin_delta']:,.0f}"); c[1].metric("Wasted spend", f"{-up['wasted_spend_reduction_pct']:+.0f}%"); c[2].metric("Spend", f"{up['spend_change_pct']:+.0f}%")
+                    st.dataframe(policy_df(m["policies"]), width="stretch")
+                else:
+                    st.dataframe(kv_table(m), hide_index=True, width="stretch", height=min(35 * (len(kv_table(m)) + 1) + 3, 380))
+                    if "seg_action_mix" in m: st.caption("segment action mix: " + ", ".join(f"{a.split('_')[0]} {v:.0%}" for a, v in m["seg_action_mix"].items()))
+                    if "probes" in m: st.dataframe(pd.DataFrame(m["probes"]).round(4), hide_index=True, width="stretch")
+                st.markdown(checks_md(stg["checks"]))
+        sr = e.get("series")
+        if sr:
+            g, l = sr["gap"], sr["load"]
+            fg = make_subplots(rows=1, cols=2, subplot_titles=("pCVR vs price gap", "CPC bid vs price gap"))
+            for y, n, c in ((g["pcvr_xgb"], "XGBoost", BLUE), (g["pcvr_net"], "Monotone NN", GREEN), (g["adj_pcvr"], "Blended", ORANGE)):
+                fg.add_trace(go.Scatter(x=g["gap_pct"], y=y, name=n, line=dict(color=c, width=3 if n == "Blended" else 1.4)), 1, 1)
+            fg.add_trace(go.Scatter(x=g["gap_pct"], y=g["optimal_cpc"], name="Capacity-aware CPC", line=dict(color=ORANGE, width=3)), 1, 2)
+            fg.add_trace(go.Scatter(x=g["gap_pct"], y=g["static_bid"], name="Static ROAS", line=dict(color=GRAY, dash="dash")), 1, 2)
+            fg.update_xaxes(title_text="Price gap (%)"); fg.update_layout(height=290, margin=dict(t=40, b=10), legend=dict(orientation="h", y=-0.35)); st.plotly_chart(fg, width="stretch", key=f"{key}_g")
+            fl_ = make_subplots(rows=1, cols=2, subplot_titles=("Shadow price λ ($) & sell-out prob.", "CPC bid vs load factor"), specs=[[{"secondary_y": True}, {}]])
+            fl_.add_trace(go.Scatter(x=l["load_pct"], y=l["shadow_price"], name="λ", line=dict(color=ORANGE, width=3)), 1, 1, secondary_y=False)
+            fl_.add_trace(go.Scatter(x=l["load_pct"], y=l["sellout_prob"], name="P(sell-out)", line=dict(color=BLUE)), 1, 1, secondary_y=True)
+            fl_.add_trace(go.Scatter(x=l["load_pct"], y=l["optimal_cpc"], name="CPC", line=dict(color=GREEN, width=3), showlegend=False), 1, 2)
+            for c_ in (1, 2): fl_.add_vline(x=l["now_load_pct"], line=dict(color=RED, dash="dot"), row=1, col=c_)
+            fl_.update_xaxes(title_text="Load factor (%) — red line = this example"); fl_.update_layout(height=290, margin=dict(t=40, b=10), legend=dict(orientation="h", y=-0.35)); st.plotly_chart(fl_, width="stretch", key=f"{key}_l")
+
+
+with tabs[5]:
+    st.subheader("End-to-end flows · 5 flows × 2 examples")
+    st.caption("Every example runs the full chain S1 state → S2 organic demand & shadow price → S3 parity-aware pCVR → S4 bid & guardrail → S5 auction replay, with metrics and pass/fail checks at each stage. "
+               "Flows A–D replay held-out test auctions; flow E drives the live circuit-breaker override store.")
+    fp = OUT / "metrics" / "flows_report.json"
+    if st.button("🔄 Recompute flows (GPU)", key="t6rebuild") or not fp.exists():
+        with st.spinner("Building flows…"): rep = build_flows(CFG, bidder)
+    else:
+        rep = json.loads(fp.read_text())
+    ov = rep["overall"]
+    chips = "".join(f"<div style='flex:1;padding:8px 10px;border-radius:8px;background:{'#2f9e6e' if ov['per_stage_checks'][s_]['passed']==ov['per_stage_checks'][s_]['total'] else '#e8833a'};color:white;font-size:.85rem'>"
+                    f"<b>{s_}</b><br>{ov['per_stage_checks'][s_]['passed']}/{ov['per_stage_checks'][s_]['total']} checks</div>" for s_ in STAGES)
+    st.markdown(f"<div style='display:flex;gap:6px;margin:6px 0 14px 0'>{chips}</div>", unsafe_allow_html=True)
+    names = ["A · Throttle (near-full)", "B · Boost (distressed)", "C · Suppress (undercut)", "D · Standard (healthy)", "E · Live breaker", "Overall metrics"]
+    inner = st.tabs(names)
+    for t_, f in zip(inner[:5], rep["flows"]):
+        with t_:
+            m = f["metrics"]
+            st.markdown(f"### Flow {f['id']} — {f['title']}  ·  expected action `{f['target_action']}`")
+            st.write(f["description"])
+            if f["id"] != "E":
+                k = st.columns(6)
+                k[0].metric("Stage checks", f"{m['checks_passed']}/{m['checks_total']}"); k[1].metric("Segment auctions", f"{m['segment_rows']:,}")
+                k[2].metric("Guardrail hit-rate", f"{m['guardrail_hit_rate']:.0%}"); k[3].metric("pCVR MAE", f"{m['pcvr_mae']:.4f}")
+                k[4].metric("Sell-out calib. gap", f"{m['sellout_calibration_gap']:.3f}"); k[5].metric("Δ incr. margin vs Static", f"${m['incremental_net_margin_delta_vs_static']:,.0f}")
+                st.plotly_chart(policy_bars(m["policies"], f"Flow {f['id']} segment replay (all examples pooled)"), width="stretch", key=f"pb_{f['id']}")
+            else:
+                k = st.columns(3); k[0].metric("Stage checks", f"{m['checks_passed']}/{m['checks_total']}"); k[1].metric("Events that throttled", f"{m['probes_throttled']}/{m['probes_total']}"); k[2].metric("Probe latency p50", f"{m['latency_ms_p50']:.2f} ms")
+            cols = st.columns(2)
+            for col, e in zip(cols, f["examples"]):
+                with col: render_example(f, e, f"{f['id']}{e['example']}")
+    with inner[5]:
+        fa = ov["full_test"]; sv = ov.get("serving") or {}
+        k = st.columns(5)
+        k[0].metric("Stage checks passed", f"{ov['checks_passed']}/{ov['checks_total']}"); k[1].metric("Flows × examples", f"{ov['flows']} × 2")
+        k[2].metric("Δ incr. margin (full test)", f"${fa['incremental_net_margin_delta_vs_static']:,.0f}"); k[3].metric("Wasted-spend reduction", f"{fa['wasted_spend_reduction_pct']:.0f}%")
+        k[4].metric("Single-item p50", f"{sv.get('single_ms_p50', float('nan')):.2f} ms")
+        k = st.columns(3); k[0].metric("Mean guardrail hit-rate", f"{ov['mean_guardrail_hit_rate']:.0%}"); k[1].metric("Mean pCVR MAE", f"{ov['mean_pcvr_mae']:.4f}"); k[2].metric("Mean sell-out calib. gap", f"{ov['mean_sellout_calibration_gap']:.3f}")
+        st.markdown("##### Per-flow summary")
+        rows = []
+        for f in rep["flows"]:
+            m = f["metrics"]
+            rows.append({"flow": f"{f['id']} · {f['title']}", "action": f["target_action"], "segment rows": m.get("segment_rows"), "guardrail hit-rate": m.get("guardrail_hit_rate"),
+                         "pCVR MAE": m.get("pcvr_mae"), "sell-out gap": m.get("sellout_calibration_gap"), "Δ incr. margin $": m.get("incremental_net_margin_delta_vs_static"),
+                         "wasted spend Δ%": None if m.get("wasted_spend_reduction_pct") is None else -m["wasted_spend_reduction_pct"], "checks": f"{m['checks_passed']}/{m['checks_total']}"})
+        st.dataframe(pd.DataFrame(rows).round(4), hide_index=True, width="stretch")
+        st.markdown("##### Checks by stage")
+        ps = pd.DataFrame([{"stage": s_, "passed": v["passed"], "failed": v["total"] - v["passed"]} for s_, v in ov["per_stage_checks"].items()])
+        fig = go.Figure([go.Bar(x=ps.stage, y=ps.passed, name="passed", marker_color=GREEN), go.Bar(x=ps.stage, y=ps.failed, name="failed", marker_color=RED)]); fig.update_layout(barmode="stack", height=280, margin=dict(t=10)); st.plotly_chart(fig, width="stretch", key="ov_stage")
+        c1, c2 = st.columns(2)
+        with c1: st.plotly_chart(policy_bars(fa["policies"], f"Full held-out test ({fa['rows']:,} auctions)"), width="stretch", key="ov_full")
+        with c2: st.plotly_chart(policy_bars(ov["flow_segments_pooled"]["policies"], f"Flows A–D pooled ({ov['flow_segments_pooled']['rows']:,} auctions)"), width="stretch", key="ov_pool")
+        st.dataframe(policy_df(fa["policies"]), width="stretch")
+        fz = go.Figure()
+        for pn, col in (("Static_ROAS_Bidder", GRAY), ("Heuristic_Rule_Bidder", BLUE), ("GPU_Capacity_Aware_Bidder", ORANGE)):
+            fz.add_trace(go.Bar(x=[f["id"] for f in rep["flows"] if f["id"] != "E"], y=[f["metrics"]["policies"][pn]["expected"]["incremental_net_margin"] for f in rep["flows"] if f["id"] != "E"], name=pn.replace("_Bidder", "").replace("_", " "), marker_color=col))
+        fz.update_layout(barmode="group", height=320, title="Incremental net margin by flow segment ($)", margin=dict(t=50)); st.plotly_chart(fz, width="stretch", key="ov_flow")
+        st.caption(f"Report generated {rep['generated']} · build {ov['build_seconds']}s · device {ov['device']} · `output/metrics/flows_report.json` · API `GET /api/v1/flows?id=A&series=true`")

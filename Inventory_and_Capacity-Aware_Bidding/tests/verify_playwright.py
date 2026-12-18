@@ -19,8 +19,10 @@ API = f"http://{CFG['api']['host']}:{CFG['api']['port']}"
 UI = f"http://127.0.0.1:{CFG['ui']['port']}"
 SHOTS = OUT / "screenshots"; SHOTS.mkdir(parents=True, exist_ok=True)
 TABS = ["1 · Live Bid & Parity Simulator", "2 · Elasticity & Load Factor Explorer", "3 · Price-Parity Matrix",
-        "4 · Batch Optimizer & Circuit Breaker", "5 · Backtest & Diagnostics"]
-SLUG = ["tab1_live_bid_parity", "tab2_elasticity_load_factor", "tab3_parity_matrix", "tab4_batch_circuit_breaker", "tab5_backtest_diagnostics"]
+        "4 · Batch Optimizer & Circuit Breaker", "5 · Backtest & Diagnostics", "6 · End-to-End Flows"]
+SLUG = ["tab1_live_bid_parity", "tab2_elasticity_load_factor", "tab3_parity_matrix", "tab4_batch_circuit_breaker", "tab5_backtest_diagnostics", "tab6_flows_overview"]
+FLOW_TABS = [("A · Throttle (near-full)", "tab6_flow_A_throttle"), ("B · Boost (distressed)", "tab6_flow_B_boost"), ("C · Suppress (undercut)", "tab6_flow_C_suppress"),
+             ("D · Standard (healthy)", "tab6_flow_D_standard"), ("E · Live breaker", "tab6_flow_E_live_breaker"), ("Overall metrics", "tab6_overall_metrics")]
 IGNORE = ("favicon", "Failed to load resource: the server responded with a status of 404")   # benign
 
 
@@ -85,6 +87,19 @@ def main() -> int:
                 plots = page.locator(".js-plotly-plot, [data-testid='stImage']").count()
                 page.screenshot(path=str(SHOTS / f"streamlit_{slug}.png"), full_page=True)
                 print(f"{name}: exceptions={exc} charts/images={plots}"); report[slug] = {"exceptions": exc, "charts": plots}
+            # tab-6: every flow + overall metrics (taller viewport so the full page is captured)
+            page.set_viewport_size({"width": 1700, "height": 4600})
+            page.get_by_role("tab", name=TABS[5]).click(); page.wait_for_timeout(2500)
+            for name, slug in FLOW_TABS:
+                page.get_by_role("tab", name=name, exact=True).click(); page.wait_for_timeout(2500)
+                page.wait_for_function("() => !document.querySelector('[data-testid=\"stStatusWidget\"]')", timeout=120000); page.wait_for_timeout(1200)
+                exc = page.locator('[data-testid="stException"]').count()
+                if exc: failures.append(f"tab6 {name}: {exc} Streamlit exception block(s)")
+                if name != "Overall metrics" and page.get_by_text("Example 2").count() == 0: failures.append(f"tab6 {name}: example blocks missing")
+                if name == "Overall metrics" and page.get_by_text("Stage checks passed").count() == 0: failures.append("tab6 overall metrics missing")
+                page.screenshot(path=str(SHOTS / f"streamlit_{slug}.png"), full_page=True)
+                print(f"Tab 6 / {name}: exceptions={exc}"); report[slug] = {"exceptions": exc}
+            page.set_viewport_size({"width": 1600, "height": 2600})
             # tab-4 interactivity: fire webhook button & download button present
             page.get_by_role("tab", name=TABS[3]).click(); page.wait_for_timeout(1500)
             if page.get_by_text("Download bid schedule CSV").count() == 0: failures.append("tab4: download button missing")

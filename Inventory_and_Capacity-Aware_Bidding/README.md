@@ -24,7 +24,7 @@ flowchart LR
   D --> M[monotonicity_net<br/>sign-constrained pCVR NN]
   S & X & M --> B[capacity_bidder<br/>lambda, psi, guardrails, GPU batch + 1ms single]
   B --> API[Flask API + Swagger<br/>/api/v1/bid/*, webhook]
-  B --> UI[Streamlit 5-tab command center]
+  B --> UI[Streamlit 6-tab command center<br/>incl. end-to-end flows]
   B --> E[counterfactual_sim<br/>3 policies] --> P[plotting -> output/plots]
   API <-- inventory-alert webhook --> O[(override store / circuit breaker)]
   O --> B
@@ -53,10 +53,11 @@ No GPU? Everything runs on CPU unchanged (`CUDA_VISIBLE_DEVICES="" pytest` passe
 ## Run
 
 ```bash
-python run_e2e_pipeline.py                 # data -> train -> backtest -> plots (~8 s on an RTX 3090); --quick for a smoke run
+python run_e2e_pipeline.py                 # data -> train -> backtest -> plots -> flows (~9 s on an RTX 3090); --quick for a smoke run
+python -m src.evaluation.flows             # rebuild only the end-to-end flow report
 python -m src.api.app                      # API on :5055, Swagger at /apidocs
 streamlit run src/ui/streamlit_app.py --server.port 8515
-pytest                                     # 22 tests
+pytest                                     # 26 tests
 python tests/verify_playwright.py          # headless browser check + screenshots
 ```
 
@@ -69,6 +70,7 @@ curl -s -X POST localhost:5055/api/v1/bid/single -H 'Content-Type: application/j
   "self_price": 200, "lowest_competitor_price": 198, "second_lowest_price": 205}'
 curl -s -X POST localhost:5055/api/v1/bid/batch -H 'Content-Type: application/json' -d '{"items":[{"item_id":1,"total_capacity":100,"remaining_units":30,"days_to_expiration":9,"organic_demand_forecast":18,"unit_net_margin":60,"self_price":150,"lowest_competitor_price":149}]}'
 curl -s -X POST localhost:5055/api/v1/webhook/inventory-alert -H 'Content-Type: application/json' -d '{"item_id":7,"event_type":"stockout"}'   # or group_booking + units, restock
+curl -s "localhost:5055/api/v1/flows?id=B&series=true"      # end-to-end flow report (A-E; omit id for all; rebuild=true recomputes)
 curl -s localhost:5055/api/v1/metrics/summary ; curl -s localhost:5055/metrics
 ```
 
@@ -94,9 +96,71 @@ Capacity-aware vs static: **+$140.6k incremental net margin, −79 % wasted spen
 ![calibration](output/plots/calibration_curves.png)
 
 ### UI / API screenshots (Playwright, headless Chromium)
-`output/screenshots/swagger_apidocs.png`, `streamlit_tab1_live_bid_parity.png`, `streamlit_tab2_elasticity_load_factor.png`, `streamlit_tab3_parity_matrix.png`, `streamlit_tab4_batch_circuit_breaker.png`, `streamlit_tab4_after_webhook.png`, `streamlit_tab5_backtest_diagnostics.png`
+`output/screenshots/swagger_apidocs.png`, `streamlit_tab1_live_bid_parity.png`, `streamlit_tab2_elasticity_load_factor.png`, `streamlit_tab3_parity_matrix.png`, `streamlit_tab4_batch_circuit_breaker.png`, `streamlit_tab4_after_webhook.png`, `streamlit_tab5_backtest_diagnostics.png`, **Tab 6 end-to-end flows:** `streamlit_tab6_flows_overview.png`, `streamlit_tab6_flow_A_throttle.png`, `..._B_boost.png`, `..._C_suppress.png`, `..._D_standard.png`, `..._E_live_breaker.png`, `streamlit_tab6_overall_metrics.png`
 
 ![tab1](output/screenshots/streamlit_tab1_live_bid_parity.png)
+
+## End-to-end flows (5 flows × 2 examples)
+
+Every example runs the full chain and records metrics + pass/fail checks at each stage (`python -m src.evaluation.flows` → `output/metrics/flows_report.json`; also run by the pipeline; API `GET /api/v1/flows?id=A&series=true`; UI **Tab 6**).
+
+| Stage | What is measured |
+|---|---|
+| S1 Inventory & price state | the real held-out auction (item, date, load, days out, price gap, rank, margin) |
+| S2 Organic demand & shadow price | NB μ/α, P(sell-out) vs realized flag & true probability, λ, incremental margin; segment calibration gap & Brier |
+| S3 Parity-aware pCVR | XGBoost / monotone-NN / blended pCVR vs ground truth, ψ(parity), strict-monotone check over −10…+15 % gap, segment MAE |
+| S4 Bid & guardrail action | action vs expected, CPC, static ROAS bid, modifier %, expected profit/click, segment guardrail hit-rate |
+| S5 Auction replay outcome | Static ROAS vs Heuristic vs Capacity-aware on the flow's held-out auctions: incremental margin, wasted spend, spend, units cleared |
+
+Flows A–D are replayed on held-out **test** auctions; the two examples of each flow are the hospitality and e-commerce halves of the flow's segment (a representative real auction near the segment median is traced stage by stage). Flow E drives the live circuit-breaker override store.
+
+| Flow | Scenario / expected action | Example 1 | Example 2 |
+|---|---|---|---|
+| **A** | Near-full, strong organic demand → `THROTTLE_CAPACITY_FULL` | Hospitality · item 144 · 16d out | Ecommerce · item 60 · 9d out |
+| **B** | Distressed expiring inventory at parity → `BOOST_DISTRESSED_INVENTORY` | Hospitality · item 35 · 4d out | Ecommerce · item 151 · 2d out |
+| **C** | Undercut by a competitor (price disadvantage) → `SUPPRESS_PRICE_DISADVANTAGE` | Hospitality · item 69 · 3d out | Ecommerce · item 180 · 28d out |
+| **D** | Healthy mid-curve, competitive price → `STANDARD_COMPETITIVE_BID` | Hospitality · item 32 · 51d out | Ecommerce · item 0 · 53d out |
+| **E** | Live inventory alert · circuit breaker → `THROTTLE_CAPACITY_FULL` | Hospitality · group_booking: -172 units | Ecommerce · stockout |
+
+### Per-flow metrics (pooled over both examples)
+
+| Flow | Segment auctions | Guardrail hit-rate | pCVR MAE | Sell-out calib. gap | Δ incremental margin vs Static | Wasted spend vs Static | Spend vs Static | Checks |
+|---|---|---|---|---|---|---|---|---|
+| A | 1,555 | 87% | 0.0140 | 0.008 | $37,421 | -100% | -100% | 20/20 |
+| B | 337 | 100% | 0.0228 | 0.039 | $8,987 | +64% | +49% | 20/20 |
+| C | 1,783 | 100% | 0.0070 | 0.058 | $16,709 | -100% | -100% | 19/20 |
+| D | 1,329 | 100% | 0.0125 | 0.054 | $8,147 | -50% | -29% | 19/20 |
+| E | live probes | 2/2 events throttled | – | – | – | – | – | 14/14 |
+
+### Per-example stage metrics (key values)
+
+| Flow · example | S2 P(sell-out) pred / true | S2 λ | S3 adj. pCVR vs true | S4 action · CPC vs static (mod.) | S5 Δ incr. margin vs Static | Checks |
+|---|---|---|---|---|---|---|
+| A1 · Hospitality · item 144 · 16d out | 0.98 / 0.88 | $50.40 | 0.007 vs 0.000 | THROTTLE · $0.00 vs $4.32 (-100%) | $33,388 | 10/10 |
+| A2 · Ecommerce · item 60 · 9d out | 0.97 / 0.94 | $21.06 | 0.028 vs 0.027 | THROTTLE · $0.02 vs $2.56 (-99%) | $4,032 | 10/10 |
+| B1 · Hospitality · item 35 · 4d out | 0.00 / 0.00 | $0.03 | 0.194 vs 0.231 | BOOST · $5.93 vs $3.40 (+74%) | $8,591 | 10/10 |
+| B2 · Ecommerce · item 151 · 2d out | 0.00 / 0.00 | $0.00 | 0.165 vs 0.187 | BOOST · $3.80 vs $3.03 (+25%) | $396 | 10/10 |
+| C1 · Hospitality · item 69 · 3d out | 0.00 / 0.00 | $0.01 | 0.009 vs 0.001 | SUPPRESS · $0.00 vs $5.16 (-100%) | $14,698 | 10/10 |
+| C2 · Ecommerce · item 180 · 28d out | 0.60 / 0.45 | $7.35 | 0.007 vs 0.000 | SUPPRESS · $0.00 vs $1.88 (-100%) | $2,012 | 9/10 |
+| D1 · Hospitality · item 32 · 51d out | 0.51 / 0.47 | $21.98 | 0.112 vs 0.109 | STANDARD · $2.40 vs $4.49 (-46%) | $7,573 | 9/10 |
+| D2 · Ecommerce · item 0 · 53d out | 0.28 / 0.14 | $1.96 | 0.073 vs 0.087 | STANDARD · $0.36 vs $0.75 (-52%) | $574 | 10/10 |
+| E1 · Hospitality · group_booking: -172 units | 0.38 → 1.00 | $25.15 → $66.96 | unchanged | STANDARD → THROTTLE → STANDARD ($2.70 → $0.00 → $2.70) | $2.70 CPC avoided per click | 7/7 |
+| E2 · Ecommerce · stockout | 0.27 → 0.27 | $1.72 → $1.72 | unchanged | STANDARD → THROTTLE → STANDARD ($0.16 → $0.00 → $0.16) | $0.16 CPC avoided per click | 7/7 |
+
+### Overall metrics
+
+* **Stage checks passed: 92/94** — by stage: S1 10/10, S2 16/18, S3 26/26, S4 20/20, S5 20/20.
+* Full held-out test (10,800 auctions): capacity-aware vs Static ROAS **+$140,645** incremental net margin, **−79%** wasted spend, -49% spend.
+* Flows A–D pooled (5,004 auctions): incremental net margin $60,105 (capacity-aware) vs $-11,159 (Static ROAS).
+* Mean guardrail hit-rate 97% · mean pCVR MAE 0.0141 · mean sell-out calibration gap 0.040 · single-item p50 2.91 ms.
+* **Checks that fail (reported, not hidden):** flow C (Ecommerce · item 180 · 28d out) S2 Organic demand & shadow price — sell-out probability in the flow's expected regime `P_sell=0.60 (<0.50)`; flow D (Hospitality · item 32 · 51d out) S2 Organic demand & shadow price — sell-out probability in the flow's expected regime `P_sell=0.51 (<0.50)`. Both are the demand model predicting a sell-out probability slightly above the flow's 0.5 regime boundary for one representative auction; the segment-level calibration checks pass.
+* Flow B deliberately **spends more** than Static ROAS (boost trades spend for clearance); its S5 check is therefore *incremental units cleared ≥ Static*, not wasted spend.
+
+![overall flow metrics](output/screenshots/streamlit_tab6_overall_metrics.png)
+
+Flow screenshots: [A throttle](output/screenshots/streamlit_tab6_flow_A_throttle.png) · [B boost](output/screenshots/streamlit_tab6_flow_B_boost.png) · [C suppress](output/screenshots/streamlit_tab6_flow_C_suppress.png) · [D standard](output/screenshots/streamlit_tab6_flow_D_standard.png) · [E live breaker](output/screenshots/streamlit_tab6_flow_E_live_breaker.png) · [overall](output/screenshots/streamlit_tab6_overall_metrics.png)
+
+![flow A](output/screenshots/streamlit_tab6_flow_A_throttle.png)
 
 ## Layout
 ```
@@ -105,8 +169,8 @@ src/utils                     gpu_utils (device, VRAM, seeding), logger (JSON lo
 src/data                      synthetic_generator (booking curve, NB demand, parity collapse, cannibalisation truth)
 src/models                    demand_shadow_price, parity_pcvr_xgb, monotonicity_net
 src/optimizer                 capacity_bidder (core + guardrails + override store), scenarios
-src/evaluation                counterfactual_sim, plotting
-src/api/app.py                Flask + Flasgger     src/ui/streamlit_app.py   5-tab UI
+src/evaluation                counterfactual_sim, plotting, flows (5 flows x 2 examples, stage/flow/overall metrics)
+src/api/app.py                Flask + Flasgger     src/ui/streamlit_app.py   6-tab UI (Tab 6 = end-to-end flows)
 tests/                        test_models_and_bidder.py, verify_playwright.py
 output/                       models, data, plots, metrics, screenshots, logs
 ```

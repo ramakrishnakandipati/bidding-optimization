@@ -18,26 +18,48 @@
     "vram_total_gb": 25.77,
     "xgboost_device": "cuda"
   },
-  "swagger_operations": 8,
+  "swagger_operations": 9,
   "tab1_live_bid_parity": {
     "exceptions": 0,
-    "charts": 12
+    "charts": 36
   },
   "tab2_elasticity_load_factor": {
     "exceptions": 0,
-    "charts": 12
+    "charts": 36
   },
   "tab3_parity_matrix": {
     "exceptions": 0,
-    "charts": 12
+    "charts": 36
   },
   "tab4_batch_circuit_breaker": {
     "exceptions": 0,
-    "charts": 12
+    "charts": 36
   },
   "tab5_backtest_diagnostics": {
     "exceptions": 0,
-    "charts": 12
+    "charts": 36
+  },
+  "tab6_flows_overview": {
+    "exceptions": 0,
+    "charts": 36
+  },
+  "tab6_flow_A_throttle": {
+    "exceptions": 0
+  },
+  "tab6_flow_B_boost": {
+    "exceptions": 0
+  },
+  "tab6_flow_C_suppress": {
+    "exceptions": 0
+  },
+  "tab6_flow_D_standard": {
+    "exceptions": 0
+  },
+  "tab6_flow_E_live_breaker": {
+    "exceptions": 0
+  },
+  "tab6_overall_metrics": {
+    "exceptions": 0
   },
   "console_errors": [],
   "failures": []

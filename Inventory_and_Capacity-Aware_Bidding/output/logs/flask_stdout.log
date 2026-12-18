@@ -3,22 +3,22 @@
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
  * Running on http://127.0.0.1:5055
 Press CTRL+C to quit
-22:56:20 | INFO | api | GET /health -> 200 (0.3 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /health HTTP/1.1" 200 -
-22:56:20 | INFO | api | GET /health -> 200 (0.3 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /health HTTP/1.1" 200 -
-22:56:20 | INFO | api | GET /apidocs/ -> 200 (10.0 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /apidocs/ HTTP/1.1" 200 -
-22:56:20 | INFO | api | GET /flasgger_static/swagger-ui-standalone-preset.js -> 200 (71.6 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
-22:56:20 | INFO | api | GET /flasgger_static/lib/jquery.min.js -> 200 (72.2 ms)
-22:56:20 | INFO | api | GET /flasgger_static/swagger-ui.css -> 200 (74.8 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
-22:56:20 | INFO | api | GET /flasgger_static/swagger-ui-bundle.js -> 200 (75.4 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:20] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
-22:56:21 | INFO | api | GET /apispec_1.json -> 200 (7.1 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:21] "GET /apispec_1.json HTTP/1.1" 200 -
-22:56:48 | INFO | api | inventory alert {'item_id': 1, 'event_type': 'stockout', 'units': 30, 'expiry_date_idx': None, 'ttl_seconds': 3600, 'reason': ''}
-22:56:48 | INFO | api | POST /api/v1/webhook/inventory-alert -> 200 (0.5 ms)
-127.0.0.1 - - [17/Dec/2026 22:56:48] "POST /api/v1/webhook/inventory-alert HTTP/1.1" 200 -
+23:03:23 | INFO | api | GET /health -> 200 (0.3 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:23] "GET /health HTTP/1.1" 200 -
+23:03:23 | INFO | api | GET /health -> 200 (0.3 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:23] "GET /health HTTP/1.1" 200 -
+23:03:23 | INFO | api | GET /apidocs/ -> 200 (10.7 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:23] "GET /apidocs/ HTTP/1.1" 200 -
+23:03:24 | INFO | api | GET /flasgger_static/swagger-ui-bundle.js -> 200 (71.8 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:24] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+23:03:24 | INFO | api | GET /flasgger_static/swagger-ui-standalone-preset.js -> 200 (73.0 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:24] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+23:03:24 | INFO | api | GET /flasgger_static/swagger-ui.css -> 200 (75.2 ms)
+23:03:24 | INFO | api | GET /flasgger_static/lib/jquery.min.js -> 200 (73.3 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:24] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 23:03:24] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+23:03:24 | INFO | api | GET /apispec_1.json -> 200 (8.3 ms)
+127.0.0.1 - - [17/Dec/2026 23:03:24] "GET /apispec_1.json HTTP/1.1" 200 -
+23:04:23 | INFO | api | inventory alert {'item_id': 1, 'event_type': 'stockout', 'units': 30, 'expiry_date_idx': None, 'ttl_seconds': 3600, 'reason': ''}
+23:04:23 | INFO | api | POST /api/v1/webhook/inventory-alert -> 200 (0.5 ms)
+127.0.0.1 - - [17/Dec/2026 23:04:23] "POST /api/v1/webhook/inventory-alert HTTP/1.1" 200 -

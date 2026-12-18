@@ -225,3 +225,42 @@ def test_api_metrics_and_docs(client):
     assert client.get("/apidocs/").status_code == 200
     spec = client.get("/apispec_1.json").json
     assert "/api/v1/bid/single" in spec["paths"] and "/health" in spec["paths"]
+
+
+# ----------------------------------------------------------------- end-to-end flows
+@pytest.fixture(scope="module")
+def flows_report(cfg, bidder):
+    from src.evaluation.flows import build_flows
+    return build_flows(cfg, bidder, save=False)
+
+
+def test_flows_structure(flows_report):
+    r = flows_report
+    assert [f["id"] for f in r["flows"]] == list("ABCDE")
+    for f in r["flows"]:
+        assert len([e for e in f["examples"] if "stages" in e]) == 2, f"flow {f['id']} needs 2 examples"
+        for e in f["examples"]:
+            assert [s["stage"] for s in e["stages"]] == r["stages"]
+            assert all(s["checks"] for s in e["stages"]) and e["checks_total"] > 0
+    assert r["overall"]["examples"] == 10 and set(r["overall"]["per_stage_checks"]) == set(r["stages"])
+
+
+def test_flows_metrics_are_meaningful(flows_report):
+    f = {x["id"]: x for x in flows_report["flows"]}
+    for k in "ABCD":
+        m = f[k]["metrics"]
+        assert m["segment_rows"] > 100 and m["guardrail_hit_rate"] > 0.5 and m["pcvr_mae"] < 0.04
+        assert m["incremental_net_margin_delta_vs_static"] > 0, f"flow {k} should beat Static ROAS on incremental margin"
+    assert f["E"]["metrics"]["probes_throttled"] == f["E"]["metrics"]["probes_total"] == 2
+    assert flows_report["overall"]["checks_passed"] >= 0.9 * flows_report["overall"]["checks_total"]
+
+
+def test_flow_e_leaves_no_overrides(flows_report, bidder):
+    assert not [o for o in bidder.overrides.active() if o["item_id"] >= 10 ** 9]
+
+
+def test_api_flows(client):
+    r = client.get("/api/v1/flows?id=C&series=true"); assert r.status_code == 200
+    j = r.json; assert [f["id"] for f in j["flows"]] == ["C"] and "series" in j["flows"][0]["examples"][0] and "overall" in j
+    assert "series" not in client.get("/api/v1/flows?id=A").json["flows"][0]["examples"][0]
+    assert client.get("/api/v1/flows?id=Z").status_code == 404
