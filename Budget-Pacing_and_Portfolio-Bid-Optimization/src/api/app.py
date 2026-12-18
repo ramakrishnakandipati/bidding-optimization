@@ -204,6 +204,38 @@ def create_app(runtime: Runtime | None = None) -> Flask:
         if p.campaign_id >= len(rt.camp): raise ValidationError.from_exception_data("SimIn", [{"type": "value_error", "loc": ("campaign_id",), "input": p.campaign_id, "ctx": {"error": "unknown campaign"}}])
         return ok(rt.simulate_day(p.campaign_id, p.daily_budget, p.cpc_spike, p.seed))
 
+    @app.get("/api/v1/flows")
+    def flows():
+        """End-to-end flow report: 5 flows x 2 campaigns with per-stage, per-flow and overall metrics.
+        ---
+        tags: [Flows]
+        parameters:
+          - {in: query, name: id, type: string, description: "Flow id A-E (omit for all)"}
+          - {in: query, name: series, type: boolean, default: false, description: "Include plot series (large)"}
+          - {in: query, name: rebuild, type: boolean, default: false, description: "Recompute instead of reading output/metrics/flows_report.json"}
+        responses:
+          200: {description: Flow report}
+          404: {description: Unknown flow id}
+        """
+        import json
+        from pathlib import Path
+        from ..models.flows import build_flows
+        need_models()
+        fp = Path(__file__).resolve().parents[2] / "output" / "metrics" / "flows_report.json"
+        if request.args.get("rebuild") == "true" or not fp.exists():
+            rep = build_flows(rt.cfg, rt)
+        else:
+            rep = json.loads(fp.read_text(encoding="utf-8"))
+        fid = request.args.get("id")
+        if fid:
+            sel = [f for f in rep["flows"] if f["id"] == fid.upper()]
+            if not sel: return err(404, "not_found", f"unknown flow id {fid}")
+            rep = {"flows": sel, "overall": rep["overall"]}
+        if request.args.get("series") != "true":
+            for f in rep["flows"]:
+                for e in f["examples"]: e.pop("series", None)
+        return ok(rep)
+
     return app
 
 

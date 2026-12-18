@@ -1,5 +1,5 @@
 """Launch Flask API + Streamlit UI, drive them with headless Playwright, save screenshots to output/screenshots/."""
-import os, subprocess, sys, time
+import os, re, subprocess, sys, time
 from pathlib import Path
 import requests
 from playwright.sync_api import sync_playwright
@@ -75,9 +75,18 @@ def main():
             tabs.nth(4).click(); pg.wait_for_timeout(1200)
             pg.get_by_role("button", name="Send request").click(); pg.wait_for_selector("text=HTTP 200", timeout=60000); pg.wait_for_timeout(2000)
             pg.screenshot(path=str(SHOTS / "08_streamlit_tab5_api_playground.png"), full_page=True)
+            # ---- Tab 6: end-to-end flows
+            tabs.nth(5).click(); pg.wait_for_selector("text=Stage checks", timeout=60000); pg.wait_for_timeout(2500)
+            pg.screenshot(path=str(SHOTS / "09_streamlit_tab6_flow_A_steady.png"), full_page=True)
+            for fid, name in (("B", "10_streamlit_tab6_flow_B_cpc_spike"), ("C", "11_streamlit_tab6_flow_C_tight_budget"), ("D", "12_streamlit_tab6_flow_D_budget_shock"), ("E", "13_streamlit_tab6_flow_E_breaker_probes")):
+                pg.get_by_text(re.compile(rf"^{fid} · ")).first.click(); pg.wait_for_timeout(3000)
+                if fid == "C": pg.get_by_text(re.compile(r"^Example 2 · ")).first.click(); pg.wait_for_timeout(3000)
+                pg.screenshot(path=str(SHOTS / f"{name}.png"), full_page=True)
+            pg.get_by_text("Overall metrics (all flows)").scroll_into_view_if_needed(); pg.wait_for_timeout(800)
+            pg.screenshot(path=str(SHOTS / "14_streamlit_tab6_overall_metrics.png"), full_page=True)
             pg.close(); ctx.close(); br.close()
         shots = sorted(p.name for p in SHOTS.glob("*.png")); print("screenshots:", shots)
-        assert len(shots) >= 8, "expected 8 screenshots"
+        assert len(shots) >= 14, "expected 14 screenshots"
     finally:
         for p in procs: kill_tree(p)
         print("servers terminated")

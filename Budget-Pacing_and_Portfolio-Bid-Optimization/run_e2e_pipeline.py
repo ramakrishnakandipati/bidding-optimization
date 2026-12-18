@@ -113,6 +113,9 @@ def main(quick=False, skip_train=False):
     metrics["env_forecast_noise"] = fc_noise
     metrics["stage_seconds"] = stage_t; metrics["total_seconds"] = time.time() - T0
     (P("metrics") / "pipeline_metrics.json").write_text(json.dumps(metrics, indent=2, default=float), encoding="utf-8")
+    from src.models.flows import build_flows
+    from src.utils.runtime import Runtime
+    fl = build_flows(cfg, Runtime()); log.info("flows: %d/%d checks passed", fl["overall"]["checks_passed"], fl["overall"]["checks_total"])
     log.info("DONE in %.1fs  stages=%s", metrics["total_seconds"], {k: round(v, 1) for k, v in stage_t.items()})
 
 

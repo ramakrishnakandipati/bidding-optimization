@@ -231,3 +231,24 @@ def test_api_simulate_day(client):
 def test_api_json_errors(client):
     r = client.get("/nope"); assert r.status_code == 404 and r.get_json()["error"]["type"] == "not_found"
     assert client.get("/api/v1/portfolio/optimize").status_code == 405
+
+
+# ---------------------------------------------------------------- end-to-end flows
+def test_flows_report_structure_and_api(client):
+    j = client.get("/api/v1/flows").get_json()
+    assert [f["id"] for f in j["flows"]] == list("ABCDE")
+    seen = set()
+    for f in j["flows"]:
+        assert len(f["examples"]) >= 2
+        for e in f["examples"]:
+            assert set(e["stages"]) == {"1_curves", "2_forecast", "3_allocation", "4_pacing", "5_outcome"}
+            assert e["checks_total"] >= 8 and "series" not in e
+            seen.add(e["campaign_id"])
+            assert e["stages"]["3_allocation"]["portfolio_cost"] <= e["stages"]["3_allocation"]["total_budget"] * (1 + 1e-9)
+            assert e["stages"]["4_pacing"]["sac_max_spend_pct_of_budget"] <= 102.01
+        assert "end_to_end_lift_pct" in f["flow_metrics"]
+    assert len(seen) == 10                                                  # distinct campaigns
+    o = j["overall"]
+    assert o["checks_total"] > 100 and o["checks_passed"] / o["checks_total"] > 0.9 and "portfolio" in o and "latency" in o
+    assert client.get("/api/v1/flows?id=B&series=true").get_json()["flows"][0]["examples"][0]["series"]["traces"]
+    assert client.get("/api/v1/flows?id=Z").status_code == 404

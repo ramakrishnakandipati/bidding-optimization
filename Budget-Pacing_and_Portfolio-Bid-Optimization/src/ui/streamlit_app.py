@@ -38,7 +38,7 @@ st.title("Cross-Channel Budget Pacing & Portfolio Bid Optimization")
 st.caption("GPU Hill-curve fitting · Lagrangian / primal-dual portfolio solver · SAC intraday pacing with guardrails")
 if not R.ready:
     st.error("No trained artifacts found in output/. Run `python run_e2e_pipeline.py` first."); st.stop()
-tabs = st.tabs(["1 · Overview & Health", "2 · Curves & Seasonality", "3 · Portfolio Optimizer (Macro)", "4 · Intraday RL Pacing (Micro)", "5 · API Playground & Artifacts"])
+tabs = st.tabs(["1 · Overview & Health", "2 · Curves & Seasonality", "3 · Portfolio Optimizer (Macro)", "4 · Intraday RL Pacing (Micro)", "5 · API Playground & Artifacts", "6 · End-to-End Flows"])
 
 # ============================================================ TAB 1
 with tabs[0]:
@@ -204,3 +204,90 @@ with tabs[4]:
         if p.suffix == ".png": st.image(str(p), width="stretch")
         elif p.suffix == ".json": st.json(json.loads(p.read_text(encoding="utf-8")), expanded=False)
         else: st.code("".join(p.read_text(encoding="utf-8", errors="replace").splitlines(True)[-60:]))
+
+
+# ============================================================ TAB 6
+with tabs[5]:
+    fp = ROOT / CFG["paths"]["metrics"] / "flows_report.json"
+    if not fp.exists():
+        st.warning("flows_report.json missing - run `python -m src.models.flows`")
+    else:
+        FR = json.loads(fp.read_text(encoding="utf-8")); OV = FR["overall"]
+        st.caption("5 flows × 2 campaigns each. Every example runs the full chain: **1 Curve fit → 2 Forecast & S\\* → 3 Macro allocation → 4 Intraday pacing → 5 End-to-end outcome vs status quo**, "
+                   "with measured metrics and pass/fail checks at every stage.")
+        o = st.columns(5)
+        o[0].metric("Checks passed", f"{OV['checks_passed']}/{OV['checks_total']}")
+        o[1].metric("Portfolio revenue lift (macro)", f"{OV['portfolio']['macro_revenue_lift_pct_dual']:.2f}%")
+        o[2].metric("SAC vs PID (held-out)", f"{OV['portfolio']['sac_vs_pid_normal_pct']:+.2f}%", f"spike {OV['portfolio']['sac_vs_pid_spike_pct']:+.2f}%")
+        o[3].metric("Mean e2e lift (10 examples)", f"{OV['mean_end_to_end_lift_pct']:+.1f}%")
+        o[4].metric("pacing/step p95", f"{OV['latency']['pacing_step_p95_ms']:.0f} ms", f"contract {OV['latency']['contract_ms']:.0f} ms", delta_color="off")
+        fmap = {f["id"]: f for f in FR["flows"]}
+        fid = st.radio("Flow", list(fmap), format_func=lambda k: f"{k} · {fmap[k]['title']}", horizontal=True, key="t6_flow")
+        fl = fmap[fid]; st.info(fl["description"])
+        exn = st.radio("Example", [e["example"] for e in fl["examples"]], horizontal=True, key="t6_ex",
+                       format_func=lambda k: f"Example {k} · campaign {fl['examples'][k - 1]['campaign_id']} ({fl['examples'][k - 1]['channel']})")
+        ex = fl["examples"][exn - 1]; S1, S2, S3, S4, S5 = (ex["stages"][k] for k in ("1_curves", "2_forecast", "3_allocation", "4_pacing", "5_outcome"))
+        ok = lambda pref: all(c["pass"] for c in ex["checks"] if c["name"].startswith(pref))
+        badge = lambda pref: "✅" if ok(pref) else "⚠️"
+        cols = st.columns(5)
+        cols[0].markdown(f"**{badge('S1')} 1 · Curve fit**"); cols[0].metric("Revenue MAPE", f"{S1['revenue_mape_pct']:.1f}%"); cols[0].caption(f"spend MAPE {S1['cost_mape_pct']:.1f}% · γ {S1['gamma_fit']:.2f} (true {S1['gamma_true']:.2f})")
+        cols[1].markdown(f"**{badge('S2')} 2 · Forecast**"); cols[1].metric("LSTM volume WAPE", f"{S2['lstm_wape_volume_pct']:.1f}%"); cols[1].caption(f"XGB {S2['xgb_wape_volume_pct']:.1f}% · S* err {S2['sstar_max_abs_err_pct_of_budget']:.1f}% · peak {S2['peak_hour_forecast']}h (true {S2['peak_hour_true']}h)")
+        cols[2].markdown(f"**{badge('S3')} 3 · Allocation**"); cols[2].metric("Bid", f"{S3['baseline_bid']:.2f} → {S3['optimal_bid']:.2f}", f"{S3['bid_change_pct']:+.1f}%"); cols[2].caption(f"budget ${S3['baseline_budget']:.0f} → ${S3['allocated_budget']:.0f} · mROAS {S3['campaign_mroas']:.2f} vs λ* {S3['lambda_star']:.2f}")
+        cols[3].markdown(f"**{badge('S4')} 4 · Pacing**"); cols[3].metric("SAC vs PID", f"{S4['sac_vs_pid_value_pct']:+.2f}%"); cols[3].caption(f"vs Unpaced {S4['sac_vs_unpaced_value_pct']:+.1f}% · max spend {S4['sac_max_spend_pct_of_budget']:.1f}% of B · {S4['scenario']}")
+        cols[4].markdown(f"**{badge('S5')} 5 · Outcome**"); cols[4].metric("End-to-end lift", f"{S5['end_to_end_lift_pct']:+.1f}%"); cols[4].caption(f"ROAS {S5['baseline_roas']:.2f} → {S5['system_roas']:.2f} · allocation {S5['reallocation_budget_change_pct']:+.0f}% budget + pacing {S5['pacing_component_pct']:+.1f}%")
+        sr = ex["series"]; c1, c2 = st.columns(2)
+        cv = sr["curve"]; f1 = make_subplots(specs=[[{"secondary_y": True}]])
+        f1.add_trace(go.Scatter(x=cv["bid"], y=cv["rev_fit"], name="R(b) fit", line=dict(color="#d93025")))
+        f1.add_trace(go.Scatter(x=cv["bid"], y=cv["rev_true"], name="R(b) truth", line=dict(color="#d93025", dash="dot")))
+        f1.add_trace(go.Scatter(x=cv["bid"], y=cv["mroas_fit"], name="mROAS", line=dict(color="#1a73e8")), secondary_y=True)
+        f1.add_vline(x=sr["markers"]["base_bid"], line_dash="dash", line_color="#9aa0a6", annotation_text="baseline"); f1.add_vline(x=sr["markers"]["opt_bid"], line_color="#0f9d58", annotation_text="optimal")
+        f1.add_hline(y=S3["lambda_star"], secondary_y=True, line_dash="dot", line_color="#1a73e8", annotation_text="λ*")
+        f1.update_yaxes(type="log", secondary_y=True); f1.update_layout(title="Stages 1+3 · fitted curve, mROAS and chosen bid", height=360, xaxis_title="bid"); c1.plotly_chart(f1, width="stretch")
+        fc = sr["forecast"]; f2 = make_subplots(specs=[[{"secondary_y": True}]])
+        f2.add_trace(go.Scatter(x=fc["hours"], y=fc["actual_vol"], name="actual volume", line=dict(color="black")))
+        f2.add_trace(go.Scatter(x=fc["hours"], y=fc["lstm_vol"], name="LSTM-attn", line=dict(color="#0f9d58")))
+        f2.add_trace(go.Scatter(x=fc["hours"], y=fc["xgb_vol"], name="XGB-GPU", line=dict(color="#f4b400")))
+        f2.add_trace(go.Scatter(x=fc["hours"], y=fc["sstar_lstm"], name="S* (forecast)", line=dict(color="#1a73e8", dash="dash")), secondary_y=True)
+        f2.add_trace(go.Scatter(x=fc["hours"], y=fc["sstar_true"], name="S* (true)", line=dict(color="#d93025", dash="dot")), secondary_y=True)
+        f2.update_layout(title="Stage 2 · next-day volume forecast and ideal spend S*", height=360, xaxis_title="hour"); c2.plotly_chart(f2, width="stretch")
+        tr = sr["traces"]; f3 = make_subplots(rows=1, cols=2, subplot_titles=("Stage 4 · cumulative spend / budget", "Pacing multiplier α and market CPC"))
+        f3.add_trace(go.Scatter(x=tr["hours"], y=tr["s_star_frac"], name="ideal S*", line=dict(color="black", dash="dot")), 1, 1)
+        for p in ["Unpaced", "Linear", "PID", "SAC"]:
+            f3.add_trace(go.Scatter(x=tr["hours"], y=tr[p]["cum_frac"], name=p, line=dict(color=COL[p])), 1, 1)
+            if p in ("PID", "SAC"): f3.add_trace(go.Scatter(x=tr["hours"], y=tr[p]["alpha"], name=f"α {p}", line=dict(color=COL[p]), showlegend=False), 1, 2)
+        f3.add_trace(go.Scatter(x=tr["hours"], y=tr["market_cpc_mult"], name="market CPC ×", line=dict(color="#d93025", dash="dot")), 1, 2)
+        f3.update_layout(height=380); st.plotly_chart(f3, width="stretch")
+        if "probes" in S4:
+            st.markdown("**Live `/api/v1/pacing/step` probes**"); st.dataframe(pd.DataFrame([{"probe": p["name"], "step": p["step"], "spent": round(p["spent"], 1), "α": round(p["alpha"], 3),
+                "effective bid": round(p["effective_bid"], 3), "controller": p["controller"], "fallback": p["flags"]["cpc_3sigma_fallback_to_pid"], "breaker": p["flags"]["circuit_breaker"],
+                "slew": p["flags"]["slew_clamped"], "latency ms": round(p["ms"], 1)} for p in S4["probes"]]), width="stretch")
+        st.markdown(f"**Stage checks — {ex['checks_passed']}/{ex['checks_total']} passed**")
+        st.dataframe(pd.DataFrame([{"": "✅" if c["pass"] else "❌", "check": c["name"], "measured": c["detail"]} for c in ex["checks"]]), width="stretch", hide_index=True)
+        st.markdown(f"### Flow {fid} metrics (mean of its 2 examples)")
+        fm = fl["flow_metrics"]
+        rows = [{"example": f"campaign {e['campaign_id']}", "curve MAPE %": e["stages"]["1_curves"]["revenue_mape_pct"], "LSTM vol WAPE %": e["stages"]["2_forecast"]["lstm_wape_volume_pct"],
+                 "S* err %": e["stages"]["2_forecast"]["sstar_max_abs_err_pct_of_budget"], "campaign rev. lift %": e["stages"]["3_allocation"]["campaign_revenue_lift_pct"],
+                 "SAC vs PID %": e["stages"]["4_pacing"]["sac_vs_pid_value_pct"], "SAC vs Unpaced %": e["stages"]["4_pacing"]["sac_vs_unpaced_value_pct"],
+                 "e2e lift %": e["stages"]["5_outcome"]["end_to_end_lift_pct"], "checks": f"{e['checks_passed']}/{e['checks_total']}"} for e in fl["examples"]]
+        rows.append({"example": "FLOW MEAN", "curve MAPE %": fm["curve_revenue_mape_pct"], "LSTM vol WAPE %": fm["lstm_wape_volume_pct"], "S* err %": fm["sstar_max_abs_err_pct"],
+                     "campaign rev. lift %": fm["campaign_revenue_lift_pct"], "SAC vs PID %": fm["sac_vs_pid_value_pct"], "SAC vs Unpaced %": fm["sac_vs_unpaced_value_pct"],
+                     "e2e lift %": fm["end_to_end_lift_pct"], "checks": f"{fm['checks_passed']}/{fm['checks_total']}"})
+        st.dataframe(pd.DataFrame(rows).round(2), width="stretch", hide_index=True)
+        st.markdown("### Overall metrics (all flows)")
+        allrows = [{"flow": f["id"], "title": f["title"], **{k: round(v, 2) for k, v in f["flow_metrics"].items() if k not in ("checks_passed", "checks_total")},
+                    "checks": f"{f['flow_metrics']['checks_passed']}/{f['flow_metrics']['checks_total']}"} for f in FR["flows"]]
+        st.dataframe(pd.DataFrame(allrows), width="stretch", hide_index=True)
+        pf, lt = OV["portfolio"], OV["latency"]
+        st.dataframe(pd.DataFrame([
+            {"metric": "Macro revenue lift vs baseline (dual / share-capped)", "value": f"{pf['macro_revenue_lift_pct_dual']:.2f}% / {pf['macro_revenue_lift_pct_constrained']:.2f}%"},
+            {"metric": "mROAS equalisation CV (KKT)", "value": f"{pf['kkt_mroas_cv']:.1e}"},
+            {"metric": "SAC vs PID value, normal / CPC spike (2048 episodes)", "value": f"{pf['sac_vs_pid_normal_pct']:+.2f}% / {pf['sac_vs_pid_spike_pct']:+.2f}%"},
+            {"metric": "SAC vs Unpaced value, normal / CPC spike", "value": f"{pf['sac_vs_unpaced_normal_pct']:+.1f}% / {pf['sac_vs_unpaced_spike_pct']:+.1f}%"},
+            {"metric": "Early exhaustion rate: Unpaced → SAC", "value": f"{pf['unpaced_early_exhaustion_pct']:.1f}% → {pf['sac_early_exhaustion_pct']:.1f}%"},
+            {"metric": "Examples with early exhaustion: baseline → system", "value": f"{OV['baseline_early_exhaustion_examples']} → {OV['system_early_exhaustion_examples']} of {OV['examples']}"},
+            {"metric": "Mean per-stage: curve MAPE / LSTM WAPE", "value": f"{OV['mean_curve_revenue_mape_pct']:.1f}% / {OV['mean_lstm_volume_wape_pct']:.1f}%"},
+            {"metric": "Mean e2e lift / vs PID (10 illustrative examples)", "value": f"{OV['mean_end_to_end_lift_pct']:+.1f}% / {OV['mean_lift_vs_pid_pct']:+.2f}%"},
+            {"metric": "pacing/step latency p50 / p95; optimize solve", "value": f"{lt['pacing_step_p50_ms']:.0f} / {lt['pacing_step_p95_ms']:.0f} ms; {lt['optimize_solve_ms']:.0f} ms"},
+            {"metric": "Checks passed", "value": f"{OV['checks_passed']} / {OV['checks_total']}"}]), width="stretch", hide_index=True)
+        st.caption("The 10 examples are illustrative traces, not a random sample: the *portfolio-level* rows above (2048 held-out episodes) are the representative numbers. "
+                   "Failed checks are real findings (e.g. a campaign whose SAC value trails Unpaced), not hidden.")
