@@ -143,7 +143,17 @@ def main():
             page.get_by_text("Incremental conv. change").first.wait_for(state="visible", timeout=60000)
             settle(page, 1500)
             shot(page, shots / "06_tab5_policy_sim.png")
+            tab("6 · End-to-End Flow").click(); settle(page, 2000)
+            for fid, nm in [("A", "persuadable_bid"), ("B", "sure_thing_suppress"), ("C", "sleeping_dog_block"),
+                            ("D", "lost_cause_no_bid"), ("E", "ghost_holdout")]:
+                page.locator("label").filter(has_text=f"{fid} · ").first.click()
+                settle(page, 1500)
+                page.get_by_text(f"Flow {fid} overall").first.wait_for(state="visible", timeout=30000)
+                shot(page, shots / f"07_tab6_flow_{fid}_{nm}.png")
             br.close()
+        fr = requests.get(f"{api_url}/api/v1/flows", timeout=10).json()
+        assert len(fr["flows"]) == 5 and all(len(f["examples"]) >= 2 for f in fr["flows"]), "flow report incomplete"
+        log.info(f"/api/v1/flows OK: {fr['overall']['examples']} examples, checks {fr['overall']['checks_passed']}/{fr['overall']['checks_total']}")
         log.info("E2E verification PASSED")
     except Exception as e:
         ok = False

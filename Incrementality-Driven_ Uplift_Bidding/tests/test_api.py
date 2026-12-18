@@ -78,3 +78,19 @@ def test_batch_simulate_metrics_logs(client):
     assert client.get("/api/v1/metrics?name=nope").status_code == 404
     lg = client.get("/api/v1/logs?n=5").get_json()
     assert lg and {"request_id", "decision", "latency_ms"} <= set(lg[-1])
+
+
+def test_flow_report_endpoint(client):
+    r = client.get("/api/v1/flows")
+    if r.status_code == 404:
+        pytest.skip("flow_report.json not generated")
+    rep = r.get_json()
+    assert [f["id"] for f in rep["flows"]] == list("ABCDE")
+    for f in rep["flows"]:
+        assert len(f["examples"]) >= 2 and f["flow_metrics"]["n_rows"] > 0
+        for ex in f["examples"]:
+            assert [s["id"] for s in ex["stages"]] == [1, 2, 3, 4, 5, 6] and "verdict" in ex["overall"]
+    assert rep["overall"]["checks_passed"] == rep["overall"]["checks_total"]
+    assert rep["overall"]["latency"]["p50_ms"] < 10
+    one = client.get("/api/v1/flows?flow=c").get_json()
+    assert one["flow"]["id"] == "C" and client.get("/api/v1/flows?flow=Z").status_code == 404

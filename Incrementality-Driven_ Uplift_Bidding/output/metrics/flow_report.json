@@ -1,0 +1,1868 @@
+{
+  "flows": [
+    {
+      "id": "A",
+      "title": "Persuadable \u2192 BID",
+      "true_quadrant": "PERSUADABLE",
+      "description": "A lapsed shopper whose conversion the ad genuinely causes: positive calibrated uplift, low organic baseline \u2192 value-based, shaded bid.",
+      "examples": [
+        {
+          "label": "A1",
+          "row_index": 246,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 1,
+                "days_since_last_visit": 6.8,
+                "cart_abandonment_value": 0.0,
+                "prior_orders_90d": 3,
+                "ad_impressions_7d": 1,
+                "hours_since_last_ad": 70.5,
+                "market_clearing_cpm": 8.08,
+                "predicted_margin_rate": 0.132
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #246. Ground-truth quadrant (PERSUADABLE), p0=0.115, \u03c4=+0.089 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.0416,
+                "pCVR P(Y|T=1)": 0.1929,
+                "\u03c4\u0302 raw x_learner": 0.1751,
+                "\u03c4\u0302 raw dr_learner": 0.1155,
+                "\u03c4\u0302 raw dragonnet": 0.0602,
+                "true \u03c4 (eval only)": 0.0893,
+                "|error| serving": 0.0291,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0602,
+                "\u03c4\u0302 calibrated": 0.0787,
+                "true \u03c4 (eval only)": 0.0893,
+                "|error| raw": 0.0291,
+                "|error| calibrated": 0.0106,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "PERSUADABLE",
+                "true quadrant (eval only)": "PERSUADABLE",
+                "rule fired": "\u03c4_cal \u2265 \u03c4_min and \u03bc0 \u2264 p0_sure",
+                "\u03bc0": 0.042,
+                "\u03c4_cal": 0.0787,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 10.59,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.834,
+                "recommended CPM ($)": 8.34,
+                "shaded CPM ($)": 7.09,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 8.08,
+                "win probability": 0.19,
+                "engine decision": "BID",
+                "engine latency (ms)": 4.56
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 1.349,
+                "uplift incremental conv.": 0.17,
+                "uplift incremental margin ($)": 1.801,
+                "uplift iROAS": 1.33,
+                "pCVR bid CPM ($)": 9.3,
+                "pCVR spend ($)": 7.662,
+                "pCVR incremental conv.": 0.7359,
+                "pCVR iROAS": 1.02,
+                "spend saved vs pCVR ($)": 6.313,
+                "incremental conv. \u0394 vs pCVR": -0.5659
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "spend only where \u03c4>0",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "Spend where the ad causes the sale",
+            "spend saved vs pCVR per 1k ($)": 6.313,
+            "incremental conv. \u0394 per 1k": -0.5659,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "BID",
+            "checks passed": "12/12"
+          }
+        },
+        {
+          "label": "A2",
+          "row_index": 9713,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 7.9,
+                "cart_abandonment_value": 0.0,
+                "prior_orders_90d": 0,
+                "ad_impressions_7d": 2,
+                "hours_since_last_ad": 140.2,
+                "market_clearing_cpm": 5.7,
+                "predicted_margin_rate": 0.422
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #9713. Ground-truth quadrant (PERSUADABLE), p0=0.121, \u03c4=+0.124 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.0359,
+                "pCVR P(Y|T=1)": 0.1301,
+                "\u03c4\u0302 raw x_learner": 0.071,
+                "\u03c4\u0302 raw dr_learner": 0.081,
+                "\u03c4\u0302 raw dragonnet": 0.0568,
+                "true \u03c4 (eval only)": 0.1245,
+                "|error| serving": 0.0677,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0568,
+                "\u03c4\u0302 calibrated": 0.0787,
+                "true \u03c4 (eval only)": 0.1245,
+                "|error| raw": 0.0677,
+                "|error| calibrated": 0.0457,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "PERSUADABLE",
+                "true quadrant (eval only)": "PERSUADABLE",
+                "rule fired": "\u03c4_cal \u2265 \u03c4_min and \u03bc0 \u2264 p0_sure",
+                "\u03bc0": 0.036,
+                "\u03c4_cal": 0.0787,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 33.74,
+                "expected incremental value \u03c4\u00b7V ($/user)": 2.656,
+                "recommended CPM ($)": 25.0,
+                "shaded CPM ($)": 6.55,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 5.7,
+                "win probability": 0.824,
+                "engine decision": "BID",
+                "engine latency (ms)": 4.17
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 5.403,
+                "uplift incremental conv.": 1.0259,
+                "uplift incremental margin ($)": 34.609,
+                "uplift iROAS": 6.41,
+                "pCVR bid CPM ($)": 6.55,
+                "pCVR spend ($)": 5.403,
+                "pCVR incremental conv.": 1.0259,
+                "pCVR iROAS": 6.41,
+                "spend saved vs pCVR ($)": 0.0,
+                "incremental conv. \u0394 vs pCVR": 0.0
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "spend only where \u03c4>0",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "Spend where the ad causes the sale",
+            "spend saved vs pCVR per 1k ($)": 0.0,
+            "incremental conv. \u0394 per 1k": 0.0,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "BID",
+            "checks passed": "12/12"
+          }
+        }
+      ],
+      "flow_metrics": {
+        "n_rows": 8396,
+        "classified_correctly_pct": 86.60076226774655,
+        "decision_share": {
+          "BID": 0.866,
+          "NO_BID": 0.0927,
+          "SUPPRESS_SURE_THING": 0.023,
+          "BLOCK_SLEEPING_DOG": 0.0183
+        },
+        "uplift_spend_per_1k": 4.318900473837132,
+        "pcvr_spend_per_1k": 5.05973684658566,
+        "uplift_incremental_conv_per_1k": 0.6300423923114248,
+        "pcvr_incremental_conv_per_1k": 0.7330158309726266,
+        "uplift_iROAS": 4.493441075794956,
+        "pcvr_iROAS": 4.432844808347462,
+        "spend_saved_pct": 14.641796504663052
+      }
+    },
+    {
+      "id": "B",
+      "title": "Sure Thing \u2192 SUPPRESS",
+      "true_quadrant": "SURE_THING",
+      "description": "A high-intent returning user who converts anyway: a pCVR bidder pays the most here; the uplift bidder suppresses and saves the spend.",
+      "examples": [
+        {
+          "label": "B1",
+          "row_index": 5093,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 1.4,
+                "cart_abandonment_value": 107.1,
+                "prior_orders_90d": 3,
+                "ad_impressions_7d": 3,
+                "hours_since_last_ad": 5.2,
+                "market_clearing_cpm": 7.41,
+                "predicted_margin_rate": 0.46
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #5093. Ground-truth quadrant (SURE_THING), p0=0.551, \u03c4=+0.002 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.5326,
+                "pCVR P(Y|T=1)": 0.4701,
+                "\u03c4\u0302 raw x_learner": -0.0478,
+                "\u03c4\u0302 raw dr_learner": 0.0032,
+                "\u03c4\u0302 raw dragonnet": 0.0005,
+                "true \u03c4 (eval only)": 0.0018,
+                "|error| serving": 0.0013,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0005,
+                "\u03c4\u0302 calibrated": 0.0069,
+                "true \u03c4 (eval only)": 0.0018,
+                "|error| raw": 0.0013,
+                "|error| calibrated": 0.0051,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "SURE_THING",
+                "true quadrant (eval only)": "SURE_THING",
+                "rule fired": "\u03bc0 > p0_sure and \u03c4_cal < \u03c4_sure",
+                "\u03bc0": 0.533,
+                "\u03c4_cal": 0.0069,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 36.79,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.0,
+                "recommended CPM ($)": 0.0,
+                "shaded CPM ($)": 0.0,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 7.41,
+                "win probability": 0.0,
+                "engine decision": "SUPPRESS_SURE_THING",
+                "engine latency (ms)": 4.12
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": 0.0,
+                "uplift incremental margin ($)": 0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 8.52,
+                "pCVR spend ($)": 7.021,
+                "pCVR incremental conv.": 0.0147,
+                "pCVR iROAS": 0.08,
+                "spend saved vs pCVR ($)": 7.021,
+                "incremental conv. \u0394 vs pCVR": -0.0147
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "no spend on a non-incremental impression",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "Saved the Sure-Thing spend",
+            "spend saved vs pCVR per 1k ($)": 7.021,
+            "incremental conv. \u0394 per 1k": -0.0147,
+            "sure-thing waste avoided per 1k ($)": 7.021,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "SUPPRESS_SURE_THING",
+            "checks passed": "12/12"
+          }
+        },
+        {
+          "label": "B2",
+          "row_index": 7738,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 1,
+                "days_since_last_visit": 0.5,
+                "cart_abandonment_value": 88.7,
+                "prior_orders_90d": 4,
+                "ad_impressions_7d": 3,
+                "hours_since_last_ad": 50.3,
+                "market_clearing_cpm": 7.78,
+                "predicted_margin_rate": 0.588
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #7738. Ground-truth quadrant (SURE_THING), p0=0.666, \u03c4=+0.002 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.589,
+                "pCVR P(Y|T=1)": 0.5488,
+                "\u03c4\u0302 raw x_learner": -0.1308,
+                "\u03c4\u0302 raw dr_learner": -0.0256,
+                "\u03c4\u0302 raw dragonnet": 0.0085,
+                "true \u03c4 (eval only)": 0.0018,
+                "|error| serving": 0.0066,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0085,
+                "\u03c4\u0302 calibrated": 0.0193,
+                "true \u03c4 (eval only)": 0.0018,
+                "|error| raw": 0.0066,
+                "|error| calibrated": 0.0175,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "SURE_THING",
+                "true quadrant (eval only)": "SURE_THING",
+                "rule fired": "\u03bc0 > p0_sure and \u03c4_cal < \u03c4_sure",
+                "\u03bc0": 0.589,
+                "\u03c4_cal": 0.0193,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 47.06,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.0,
+                "recommended CPM ($)": 0.0,
+                "shaded CPM ($)": 0.0,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 7.78,
+                "win probability": 0.0,
+                "engine decision": "SUPPRESS_SURE_THING",
+                "engine latency (ms)": 3.55
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": 0.0,
+                "uplift incremental margin ($)": 0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 8.95,
+                "pCVR spend ($)": 7.376,
+                "pCVR incremental conv.": 0.015,
+                "pCVR iROAS": 0.1,
+                "spend saved vs pCVR ($)": 7.376,
+                "incremental conv. \u0394 vs pCVR": -0.015
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "no spend on a non-incremental impression",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "Saved the Sure-Thing spend",
+            "spend saved vs pCVR per 1k ($)": 7.376,
+            "incremental conv. \u0394 per 1k": -0.015,
+            "sure-thing waste avoided per 1k ($)": 7.376,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "SUPPRESS_SURE_THING",
+            "checks passed": "12/12"
+          }
+        }
+      ],
+      "flow_metrics": {
+        "n_rows": 4777,
+        "classified_correctly_pct": 83.58802595771405,
+        "decision_share": {
+          "SUPPRESS_SURE_THING": 0.8359,
+          "BID": 0.1137,
+          "NO_BID": 0.0339,
+          "BLOCK_SLEEPING_DOG": 0.0165
+        },
+        "uplift_spend_per_1k": 0.6417706317121502,
+        "pcvr_spend_per_1k": 7.027804515588475,
+        "uplift_incremental_conv_per_1k": 0.0018029448478848547,
+        "pcvr_incremental_conv_per_1k": 0.016346634266096845,
+        "uplift_iROAS": 0.10376564774833803,
+        "pcvr_iROAS": 0.07391727123509746,
+        "spend_saved_pct": 90.86812061592451
+      }
+    },
+    {
+      "id": "C",
+      "title": "Sleeping Dog \u2192 HARD BLOCK",
+      "true_quadrant": "SLEEPING_DOG",
+      "description": "A fatigued, over-exposed user whose conversion probability falls when shown the ad: hard block avoids spend AND negative incrementality.",
+      "examples": [
+        {
+          "label": "C1",
+          "row_index": 20380,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 5.7,
+                "cart_abandonment_value": 0.0,
+                "prior_orders_90d": 0,
+                "ad_impressions_7d": 10,
+                "hours_since_last_ad": 0.7,
+                "market_clearing_cpm": 5.14,
+                "predicted_margin_rate": 0.563
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #20380. Ground-truth quadrant (SLEEPING_DOG), p0=0.182, \u03c4=-0.044 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.0584,
+                "pCVR P(Y|T=1)": 0.0985,
+                "\u03c4\u0302 raw x_learner": 0.0606,
+                "\u03c4\u0302 raw dr_learner": 0.0116,
+                "\u03c4\u0302 raw dragonnet": -0.0104,
+                "true \u03c4 (eval only)": -0.0441,
+                "|error| serving": 0.0337,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": -0.0104,
+                "\u03c4\u0302 calibrated": -0.0058,
+                "true \u03c4 (eval only)": -0.0441,
+                "|error| raw": 0.0337,
+                "|error| calibrated": 0.0383,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "SLEEPING_DOG",
+                "true quadrant (eval only)": "SLEEPING_DOG",
+                "rule fired": "\u03c4_cal < \u03c4_block (negative lift)",
+                "\u03bc0": 0.058,
+                "\u03c4_cal": -0.0058,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 45.06,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.0,
+                "recommended CPM ($)": 0.0,
+                "shaded CPM ($)": 0.0,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 5.14,
+                "win probability": 0.0,
+                "engine decision": "BLOCK_SLEEPING_DOG",
+                "engine latency (ms)": 4.16
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": -0.0,
+                "uplift incremental margin ($)": -0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 5.91,
+                "pCVR spend ($)": 4.873,
+                "pCVR incremental conv.": -0.3633,
+                "pCVR iROAS": -3.36,
+                "spend saved vs pCVR ($)": 4.873,
+                "incremental conv. \u0394 vs pCVR": 0.3633
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "no spend on a non-incremental impression",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "Avoided spend and negative lift",
+            "spend saved vs pCVR per 1k ($)": 4.873,
+            "incremental conv. \u0394 per 1k": 0.3633,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.3633,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "BLOCK_SLEEPING_DOG",
+            "checks passed": "12/12"
+          }
+        },
+        {
+          "label": "C2",
+          "row_index": 4132,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 2.6,
+                "cart_abandonment_value": 325.8,
+                "prior_orders_90d": 2,
+                "ad_impressions_7d": 12,
+                "hours_since_last_ad": 4.8,
+                "market_clearing_cpm": 5.77,
+                "predicted_margin_rate": 0.284
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #4132. Ground-truth quadrant (SLEEPING_DOG), p0=0.123, \u03c4=-0.069 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.1147,
+                "pCVR P(Y|T=1)": 0.313,
+                "\u03c4\u0302 raw x_learner": -0.0032,
+                "\u03c4\u0302 raw dr_learner": -0.1226,
+                "\u03c4\u0302 raw dragonnet": -0.001,
+                "true \u03c4 (eval only)": -0.0694,
+                "|error| serving": 0.0684,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": -0.001,
+                "\u03c4\u0302 calibrated": -0.0042,
+                "true \u03c4 (eval only)": -0.0694,
+                "|error| raw": 0.0684,
+                "|error| calibrated": 0.0652,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "SLEEPING_DOG",
+                "true quadrant (eval only)": "SLEEPING_DOG",
+                "rule fired": "\u03c4_cal < \u03c4_block (negative lift)",
+                "\u03bc0": 0.115,
+                "\u03c4_cal": -0.0042,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 22.74,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.0,
+                "recommended CPM ($)": 0.0,
+                "shaded CPM ($)": 0.0,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 5.77,
+                "win probability": 0.0,
+                "engine decision": "BLOCK_SLEEPING_DOG",
+                "engine latency (ms)": 3.62
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": -0.0,
+                "uplift incremental margin ($)": -0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 6.63,
+                "pCVR spend ($)": 5.468,
+                "pCVR incremental conv.": -0.572,
+                "pCVR iROAS": -2.38,
+                "spend saved vs pCVR ($)": 5.468,
+                "incremental conv. \u0394 vs pCVR": 0.572
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "no spend on a non-incremental impression",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "Avoided spend and negative lift",
+            "spend saved vs pCVR per 1k ($)": 5.468,
+            "incremental conv. \u0394 per 1k": 0.572,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.572,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "BLOCK_SLEEPING_DOG",
+            "checks passed": "12/12"
+          }
+        }
+      ],
+      "flow_metrics": {
+        "n_rows": 2414,
+        "classified_correctly_pct": 62.510356255178124,
+        "decision_share": {
+          "BLOCK_SLEEPING_DOG": 0.6251,
+          "NO_BID": 0.3099,
+          "SUPPRESS_SURE_THING": 0.034,
+          "BID": 0.0311
+        },
+        "uplift_spend_per_1k": 0.14551360168724478,
+        "pcvr_spend_per_1k": 5.055142216099996,
+        "uplift_incremental_conv_per_1k": -0.011184409219538907,
+        "pcvr_incremental_conv_per_1k": -0.36954704200254257,
+        "uplift_iROAS": -2.4859467424485358,
+        "pcvr_iROAS": -2.2297482213991735,
+        "spend_saved_pct": 97.12147363087428
+      }
+    },
+    {
+      "id": "D",
+      "title": "Lost Cause \u2192 NO_BID",
+      "true_quadrant": "LOST_CAUSE",
+      "description": "A cold visitor with ~zero baseline and zero uplift: no bid; a pCVR bidder still pays the floor/CPM for nothing.",
+      "examples": [
+        {
+          "label": "D1",
+          "row_index": 20912,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 17.0,
+                "cart_abandonment_value": 0.0,
+                "prior_orders_90d": 1,
+                "ad_impressions_7d": 1,
+                "hours_since_last_ad": 64.4,
+                "market_clearing_cpm": 5.19,
+                "predicted_margin_rate": 0.189
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #20912. Ground-truth quadrant (LOST_CAUSE), p0=0.015, \u03c4=+0.000 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.0389,
+                "pCVR P(Y|T=1)": 0.0479,
+                "\u03c4\u0302 raw x_learner": 0.0403,
+                "\u03c4\u0302 raw dr_learner": 0.0343,
+                "\u03c4\u0302 raw dragonnet": 0.0098,
+                "true \u03c4 (eval only)": 0.0,
+                "|error| serving": 0.0098,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0098,
+                "\u03c4\u0302 calibrated": 0.0193,
+                "true \u03c4 (eval only)": 0.0,
+                "|error| raw": 0.0098,
+                "|error| calibrated": 0.0193,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "LOST_CAUSE",
+                "true quadrant (eval only)": "LOST_CAUSE",
+                "rule fired": "\u03bc0 \u2264 p0_sure and 0 \u2264 \u03c4_cal < \u03c4_min",
+                "\u03bc0": 0.039,
+                "\u03c4_cal": 0.0193,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 15.15,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.0,
+                "recommended CPM ($)": 0.0,
+                "shaded CPM ($)": 0.0,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 5.19,
+                "win probability": 0.0,
+                "engine decision": "NO_BID",
+                "engine latency (ms)": 3.92
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": 0.0,
+                "uplift incremental margin ($)": 0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 5.97,
+                "pCVR spend ($)": 4.922,
+                "pCVR incremental conv.": 0.0,
+                "pCVR iROAS": 0.0,
+                "spend saved vs pCVR ($)": 4.922,
+                "incremental conv. \u0394 vs pCVR": 0.0
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "no spend on a non-incremental impression",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "No bid on zero-effect traffic",
+            "spend saved vs pCVR per 1k ($)": 4.922,
+            "incremental conv. \u0394 per 1k": 0.0,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "NO_BID",
+            "checks passed": "12/12"
+          }
+        },
+        {
+          "label": "D2",
+          "row_index": 14843,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 35.5,
+                "cart_abandonment_value": 0.0,
+                "prior_orders_90d": 0,
+                "ad_impressions_7d": 4,
+                "hours_since_last_ad": 74.9,
+                "market_clearing_cpm": 7.61,
+                "predicted_margin_rate": 0.293
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #14843. Ground-truth quadrant (LOST_CAUSE), p0=0.014, \u03c4=+0.000 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.0567,
+                "pCVR P(Y|T=1)": 0.089,
+                "\u03c4\u0302 raw x_learner": 0.0694,
+                "\u03c4\u0302 raw dr_learner": 0.0638,
+                "\u03c4\u0302 raw dragonnet": 0.0252,
+                "true \u03c4 (eval only)": 0.0,
+                "|error| serving": 0.0252,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0252,
+                "\u03c4\u0302 calibrated": 0.031,
+                "true \u03c4 (eval only)": 0.0,
+                "|error| raw": 0.0252,
+                "|error| calibrated": 0.031,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "LOST_CAUSE",
+                "true quadrant (eval only)": "LOST_CAUSE",
+                "rule fired": "\u03bc0 \u2264 p0_sure and 0 \u2264 \u03c4_cal < \u03c4_min",
+                "\u03bc0": 0.057,
+                "\u03c4_cal": 0.031,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 23.42,
+                "expected incremental value \u03c4\u00b7V ($/user)": 0.0,
+                "recommended CPM ($)": 0.0,
+                "shaded CPM ($)": 0.0,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 7.61,
+                "win probability": 0.0,
+                "engine decision": "NO_BID",
+                "engine latency (ms)": 3.73
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": 0.0,
+                "uplift incremental margin ($)": 0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 8.75,
+                "pCVR spend ($)": 7.215,
+                "pCVR incremental conv.": 0.0,
+                "pCVR iROAS": 0.0,
+                "spend saved vs pCVR ($)": 7.215,
+                "incremental conv. \u0394 vs pCVR": 0.0
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "no spend on a non-incremental impression",
+                  "ok": true
+                }
+              ],
+              "note": "Expected values over the first-price auction with a noisy clearing price (\u03c3=0.15)."
+            }
+          ],
+          "overall": {
+            "verdict": "No bid on zero-effect traffic",
+            "spend saved vs pCVR per 1k ($)": 7.215,
+            "incremental conv. \u0394 per 1k": 0.0,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 0.0,
+            "decision": "NO_BID",
+            "checks passed": "12/12"
+          }
+        }
+      ],
+      "flow_metrics": {
+        "n_rows": 8417,
+        "classified_correctly_pct": 80.26612807413568,
+        "decision_share": {
+          "NO_BID": 0.8027,
+          "BLOCK_SLEEPING_DOG": 0.0936,
+          "BID": 0.0899,
+          "SUPPRESS_SURE_THING": 0.0138
+        },
+        "uplift_spend_per_1k": 0.4551341702330691,
+        "pcvr_spend_per_1k": 3.7548429534427057,
+        "uplift_incremental_conv_per_1k": 0.0,
+        "pcvr_incremental_conv_per_1k": 0.0,
+        "uplift_iROAS": 0.0,
+        "pcvr_iROAS": 0.0,
+        "spend_saved_pct": 87.87874284287257
+      }
+    },
+    {
+      "id": "E",
+      "title": "Ghost-ad holdout (\u03b5-greedy)",
+      "true_quadrant": "PERSUADABLE",
+      "description": "A would-be BID on a Persuadable is randomly withheld (\u03b5) to keep an unbiased control stream that feeds re-calibration; the forgone value is the price of measurement.",
+      "examples": [
+        {
+          "label": "E1",
+          "row_index": 6688,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 0,
+                "days_since_last_visit": 3.0,
+                "cart_abandonment_value": 150.4,
+                "prior_orders_90d": 2,
+                "ad_impressions_7d": 3,
+                "hours_since_last_ad": 41.5,
+                "market_clearing_cpm": 6.21,
+                "predicted_margin_rate": 0.473
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #6688. Ground-truth quadrant (PERSUADABLE), p0=0.075, \u03c4=+0.069 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.1912,
+                "pCVR P(Y|T=1)": 0.362,
+                "\u03c4\u0302 raw x_learner": 0.1092,
+                "\u03c4\u0302 raw dr_learner": 0.0651,
+                "\u03c4\u0302 raw dragonnet": 0.1177,
+                "true \u03c4 (eval only)": 0.0689,
+                "|error| serving": 0.0487,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.1177,
+                "\u03c4\u0302 calibrated": 0.0787,
+                "true \u03c4 (eval only)": 0.0689,
+                "|error| raw": 0.0487,
+                "|error| calibrated": 0.0098,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "PERSUADABLE",
+                "true quadrant (eval only)": "PERSUADABLE",
+                "rule fired": "\u03c4_cal \u2265 \u03c4_min and \u03bc0 \u2264 p0_sure",
+                "\u03bc0": 0.191,
+                "\u03c4_cal": 0.0787,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 37.86,
+                "expected incremental value \u03c4\u00b7V ($/user)": 2.98,
+                "recommended CPM ($)": 25.0,
+                "shaded CPM ($)": 0.0,
+                "shaded CPM if not held out ($)": 7.14,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 6.21,
+                "win probability": 0.824,
+                "engine decision": "GHOST_HOLDOUT",
+                "engine latency (ms)": 3.95
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": 0.0,
+                "uplift incremental margin ($)": 0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 7.14,
+                "pCVR spend ($)": 5.885,
+                "pCVR incremental conv.": 0.5683,
+                "pCVR iROAS": 3.66,
+                "spend saved vs pCVR ($)": 5.885,
+                "incremental conv. \u0394 vs pCVR": -0.5683
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "spend only where \u03c4>0",
+                  "ok": true
+                }
+              ],
+              "note": "Held out for measurement: the BID's value is forgone (21.51 $ margin, 0.5683 inc. conv. per 1k) in exchange for an unbiased control stream."
+            }
+          ],
+          "overall": {
+            "verdict": "Held out for unbiased measurement",
+            "spend saved vs pCVR per 1k ($)": 5.885,
+            "incremental conv. \u0394 per 1k": -0.5683,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 21.515,
+            "decision": "GHOST_HOLDOUT",
+            "checks passed": "12/12"
+          }
+        },
+        {
+          "label": "E2",
+          "row_index": 21728,
+          "stages": [
+            {
+              "id": 1,
+              "title": "Ingest & features",
+              "metrics": {
+                "treatment (T)": 1,
+                "converted (Y)": 1,
+                "days_since_last_visit": 11.2,
+                "cart_abandonment_value": 0.0,
+                "prior_orders_90d": 1,
+                "ad_impressions_7d": 1,
+                "hours_since_last_ad": 51.2,
+                "market_clearing_cpm": 3.56,
+                "predicted_margin_rate": 0.446
+              },
+              "checks": [
+                {
+                  "name": "all 15 model features present & finite",
+                  "ok": true
+                },
+                {
+                  "name": "fatigue flag consistent (ad_impressions_7d>6 only for Sleeping Dogs)",
+                  "ok": true
+                }
+              ],
+              "note": "Test-set row #21728. Ground-truth quadrant (PERSUADABLE), p0=0.158, \u03c4=+0.109 are used for evaluation only, never as model inputs."
+            },
+            {
+              "id": 2,
+              "title": "Causal scoring (GPU models)",
+              "metrics": {
+                "\u03bc0 organic P(Y|T=0)": 0.0784,
+                "pCVR P(Y|T=1)": 0.1958,
+                "\u03c4\u0302 raw x_learner": 0.1092,
+                "\u03c4\u0302 raw dr_learner": 0.1111,
+                "\u03c4\u0302 raw dragonnet": 0.0905,
+                "true \u03c4 (eval only)": 0.1095,
+                "|error| serving": 0.0189,
+                "serving model": "dragonnet"
+              },
+              "checks": [
+                {
+                  "name": "organic \u03bc0 within 0.25 of true p0",
+                  "ok": true
+                },
+                {
+                  "name": "serving \u03c4\u0302 sign matches truth (or |\u03c4|<0.01)",
+                  "ok": true
+                }
+              ],
+              "note": "X-Learner, DR-Learner and DragonNet all score the same user; the best validation-Qini model serves."
+            },
+            {
+              "id": 3,
+              "title": "Calibration (isotonic + CACE)",
+              "metrics": {
+                "\u03c4\u0302 raw": 0.0905,
+                "\u03c4\u0302 calibrated": 0.0787,
+                "true \u03c4 (eval only)": 0.1095,
+                "|error| raw": 0.0189,
+                "|error| calibrated": 0.0307,
+                "assumed win-rate (CACE)": 1.0
+              },
+              "checks": [
+                {
+                  "name": "|\u03c4_cal \u2212 \u03c4_true| < 0.08",
+                  "ok": true
+                }
+              ],
+              "note": "Isotonic regression maps raw CATE to the observed holdout uplift; the CACE divisor converts ITT to per-exposure effect."
+            },
+            {
+              "id": 4,
+              "title": "Quadrant decision",
+              "metrics": {
+                "predicted quadrant": "PERSUADABLE",
+                "true quadrant (eval only)": "PERSUADABLE",
+                "rule fired": "\u03c4_cal \u2265 \u03c4_min and \u03bc0 \u2264 p0_sure",
+                "\u03bc0": 0.078,
+                "\u03c4_cal": 0.0787,
+                "thresholds": "p0_sure=0.25, \u03c4_min=0.04, \u03c4_sure=0.05, \u03c4_block=-0.003"
+              },
+              "checks": [
+                {
+                  "name": "predicted quadrant == true quadrant",
+                  "ok": true
+                }
+              ],
+              "note": "Rule-based decision on calibrated \u03c4 and organic \u03bc0."
+            },
+            {
+              "id": 5,
+              "title": "Bid valuation & shading (real engine)",
+              "metrics": {
+                "V = margin \u00d7 AOV ($)": 35.68,
+                "expected incremental value \u03c4\u00b7V ($/user)": 2.809,
+                "recommended CPM ($)": 25.0,
+                "shaded CPM ($)": 0.0,
+                "shaded CPM if not held out ($)": 4.09,
+                "pacing \u03bb": 1.0,
+                "predicted clearing CPM ($)": 3.56,
+                "win probability": 0.824,
+                "engine decision": "GHOST_HOLDOUT",
+                "engine latency (ms)": 3.47
+              },
+              "checks": [
+                {
+                  "name": "engine decision agrees with vectorised policy",
+                  "ok": true
+                },
+                {
+                  "name": "shaded \u2264 recommended CPM",
+                  "ok": true
+                },
+                {
+                  "name": "bid within [min_cpm, max_cpm] or zero",
+                  "ok": true
+                },
+                {
+                  "name": "latency < 10 ms",
+                  "ok": true
+                }
+              ],
+              "note": "First-price shading: min(value\u00b7(1\u2212\u03b1), 1.15\u00b7clearing); suppressed/blocked/no-bid quadrants return 0."
+            },
+            {
+              "id": 6,
+              "title": "Auction outcome & incrementality (per 1,000 such impressions)",
+              "metrics": {
+                "uplift bidder spend ($)": 0.0,
+                "uplift incremental conv.": 0.0,
+                "uplift incremental margin ($)": 0.0,
+                "uplift iROAS": null,
+                "pCVR bid CPM ($)": 4.09,
+                "pCVR spend ($)": 3.37,
+                "pCVR incremental conv.": 0.9022,
+                "pCVR iROAS": 9.55,
+                "spend saved vs pCVR ($)": 3.37,
+                "incremental conv. \u0394 vs pCVR": -0.9022
+              },
+              "checks": [
+                {
+                  "name": "uplift bidder is not worse on spend-efficiency (spend saved \u2265 0 or incrementality gained)",
+                  "ok": true
+                },
+                {
+                  "name": "spend only where \u03c4>0",
+                  "ok": true
+                }
+              ],
+              "note": "Held out for measurement: the BID's value is forgone (32.19 $ margin, 0.9022 inc. conv. per 1k) in exchange for an unbiased control stream."
+            }
+          ],
+          "overall": {
+            "verdict": "Held out for unbiased measurement",
+            "spend saved vs pCVR per 1k ($)": 3.37,
+            "incremental conv. \u0394 per 1k": -0.9022,
+            "sure-thing waste avoided per 1k ($)": 0.0,
+            "negative-lift harm avoided per 1k (conv.)": 0.0,
+            "forgone incremental margin per 1k ($)": 32.192,
+            "decision": "GHOST_HOLDOUT",
+            "checks passed": "12/12"
+          }
+        }
+      ],
+      "flow_metrics": {
+        "n_rows": 8396,
+        "classified_correctly_pct": 86.60076226774655,
+        "decision_share": {
+          "BID": 0.866,
+          "NO_BID": 0.0927,
+          "SUPPRESS_SURE_THING": 0.023,
+          "BLOCK_SLEEPING_DOG": 0.0183
+        },
+        "uplift_spend_per_1k": 4.318900473837132,
+        "pcvr_spend_per_1k": 5.05973684658566,
+        "uplift_incremental_conv_per_1k": 0.6300423923114248,
+        "pcvr_incremental_conv_per_1k": 0.7330158309726266,
+        "uplift_iROAS": 4.493441075794956,
+        "pcvr_iROAS": 4.432844808347462,
+        "spend_saved_pct": 14.641796504663052,
+        "epsilon": 0.05,
+        "expected_holdout_share_of_persuadables_pct": 5.0,
+        "forgone_incremental_conv_per_1k_at_eps": 0.03150211961557124,
+        "persuadable_bid_share_pct": 86.60076226774655
+      }
+    }
+  ],
+  "overall": {
+    "serving_model": "dragonnet",
+    "n_test_rows": 24004,
+    "quadrant_accuracy_pct": 81.35727378770204,
+    "iROAS_lift_pct": 167.29692933612785,
+    "sure_thing_spend_saved_usd": 2534.885669486521,
+    "incremental_conversion_lift_pct": -0.012948931560097243,
+    "budget": 10000.0,
+    "policies": [
+      {
+        "policy": "Standard pCVR Bidder",
+        "total_spend": 10000.0,
+        "incremental_conversions": 445.54961711580506,
+        "iROAS": 1.3647957990462618,
+        "pct_budget_wasted_on_sure_things": 28.008962381096055
+      },
+      {
+        "policy": "Raw Uplift Bidder",
+        "total_spend": 7386.71152571944,
+        "incremental_conversions": 479.31641200039303,
+        "iROAS": 1.987135420579862,
+        "pct_budget_wasted_on_sure_things": 18.3108088523798
+      },
+      {
+        "policy": "Quadrant-Aware Calibrated Uplift Bidder",
+        "total_spend": 3729.0099150642227,
+        "incremental_conversions": 445.49192320081846,
+        "iROAS": 3.648057262559128,
+        "pct_budget_wasted_on_sure_things": 7.133544149305478
+      }
+    ],
+    "models": {
+      "x_learner": {
+        "qini_coefficient": 0.007717769359742899,
+        "auuc": 0.020600359894237724,
+        "uplift_at_10": 0.10584662554682178,
+        "ece_raw": 0.033186877997067384,
+        "ece_calibrated": 0.012159317038254699
+      },
+      "dr_learner": {
+        "qini_coefficient": 0.006574235476344149,
+        "auuc": 0.019456826010838976,
+        "uplift_at_10": 0.07381501891887648,
+        "ece_raw": 0.024399270655881534,
+        "ece_calibrated": 0.013736521192954406
+      },
+      "dragonnet": {
+        "qini_coefficient": 0.006259506140607117,
+        "auuc": 0.01914209667510194,
+        "uplift_at_10": 0.08792625606625668,
+        "ece_raw": 0.022603147702431083,
+        "ece_calibrated": 0.01814703953049409
+      }
+    },
+    "latency": {
+      "p50_ms": 3.5629500343929976,
+      "p95_ms": 4.623694976908154,
+      "max_ms": 5.203599983360618,
+      "n": 200,
+      "contract_ms": 10.0
+    },
+    "checks_passed": 120,
+    "checks_total": 120,
+    "examples": 10
+  },
+  "stage_names": [
+    "Ingest & features",
+    "Causal scoring",
+    "Calibration",
+    "Quadrant decision",
+    "Bid valuation & shading",
+    "Auction outcome & incrementality"
+  ]
+}

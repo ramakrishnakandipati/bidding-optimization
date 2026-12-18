@@ -70,6 +70,14 @@ def run(cfg=None, splits=None, models_dir=None, metrics_dir=None, plots_dir=None
         log.info(f"{p['policy']}: spend=${p['total_spend']:.0f} incConv={p['incremental_conversions']:.1f} "
                  f"iROAS={p['iROAS']:.2f} sureWaste={p['pct_budget_wasted_on_sure_things']:.1f}%")
 
+    # end-to-end flow traces (real serving engine + test-set rows)
+    from ..bidding.uplift_bidder import UpliftBiddingEngine
+    from .flows import build_flows
+    fl = build_flows(cfg, te, taus, tau_cal, pcvr, mu0, UpliftBiddingEngine(cfg, d), comp, rep)
+    (md / "flow_report.json").write_text(json.dumps(fl, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
+    log.info(f"Flow report: {fl['overall']['examples']} examples, checks {fl['overall']['checks_passed']}/{fl['overall']['checks_total']}, "
+             f"latency p50={fl['overall']['latency']['p50_ms']:.1f}ms")
+
     plots.training_curves(models["dragonnet"].history, pd_ / "dragonnet_training_curves.png")
     plots.qini_plot(taus, te, pd_ / "qini_uplift_curves.png")
     plots.decile_bar(dt, pd_ / "decile_calibration_bar.png", plots.LABEL[best])

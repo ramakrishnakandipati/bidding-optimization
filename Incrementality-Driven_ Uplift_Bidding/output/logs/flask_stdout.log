@@ -4,29 +4,34 @@ Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+
 WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
  * Running on http://127.0.0.1:5055
 Press CTRL+C to quit
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /health HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /health HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /apidocs/ HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:25] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:26] "GET /apispec_1.json HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:30] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:45] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:46] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:48] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:49] "POST /api/v1/bid HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 20:29:53] "POST /api/v1/bid HTTP/1.1" 200 -
-[20:29:54] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\common\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+127.0.0.1 - - [17/Dec/2026 20:42:31] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:31] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:31] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:31] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:31] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:31] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:31] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:32] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:32] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:32] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:32] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:32] "GET /apispec_1.json HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:39] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:55] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:57] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:42:58] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:00] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:04] "POST /api/v1/bid HTTP/1.1" 200 -
+[20:43:05] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\common\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
 Potential solutions:
 - Use a data structure that matches the device ordinal in the booster.
 - Set the device for booster before call to inplace_predict.
 
 This warning will only be shown once.
 
-127.0.0.1 - - [17/Dec/2026 20:29:54] "POST /api/v1/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:05] "POST /api/v1/simulate HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:15] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:18] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:21] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:24] "POST /api/v1/bid HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 20:43:26] "GET /api/v1/flows HTTP/1.1" 200 -

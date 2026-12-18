@@ -93,9 +93,31 @@ curl -s -X POST localhost:5055/api/v1/simulate -H 'Content-Type: application/jso
   -d '{"budget":10000,"sure_thing_threshold":0.25}'
 
 curl -s localhost:5055/api/v1/metrics?name=model_comparison
+curl -s 'localhost:5055/api/v1/flows?flow=B'       # end-to-end flow report (A-E)
 ```
 
 Decisions: `BID`, `SUPPRESS_SURE_THING`, `NO_BID` (lost cause), `BLOCK_SLEEPING_DOG`, `GHOST_HOLDOUT`.
+
+## End-to-end flows (Streamlit tab 6, `output/metrics/flow_report.json`, `GET /api/v1/flows`)
+
+Five flows, **two real test-set users each**, traced through six stages. Each stage reports its own metrics and pass/fail checks; each example ends with overall metrics, each flow ends with metrics over **all** test users of that quadrant, and a final block gives overall system metrics.
+
+```mermaid
+flowchart LR
+  S1[1 Ingest & features] --> S2[2 Causal scoring<br/>X · DR · DragonNet] --> S3[3 Calibration<br/>isotonic + CACE] --> S4[4 Quadrant decision] --> S5[5 Bid valuation & shading<br/>real engine] --> S6[6 Auction outcome &<br/>incrementality vs pCVR]
+```
+
+| Flow | Scenario | Decision | Classified correctly | Spend / 1k imps (uplift vs pCVR) | Incr. conv / 1k (uplift vs pCVR) |
+|---|---|---|---|---|---|
+| A | Persuadable | BID | 87% | $4.32 vs $5.06 | +0.630 vs +0.733 |
+| B | Sure Thing | SUPPRESS_SURE_THING | 84% | $0.64 vs $7.03 | +0.002 vs +0.016 |
+| C | Sleeping Dog | BLOCK_SLEEPING_DOG | 63% | $0.15 vs $5.06 | −0.011 vs **−0.370** |
+| D | Lost Cause | NO_BID | 80% | $0.46 vs $3.75 | 0.000 vs 0.000 |
+| E | Ghost-ad holdout (ε=5%) | GHOST_HOLDOUT | 87% | forgone value of withheld BIDs | measurement stream |
+
+Per-stage metrics: (1) raw features and treatment/outcome, (2) μ̂₀, pCVR, τ̂ from all three models vs true τ, (3) raw vs calibrated τ̂ error, (4) predicted vs true quadrant and the rule that fired, (5) V, eIV, recommended vs shaded CPM, win probability, real-engine decision and latency, (6) per-1,000-impression spend, incremental conversions/margin and iROAS vs the standard pCVR bidder (spend saved, Sure-Thing waste avoided, negative-lift harm avoided). Overall: iROAS lift 167%, $2,535 Sure-Thing spend saved, quadrant accuracy 81%, engine latency p50 ≈ 2–4 ms, 120/120 stage checks passed.
+
+Note: the 10 examples are chosen by rule among correctly classified users, so their checks pass by construction; the flow-level and overall numbers (which include the misclassified users) are the honest evidence. Sleeping Dog detection is the weakest (63%).
 
 ## Output artifacts
 
@@ -105,9 +127,9 @@ Decisions: `BID`, `SUPPRESS_SURE_THING`, `NO_BID` (lost cause), `BLOCK_SLEEPING_
 | `output/trained_models` | `x_learner_cuda.joblib`, `dr_learner_cuda.joblib` (+ XGBoost JSON boosters), `dragonnet_cuda.pt`, `calibrator*.joblib`, `baseline_organic_pcvr.joblib`, `model_registry.json` |
 | `output/feature_visualizations` | quadrant scatter, distributions, SMD love plot, correlation heatmap |
 | `output/plots` | training curves, Qini, decile calibration, policy comparison, feature importance |
-| `output/metrics` | `model_comparison.json`, `decile_calibration_table.csv`, `policy_simulation_report.json` |
+| `output/metrics` | `model_comparison.json`, `decile_calibration_table.csv`, `policy_simulation_report.json`, `flow_report.json` |
 | `output/logs` | `pipeline.log`, `training_history.jsonl`, `api_requests.jsonl` |
-| `output/screenshots` | Playwright captures of Swagger and the 5 UI tabs |
+| `output/screenshots` | Playwright captures of Swagger, the 5 UI tabs and the 5 end-to-end flows |
 
 ## Results (default config, seed 42, 120k rows)
 
@@ -152,3 +174,11 @@ Caveats: data is synthetic, so absolute numbers say nothing about a real account
 ![Qini tab](output/screenshots/04_tab3_qini_eval.png)
 ![Live bidder](output/screenshots/05_tab4_live_bidder.png)
 ![Policy simulator](output/screenshots/06_tab5_policy_sim.png)
+
+End-to-end flow tab (one screenshot per flow):
+
+![Flow A](output/screenshots/07_tab6_flow_A_persuadable_bid.png)
+![Flow B](output/screenshots/07_tab6_flow_B_sure_thing_suppress.png)
+![Flow C](output/screenshots/07_tab6_flow_C_sleeping_dog_block.png)
+![Flow D](output/screenshots/07_tab6_flow_D_lost_cause_no_bid.png)
+![Flow E](output/screenshots/07_tab6_flow_E_ghost_holdout.png)

@@ -274,3 +274,158 @@
 2026-12-17 20:29:58,121 | INFO    | pipeline | output/screenshots: 6 files
 2026-12-17 20:29:58,122 | INFO    | pipeline | output/logs: 5 files
 2026-12-17 20:29:58,122 | INFO    | pipeline | Pipeline complete: {'data': 0.5, 'feature_viz': 3.3, 'train': 13.1, 'evaluate': 1.0, 'verify': 39.9}
+2026-12-17 20:38:37,037 | INFO    | pipeline | Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+cu132
+2026-12-17 20:38:37,037 | INFO    | pipeline | Stages: ['evaluate']
+2026-12-17 20:38:37,037 | INFO    | pipeline | ===== STAGE evaluate =====
+2026-12-17 20:38:41,847 | INFO    | eval | x_learner: qini=0.00772 auuc=0.02060 U@10=0.1058 ECE=0.0332->0.0122
+2026-12-17 20:38:41,847 | INFO    | eval | dr_learner: qini=0.00657 auuc=0.01946 U@10=0.0738 ECE=0.0244->0.0137
+2026-12-17 20:38:41,847 | INFO    | eval | dragonnet: qini=0.00626 auuc=0.01914 U@10=0.0879 ECE=0.0226->0.0181
+2026-12-17 20:38:41,888 | INFO    | eval | Standard pCVR Bidder: spend=$10000 incConv=445.5 iROAS=1.36 sureWaste=28.0%
+2026-12-17 20:38:41,888 | INFO    | eval | Raw Uplift Bidder: spend=$7387 incConv=479.3 iROAS=1.99 sureWaste=18.3%
+2026-12-17 20:38:41,888 | INFO    | eval | Quadrant-Aware Calibrated Uplift Bidder: spend=$3729 incConv=445.5 iROAS=3.65 sureWaste=7.1%
+2026-12-17 20:38:42,834 | INFO    | eval | Flow report: 10 examples, checks 120/120, latency p50=3.9ms
+2026-12-17 20:38:44,352 | INFO    | eval | Plots written to D:\Ramakrishna_D\Python\GitProjects\bidding-optimization\Incrementality-Driven_ Uplift_Bidding\output\plots
+2026-12-17 20:38:44,369 | INFO    | pipeline | Stage evaluate done in 7.3s
+2026-12-17 20:38:44,371 | INFO    | pipeline | output/data: 4 files
+2026-12-17 20:38:44,371 | INFO    | pipeline | output/trained_models: 10 files
+2026-12-17 20:38:44,371 | INFO    | pipeline | output/feature_visualizations: 4 files
+2026-12-17 20:38:44,371 | INFO    | pipeline | output/plots: 5 files
+2026-12-17 20:38:44,371 | INFO    | pipeline | output/metrics: 4 files
+2026-12-17 20:38:44,372 | INFO    | pipeline | output/screenshots: 6 files
+2026-12-17 20:38:44,372 | INFO    | pipeline | output/logs: 5 files
+2026-12-17 20:38:44,372 | INFO    | pipeline | Pipeline complete: {'evaluate': 7.3}
+2026-12-17 20:39:15,675 | INFO    | pipeline | Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+cu132
+2026-12-17 20:39:15,675 | INFO    | pipeline | Stages: ['evaluate']
+2026-12-17 20:39:15,675 | INFO    | pipeline | ===== STAGE evaluate =====
+2026-12-17 20:39:18,452 | INFO    | eval | x_learner: qini=0.00772 auuc=0.02060 U@10=0.1058 ECE=0.0332->0.0122
+2026-12-17 20:39:18,453 | INFO    | eval | dr_learner: qini=0.00657 auuc=0.01946 U@10=0.0738 ECE=0.0244->0.0137
+2026-12-17 20:39:18,453 | INFO    | eval | dragonnet: qini=0.00626 auuc=0.01914 U@10=0.0879 ECE=0.0226->0.0181
+2026-12-17 20:39:18,476 | INFO    | eval | Standard pCVR Bidder: spend=$10000 incConv=445.5 iROAS=1.36 sureWaste=28.0%
+2026-12-17 20:39:18,476 | INFO    | eval | Raw Uplift Bidder: spend=$7387 incConv=479.3 iROAS=1.99 sureWaste=18.3%
+2026-12-17 20:39:18,476 | INFO    | eval | Quadrant-Aware Calibrated Uplift Bidder: spend=$3729 incConv=445.5 iROAS=3.65 sureWaste=7.1%
+2026-12-17 20:39:19,027 | INFO    | eval | Flow report: 10 examples, checks 120/120, latency p50=2.1ms
+2026-12-17 20:39:19,810 | INFO    | eval | Plots written to D:\Ramakrishna_D\Python\GitProjects\bidding-optimization\Incrementality-Driven_ Uplift_Bidding\output\plots
+2026-12-17 20:39:19,820 | INFO    | pipeline | Stage evaluate done in 4.1s
+2026-12-17 20:39:19,820 | INFO    | pipeline | output/data: 4 files
+2026-12-17 20:39:19,820 | INFO    | pipeline | output/trained_models: 10 files
+2026-12-17 20:39:19,820 | INFO    | pipeline | output/feature_visualizations: 4 files
+2026-12-17 20:39:19,820 | INFO    | pipeline | output/plots: 5 files
+2026-12-17 20:39:19,821 | INFO    | pipeline | output/metrics: 4 files
+2026-12-17 20:39:19,821 | INFO    | pipeline | output/screenshots: 6 files
+2026-12-17 20:39:19,821 | INFO    | pipeline | output/logs: 5 files
+2026-12-17 20:39:19,821 | INFO    | pipeline | Pipeline complete: {'evaluate': 4.1}
+2026-12-17 20:39:30,272 | INFO    | verify | API http://127.0.0.1:5055 | UI http://127.0.0.1:8512
+2026-12-17 20:39:30,290 | INFO    | verify | /health OK: serving=dragonnet gpu={'allocated_gb': 0.0, 'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.29}
+2026-12-17 20:39:30,301 | INFO    | verify | /api/v1/bid High-Intent Cart Abandoner (Sure Thing) -> SUPPRESS_SURE_THING (6.6 ms)
+2026-12-17 20:39:30,311 | INFO    | verify | /api/v1/bid Lapsed Window Shopper (Persuadable) -> BID (6.1 ms)
+2026-12-17 20:39:30,342 | INFO    | verify | /api/v1/bid Over-Exposed Fatigued User (Sleeping Dog) -> BLOCK_SLEEPING_DOG (6.2 ms)
+2026-12-17 20:39:30,351 | INFO    | verify | /api/v1/bid Cold Low-Intent Visitor (Lost Cause) -> NO_BID (5.9 ms)
+2026-12-17 20:39:35,917 | INFO    | verify | screenshot 01_swagger_api_docs.png
+2026-12-17 20:40:36,780 | ERROR   | verify | E2E verification FAILED: TimeoutError('Page.wait_for_selector: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator("[role=\\"tab\\"]") to be visible\n')
+2026-12-17 20:41:06,984 | INFO    | verify | API http://127.0.0.1:5055 | UI http://127.0.0.1:8512
+2026-12-17 20:41:06,988 | INFO    | verify | /health OK: serving=dragonnet gpu={'allocated_gb': 0.0, 'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.29}
+2026-12-17 20:41:06,995 | INFO    | verify | /api/v1/bid High-Intent Cart Abandoner (Sure Thing) -> SUPPRESS_SURE_THING (4.5 ms)
+2026-12-17 20:41:07,022 | INFO    | verify | /api/v1/bid Lapsed Window Shopper (Persuadable) -> BID (7.1 ms)
+2026-12-17 20:41:07,033 | INFO    | verify | /api/v1/bid Over-Exposed Fatigued User (Sleeping Dog) -> BLOCK_SLEEPING_DOG (6.5 ms)
+2026-12-17 20:41:07,068 | INFO    | verify | /api/v1/bid Cold Low-Intent Visitor (Lost Cause) -> NO_BID (6.4 ms)
+2026-12-17 20:41:10,056 | INFO    | verify | screenshot 01_swagger_api_docs.png
+2026-12-17 20:41:20,582 | INFO    | verify | screenshot 02_tab1_overview.png (108 KB)
+2026-12-17 20:41:24,596 | INFO    | verify | screenshot 03_tab2_feature_viz.png (433 KB)
+2026-12-17 20:41:28,484 | INFO    | verify | screenshot 04_tab3_qini_eval.png (285 KB)
+2026-12-17 20:41:31,973 | INFO    | verify | UI preset -> SUPPRESS_SURE_THING rendered
+2026-12-17 20:41:33,529 | INFO    | verify | UI preset -> BLOCK_SLEEPING_DOG rendered
+2026-12-17 20:41:35,097 | INFO    | verify | UI preset -> NO_BID rendered
+2026-12-17 20:41:36,647 | INFO    | verify | UI preset -> BID rendered
+2026-12-17 20:41:37,588 | INFO    | verify | screenshot 05_tab4_live_bidder.png (254 KB)
+2026-12-17 20:41:45,221 | INFO    | verify | screenshot 06_tab5_policy_sim.png (101 KB)
+2026-12-17 20:42:17,676 | ERROR   | verify | E2E verification FAILED: TimeoutError('Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator("label").filter(has_text="A · ").first\n')
+2026-12-17 20:42:31,152 | INFO    | verify | API http://127.0.0.1:5055 | UI http://127.0.0.1:8512
+2026-12-17 20:42:31,157 | INFO    | verify | /health OK: serving=dragonnet gpu={'allocated_gb': 0.0, 'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.29}
+2026-12-17 20:42:31,167 | INFO    | verify | /api/v1/bid High-Intent Cart Abandoner (Sure Thing) -> SUPPRESS_SURE_THING (7.2 ms)
+2026-12-17 20:42:31,178 | INFO    | verify | /api/v1/bid Lapsed Window Shopper (Persuadable) -> BID (6.4 ms)
+2026-12-17 20:42:31,200 | INFO    | verify | /api/v1/bid Over-Exposed Fatigued User (Sleeping Dog) -> BLOCK_SLEEPING_DOG (7.1 ms)
+2026-12-17 20:42:31,232 | INFO    | verify | /api/v1/bid Cold Low-Intent Visitor (Lost Cause) -> NO_BID (7.1 ms)
+2026-12-17 20:42:34,274 | INFO    | verify | screenshot 01_swagger_api_docs.png
+2026-12-17 20:42:44,610 | INFO    | verify | screenshot 02_tab1_overview.png (108 KB)
+2026-12-17 20:42:48,495 | INFO    | verify | screenshot 03_tab2_feature_viz.png (433 KB)
+2026-12-17 20:42:52,431 | INFO    | verify | screenshot 04_tab3_qini_eval.png (285 KB)
+2026-12-17 20:42:55,932 | INFO    | verify | UI preset -> SUPPRESS_SURE_THING rendered
+2026-12-17 20:42:57,488 | INFO    | verify | UI preset -> BLOCK_SLEEPING_DOG rendered
+2026-12-17 20:42:59,058 | INFO    | verify | UI preset -> NO_BID rendered
+2026-12-17 20:43:00,618 | INFO    | verify | UI preset -> BID rendered
+2026-12-17 20:43:01,563 | INFO    | verify | screenshot 05_tab4_live_bidder.png (255 KB)
+2026-12-17 20:43:09,191 | INFO    | verify | screenshot 06_tab5_policy_sim.png (101 KB)
+2026-12-17 20:43:14,594 | INFO    | verify | screenshot 07_tab6_flow_A_persuadable_bid.png (596 KB)
+2026-12-17 20:43:17,562 | INFO    | verify | screenshot 07_tab6_flow_B_sure_thing_suppress.png (604 KB)
+2026-12-17 20:43:20,506 | INFO    | verify | screenshot 07_tab6_flow_C_sleeping_dog_block.png (614 KB)
+2026-12-17 20:43:23,481 | INFO    | verify | screenshot 07_tab6_flow_D_lost_cause_no_bid.png (591 KB)
+2026-12-17 20:43:26,457 | INFO    | verify | screenshot 07_tab6_flow_E_ghost_holdout.png (622 KB)
+2026-12-17 20:43:26,532 | INFO    | verify | /api/v1/flows OK: 10 examples, checks 120/120
+2026-12-17 20:43:26,532 | INFO    | verify | E2E verification PASSED
+2026-12-17 20:43:56,447 | INFO    | train | Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+cu132
+2026-12-17 20:43:56,448 | INFO    | train | Train (11996, 20) Val (3996, 20) features=15
+2026-12-17 20:43:56,844 | INFO    | train | Baseline pCVR/organic models trained in 0.4s
+2026-12-17 20:43:57,869 | INFO    | train | x_learner trained in 1.0s val_qini=0.00386 VRAM={'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.34, 'allocated_gb': 0.0}
+2026-12-17 20:43:59,969 | INFO    | train | dr_learner trained in 2.1s val_qini=0.00254 VRAM={'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.34, 'allocated_gb': 0.0}
+2026-12-17 20:44:00,038 | INFO    | train | DragonNet ep 01 train=1.4770 val=1.2664
+2026-12-17 20:44:00,202 | INFO    | train | DragonNet ep 05 train=1.0574 val=1.0676
+2026-12-17 20:44:00,271 | INFO    | train | dragonnet params=52612 val_qini=-0.00212
+2026-12-17 20:44:00,275 | INFO    | train | Serving model = x_learner; registry written to C:\Users\RamaKrishna\AppData\Local\Temp\pytest-of-RamaKrishna\pytest-87\test_pipeline_artifacts_and_po0\models\model_registry.json
+2026-12-17 20:44:00,395 | INFO    | eval | x_learner: qini=0.00300 auuc=0.01255 U@10=0.1396 ECE=0.0572->0.0307
+2026-12-17 20:44:00,395 | INFO    | eval | dr_learner: qini=0.00326 auuc=0.01281 U@10=0.1891 ECE=0.0704->0.0700
+2026-12-17 20:44:00,395 | INFO    | eval | dragonnet: qini=-0.00344 auuc=0.00611 U@10=0.0691 ECE=0.0486->0.0210
+2026-12-17 20:44:00,418 | INFO    | eval | Standard pCVR Bidder: spend=$5000 incConv=212.4 iROAS=1.29 sureWaste=26.5%
+2026-12-17 20:44:00,418 | INFO    | eval | Raw Uplift Bidder: spend=$3311 incConv=189.7 iROAS=1.73 sureWaste=18.5%
+2026-12-17 20:44:00,418 | INFO    | eval | Quadrant-Aware Calibrated Uplift Bidder: spend=$1621 incConv=140.4 iROAS=2.59 sureWaste=25.4%
+2026-12-17 20:44:11,561 | INFO    | train | Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+cu132
+2026-12-17 20:44:11,561 | INFO    | train | Train (11996, 20) Val (3996, 20) features=15
+2026-12-17 20:44:12,058 | INFO    | train | Baseline pCVR/organic models trained in 0.5s
+2026-12-17 20:44:14,110 | INFO    | train | x_learner trained in 2.0s val_qini=0.00386 VRAM={'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.21, 'allocated_gb': 0.0}
+2026-12-17 20:44:15,325 | INFO    | train | dr_learner trained in 1.2s val_qini=0.00254 VRAM={'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.21, 'allocated_gb': 0.0}
+2026-12-17 20:44:16,575 | INFO    | train | DragonNet ep 01 train=1.4770 val=1.2664
+2026-12-17 20:44:16,695 | INFO    | train | DragonNet ep 05 train=1.0574 val=1.0676
+2026-12-17 20:44:16,746 | INFO    | train | dragonnet params=52612 val_qini=-0.00212
+2026-12-17 20:44:16,748 | INFO    | train | Serving model = x_learner; registry written to C:\Users\RamaKrishna\AppData\Local\Temp\pytest-of-RamaKrishna\pytest-88\test_pipeline_artifacts_and_po0\models\model_registry.json
+2026-12-17 20:44:16,835 | INFO    | eval | x_learner: qini=0.00300 auuc=0.01255 U@10=0.1396 ECE=0.0572->0.0307
+2026-12-17 20:44:16,836 | INFO    | eval | dr_learner: qini=0.00326 auuc=0.01281 U@10=0.1891 ECE=0.0704->0.0700
+2026-12-17 20:44:16,836 | INFO    | eval | dragonnet: qini=-0.00344 auuc=0.00611 U@10=0.0691 ECE=0.0486->0.0210
+2026-12-17 20:44:16,848 | INFO    | eval | Standard pCVR Bidder: spend=$5000 incConv=212.4 iROAS=1.29 sureWaste=26.5%
+2026-12-17 20:44:16,848 | INFO    | eval | Raw Uplift Bidder: spend=$3311 incConv=189.7 iROAS=1.73 sureWaste=18.5%
+2026-12-17 20:44:16,848 | INFO    | eval | Quadrant-Aware Calibrated Uplift Bidder: spend=$1621 incConv=140.4 iROAS=2.59 sureWaste=25.4%
+2026-12-17 20:44:36,202 | INFO    | train | Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+cu132
+2026-12-17 20:44:36,204 | INFO    | train | Train (11996, 20) Val (3996, 20) features=15
+2026-12-17 20:44:36,577 | INFO    | train | Baseline pCVR/organic models trained in 0.4s
+2026-12-17 20:44:37,499 | INFO    | train | x_learner trained in 0.9s val_qini=0.00386 VRAM={'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.34, 'allocated_gb': 0.0}
+2026-12-17 20:44:39,384 | INFO    | train | dr_learner trained in 1.8s val_qini=0.00254 VRAM={'cuda': True, 'device': 'NVIDIA GeForce RTX 3090', 'total_gb': 24.0, 'used_gb': 1.34, 'allocated_gb': 0.0}
+2026-12-17 20:44:39,450 | INFO    | train | DragonNet ep 01 train=1.4770 val=1.2664
+2026-12-17 20:44:39,656 | INFO    | train | DragonNet ep 05 train=1.0574 val=1.0676
+2026-12-17 20:44:39,722 | INFO    | train | dragonnet params=52612 val_qini=-0.00212
+2026-12-17 20:44:39,726 | INFO    | train | Serving model = x_learner; registry written to C:\Users\RamaKrishna\AppData\Local\Temp\pytest-of-RamaKrishna\pytest-89\test_pipeline_artifacts_and_po0\models\model_registry.json
+2026-12-17 20:44:39,838 | INFO    | eval | x_learner: qini=0.00300 auuc=0.01255 U@10=0.1396 ECE=0.0572->0.0307
+2026-12-17 20:44:39,838 | INFO    | eval | dr_learner: qini=0.00326 auuc=0.01281 U@10=0.1891 ECE=0.0704->0.0700
+2026-12-17 20:44:39,838 | INFO    | eval | dragonnet: qini=-0.00344 auuc=0.00611 U@10=0.0691 ECE=0.0486->0.0210
+2026-12-17 20:44:39,861 | INFO    | eval | Standard pCVR Bidder: spend=$5000 incConv=212.4 iROAS=1.29 sureWaste=26.5%
+2026-12-17 20:44:39,861 | INFO    | eval | Raw Uplift Bidder: spend=$3311 incConv=189.7 iROAS=1.73 sureWaste=18.5%
+2026-12-17 20:44:39,861 | INFO    | eval | Quadrant-Aware Calibrated Uplift Bidder: spend=$1621 incConv=140.4 iROAS=2.59 sureWaste=25.4%
+2026-12-17 20:44:41,467 | INFO    | eval | Flow report: 10 examples, checks 116/120, latency p50=6.4ms
+2026-12-17 20:44:42,988 | INFO    | eval | Plots written to C:\Users\RamaKrishna\AppData\Local\Temp\pytest-of-RamaKrishna\pytest-89\test_pipeline_artifacts_and_po0\plots
+2026-12-17 20:44:46,955 | INFO    | pipeline | Compute device: cuda:0 | NVIDIA GeForce RTX 3090 | VRAM 24.0 GiB | torch 2.15.0+cu132
+2026-12-17 20:44:46,955 | INFO    | pipeline | Stages: ['evaluate']
+2026-12-17 20:44:46,955 | INFO    | pipeline | ===== STAGE evaluate =====
+2026-12-17 20:44:51,673 | INFO    | eval | x_learner: qini=0.00772 auuc=0.02060 U@10=0.1058 ECE=0.0332->0.0122
+2026-12-17 20:44:51,673 | INFO    | eval | dr_learner: qini=0.00657 auuc=0.01946 U@10=0.0738 ECE=0.0244->0.0137
+2026-12-17 20:44:51,673 | INFO    | eval | dragonnet: qini=0.00626 auuc=0.01914 U@10=0.0879 ECE=0.0226->0.0181
+2026-12-17 20:44:51,718 | INFO    | eval | Standard pCVR Bidder: spend=$10000 incConv=445.5 iROAS=1.36 sureWaste=28.0%
+2026-12-17 20:44:51,718 | INFO    | eval | Raw Uplift Bidder: spend=$7387 incConv=479.3 iROAS=1.99 sureWaste=18.3%
+2026-12-17 20:44:51,718 | INFO    | eval | Quadrant-Aware Calibrated Uplift Bidder: spend=$3729 incConv=445.5 iROAS=3.65 sureWaste=7.1%
+2026-12-17 20:44:52,589 | INFO    | eval | Flow report: 10 examples, checks 120/120, latency p50=3.6ms
+2026-12-17 20:44:54,186 | INFO    | eval | Plots written to D:\Ramakrishna_D\Python\GitProjects\bidding-optimization\Incrementality-Driven_ Uplift_Bidding\output\plots
+2026-12-17 20:44:54,202 | INFO    | pipeline | Stage evaluate done in 7.2s
+2026-12-17 20:44:54,202 | INFO    | pipeline | output/data: 4 files
+2026-12-17 20:44:54,202 | INFO    | pipeline | output/trained_models: 10 files
+2026-12-17 20:44:54,202 | INFO    | pipeline | output/feature_visualizations: 4 files
+2026-12-17 20:44:54,202 | INFO    | pipeline | output/plots: 5 files
+2026-12-17 20:44:54,202 | INFO    | pipeline | output/metrics: 4 files
+2026-12-17 20:44:54,203 | INFO    | pipeline | output/screenshots: 11 files
+2026-12-17 20:44:54,203 | INFO    | pipeline | output/logs: 5 files
+2026-12-17 20:44:54,203 | INFO    | pipeline | Pipeline complete: {'evaluate': 7.2}

@@ -254,6 +254,29 @@ def create_app():
             out["decile_calibration_table"] = pd.read_csv(csv).to_dict(orient="records")
         return jsonify(out)
 
+    @app.get("/api/v1/flows")
+    def flows():
+        """End-to-end flow report: 5 flows x 2 examples with per-stage, per-flow and overall metrics.
+        ---
+        tags: [Metrics]
+        parameters:
+          - {in: query, name: flow, type: string, description: "optional flow id A-E"}
+        responses:
+          200: {description: Flow report}
+          404: {description: Not generated}
+        """
+        p = out_dir(cfg, "metrics") / "flow_report.json"
+        if not p.exists():
+            return _bad("flow_report.json not found; run python run_pipeline.py --stage evaluate", 404)
+        rep = json.loads(p.read_text(encoding="utf-8"))
+        fid = request.args.get("flow")
+        if fid:
+            sel = [f for f in rep["flows"] if f["id"] == fid.upper()]
+            if not sel:
+                return _bad(f"unknown flow '{fid}'", 404)
+            return jsonify({"flow": sel[0], "overall": rep["overall"]})
+        return jsonify(rep)
+
     @app.get("/api/v1/logs")
     def logs():
         """Recent API request log entries.
