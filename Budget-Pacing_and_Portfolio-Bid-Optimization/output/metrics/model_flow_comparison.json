@@ -1,0 +1,549 @@
+{
+  "flows": {
+    "A": {
+      "title": "Steady day \u00b7 SAC pacing",
+      "scenario": {
+        "stress": false,
+        "pace_mult": 1.0,
+        "total_mult": 1.0
+      },
+      "budget": 55000.0,
+      "curve_fit": {
+        "revenue_mape_pct": 3.6680211313068867,
+        "cost_mape_pct": 0.2899886865634471,
+        "mroas_mape_pct": 15.790000930428505
+      },
+      "forecast": {
+        "lstm_wape_volume_pct": 6.981964484359867,
+        "xgb_wape_volume_pct": 8.07273473478984,
+        "lstm_wape_pcvr_pct": 6.071363057463108,
+        "xgb_wape_pcvr_pct": 6.477599310696898,
+        "lstm_sstar_err_pct": 1.7917874545852697,
+        "xgb_sstar_err_pct": 2.0705514447453734
+      },
+      "solver": {
+        "budget": 55000.0,
+        "baseline_revenue": 198637.76984123563,
+        "dual": {
+          "revenue": 204301.73069821548,
+          "ms": 149.58839997416362,
+          "cost": 54999.99999852262
+        },
+        "pgd": {
+          "revenue": 203969.62454187975,
+          "ms": 916.9579999870621,
+          "cost": 54999.99999999995,
+          "iters": 130,
+          "kkt_share_violation": 1.928163786191206e-06
+        },
+        "shares_dual": [
+          0.5003153051618717,
+          0.2217368570797431,
+          0.27794783775838516
+        ],
+        "shares_pgd": [
+          0.4500019281637868,
+          0.2449854758259601,
+          0.3050125960102531
+        ],
+        "shares_baseline": [
+          0.3958838737781894,
+          0.3163955564694371,
+          0.28772056975237353
+        ],
+        "lambda_dual": 1.2895102351228354,
+        "lambda_pgd": 1.182984557906445
+      },
+      "pacing": {
+        "Unpaced": {
+          "value": 401.2746887207031,
+          "roas": 3.6351418495178223,
+          "util_pct": 95.75164794921875,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "Linear": {
+          "value": 380.56520080566406,
+          "roas": 3.68138587474823,
+          "util_pct": 89.99293899536133,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "PID": {
+          "value": 403.2986297607422,
+          "roas": 3.6980196237564087,
+          "util_pct": 95.44004440307617,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "SAC": {
+          "value": 399.2891387939453,
+          "roas": 3.681461811065674,
+          "util_pct": 94.83698272705078,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 19.0
+        }
+      }
+    },
+    "B": {
+      "title": "Morning CPC spike \u00b7 PID fallback",
+      "scenario": {
+        "stress": true,
+        "pace_mult": 1.0,
+        "total_mult": 1.0
+      },
+      "budget": 55000.0,
+      "curve_fit": {
+        "revenue_mape_pct": 3.4938287921249866,
+        "cost_mape_pct": 0.23227185592986643,
+        "mroas_mape_pct": 13.388675265014172
+      },
+      "forecast": {
+        "lstm_wape_volume_pct": 7.029677089597466,
+        "xgb_wape_volume_pct": 7.815879837922478,
+        "lstm_wape_pcvr_pct": 5.210263903747398,
+        "xgb_wape_pcvr_pct": 6.583907397121017,
+        "lstm_sstar_err_pct": 1.453603862129127,
+        "xgb_sstar_err_pct": 2.335825214206724
+      },
+      "solver": {
+        "budget": 55000.0,
+        "baseline_revenue": 198637.76984123563,
+        "dual": {
+          "revenue": 204301.73069821548,
+          "ms": 149.58839997416362,
+          "cost": 54999.99999852262
+        },
+        "pgd": {
+          "revenue": 203969.62454187975,
+          "ms": 916.9579999870621,
+          "cost": 54999.99999999995,
+          "iters": 130,
+          "kkt_share_violation": 1.928163786191206e-06
+        },
+        "shares_dual": [
+          0.5003153051618717,
+          0.2217368570797431,
+          0.27794783775838516
+        ],
+        "shares_pgd": [
+          0.4500019281637868,
+          0.2449854758259601,
+          0.3050125960102531
+        ],
+        "shares_baseline": [
+          0.3958838737781894,
+          0.3163955564694371,
+          0.28772056975237353
+        ],
+        "lambda_dual": 1.2895102351228354,
+        "lambda_pgd": 1.182984557906445
+      },
+      "pacing": {
+        "Unpaced": {
+          "value": 299.0619697570801,
+          "roas": 2.7520657777786255,
+          "util_pct": 102.0,
+          "early_exhaustion_pct": 50.0,
+          "fallback_steps": 0.0
+        },
+        "Linear": {
+          "value": 279.40673065185547,
+          "roas": 3.163325309753418,
+          "util_pct": 92.76604843139648,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "PID": {
+          "value": 324.6677932739258,
+          "roas": 3.242920398712158,
+          "util_pct": 100.85819244384766,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "SAC": {
+          "value": 323.16622161865234,
+          "roas": 3.2076796293258667,
+          "util_pct": 102.0,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 30.0
+        }
+      }
+    },
+    "C": {
+      "title": "Tight budget (0.6x) \u00b7 throttling",
+      "scenario": {
+        "stress": false,
+        "pace_mult": 0.6,
+        "total_mult": 1.0
+      },
+      "budget": 55000.0,
+      "curve_fit": {
+        "revenue_mape_pct": 4.193969443440437,
+        "cost_mape_pct": 1.2146555818617344,
+        "mroas_mape_pct": 17.068128287792206
+      },
+      "forecast": {
+        "lstm_wape_volume_pct": 7.7953413741221915,
+        "xgb_wape_volume_pct": 8.635158195781942,
+        "lstm_wape_pcvr_pct": 6.423377265456473,
+        "xgb_wape_pcvr_pct": 7.026256426515558,
+        "lstm_sstar_err_pct": 2.295488059176054,
+        "xgb_sstar_err_pct": 1.9973116333421719
+      },
+      "solver": {
+        "budget": 55000.0,
+        "baseline_revenue": 198637.76984123563,
+        "dual": {
+          "revenue": 204301.73069821548,
+          "ms": 149.58839997416362,
+          "cost": 54999.99999852262
+        },
+        "pgd": {
+          "revenue": 203969.62454187975,
+          "ms": 916.9579999870621,
+          "cost": 54999.99999999995,
+          "iters": 130,
+          "kkt_share_violation": 1.928163786191206e-06
+        },
+        "shares_dual": [
+          0.5003153051618717,
+          0.2217368570797431,
+          0.27794783775838516
+        ],
+        "shares_pgd": [
+          0.4500019281637868,
+          0.2449854758259601,
+          0.3050125960102531
+        ],
+        "shares_baseline": [
+          0.3958838737781894,
+          0.3163955564694371,
+          0.28772056975237353
+        ],
+        "lambda_dual": 1.2895102351228354,
+        "lambda_pgd": 1.182984557906445
+      },
+      "pacing": {
+        "Unpaced": {
+          "value": 204.62857055664062,
+          "roas": 2.535747766494751,
+          "util_pct": 102.0,
+          "early_exhaustion_pct": 50.0,
+          "fallback_steps": 0.0
+        },
+        "Linear": {
+          "value": 234.3711166381836,
+          "roas": 2.9533729553222656,
+          "util_pct": 100.67660522460938,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "PID": {
+          "value": 252.64125061035156,
+          "roas": 3.191435217857361,
+          "util_pct": 100.28082656860352,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "SAC": {
+          "value": 262.41612243652344,
+          "roas": 3.2575381994247437,
+          "util_pct": 102.0,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 16.0
+        }
+      }
+    },
+    "D": {
+      "title": "Portfolio budget shock (-30%) \u00b7 re-optimise",
+      "scenario": {
+        "stress": false,
+        "pace_mult": 1.0,
+        "total_mult": 0.7
+      },
+      "budget": 38500.0,
+      "curve_fit": {
+        "revenue_mape_pct": 2.6864063926041126,
+        "cost_mape_pct": 1.4856236171908677,
+        "mroas_mape_pct": 8.985910564661026
+      },
+      "forecast": {
+        "lstm_wape_volume_pct": 7.254691049324526,
+        "xgb_wape_volume_pct": 8.66255401076824,
+        "lstm_wape_pcvr_pct": 6.585571515901135,
+        "xgb_wape_pcvr_pct": 6.841173358728503,
+        "lstm_sstar_err_pct": 1.4929396873980594,
+        "xgb_sstar_err_pct": 2.082165393898647
+      },
+      "solver": {
+        "budget": 38500.0,
+        "baseline_revenue": 174258.56228250635,
+        "dual": {
+          "revenue": 179471.74608310027,
+          "ms": 178.7573000183329,
+          "cost": 38499.99999974199
+        },
+        "pgd": {
+          "revenue": 179101.97337201034,
+          "ms": 926.9571000477299,
+          "cost": 38499.999999999985,
+          "iters": 120,
+          "kkt_share_violation": 1.7301738739483596e-06
+        },
+        "shares_dual": [
+          0.5063406347422298,
+          0.2156128234954188,
+          0.27804654176235144
+        ],
+        "shares_pgd": [
+          0.4500017301738741,
+          0.24139717385581025,
+          0.3086010959703157
+        ],
+        "shares_baseline": [
+          0.3956452766870479,
+          0.3161407945041839,
+          0.2882139288087683
+        ],
+        "lambda_dual": 1.7674566197200583,
+        "lambda_pgd": 1.6157434062861709
+      },
+      "pacing": {
+        "Unpaced": {
+          "value": 376.255615234375,
+          "roas": 4.398783445358276,
+          "util_pct": 101.59846115112305,
+          "early_exhaustion_pct": 50.0,
+          "fallback_steps": 0.0
+        },
+        "Linear": {
+          "value": 372.3160705566406,
+          "roas": 4.560695767402649,
+          "util_pct": 98.70859909057617,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "PID": {
+          "value": 390.1523132324219,
+          "roas": 4.655180096626282,
+          "util_pct": 100.6088638305664,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "SAC": {
+          "value": 388.82574462890625,
+          "roas": 4.639994025230408,
+          "util_pct": 100.58938217163086,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 19.5
+        }
+      }
+    },
+    "E": {
+      "title": "Live step API \u00b7 circuit breaker",
+      "scenario": {
+        "stress": false,
+        "pace_mult": 1.0,
+        "total_mult": 1.0,
+        "probes": true
+      },
+      "budget": 55000.0,
+      "curve_fit": {
+        "revenue_mape_pct": 2.8670111671090126,
+        "cost_mape_pct": 1.8185369204729795,
+        "mroas_mape_pct": 14.67328816652298
+      },
+      "forecast": {
+        "lstm_wape_volume_pct": 5.923687004961354,
+        "xgb_wape_volume_pct": 6.878979995372109,
+        "lstm_wape_pcvr_pct": 5.3779955032964155,
+        "xgb_wape_pcvr_pct": 6.616704425196321,
+        "lstm_sstar_err_pct": 1.603346186572857,
+        "xgb_sstar_err_pct": 2.1922337821619617
+      },
+      "solver": {
+        "budget": 55000.0,
+        "baseline_revenue": 198637.76984123563,
+        "dual": {
+          "revenue": 204301.73069821548,
+          "ms": 149.58839997416362,
+          "cost": 54999.99999852262
+        },
+        "pgd": {
+          "revenue": 203969.62454187975,
+          "ms": 916.9579999870621,
+          "cost": 54999.99999999995,
+          "iters": 130,
+          "kkt_share_violation": 1.928163786191206e-06
+        },
+        "shares_dual": [
+          0.5003153051618717,
+          0.2217368570797431,
+          0.27794783775838516
+        ],
+        "shares_pgd": [
+          0.4500019281637868,
+          0.2449854758259601,
+          0.3050125960102531
+        ],
+        "shares_baseline": [
+          0.3958838737781894,
+          0.3163955564694371,
+          0.28772056975237353
+        ],
+        "lambda_dual": 1.2895102351228354,
+        "lambda_pgd": 1.182984557906445
+      },
+      "pacing": {
+        "Unpaced": {
+          "value": 711.4841003417969,
+          "roas": 5.420011758804321,
+          "util_pct": 86.4047622680664,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "Linear": {
+          "value": 757.0479431152344,
+          "roas": 5.370428085327148,
+          "util_pct": 93.38195037841797,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "PID": {
+          "value": 819.7468566894531,
+          "roas": 5.420997619628906,
+          "util_pct": 100.1040153503418,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 0.0
+        },
+        "SAC": {
+          "value": 836.2689514160156,
+          "roas": 5.476163148880005,
+          "util_pct": 101.65201568603516,
+          "early_exhaustion_pct": 0.0,
+          "fallback_steps": 10.0
+        }
+      }
+    }
+  },
+  "heldout": {
+    "normal": {
+      "Unpaced": {
+        "total_portfolio_value": 673570.1875,
+        "mean_value": 328.8916931152344,
+        "roas": 3.4446654319763184,
+        "budget_utilization_pct": 101.68063354492188,
+        "early_exhaustion_rate_pct": 46.19140625,
+        "mean_traj_error_pct_of_budget": 13.426054954528809
+      },
+      "Linear": {
+        "total_portfolio_value": 698632.5,
+        "mean_value": 341.129150390625,
+        "roas": 3.698646068572998,
+        "budget_utilization_pct": 98.359130859375,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 6.841556072235107
+      },
+      "PID": {
+        "total_portfolio_value": 735760.5625,
+        "mean_value": 359.2580871582031,
+        "roas": 3.840503692626953,
+        "budget_utilization_pct": 99.59123992919922,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 2.2790632247924805
+      },
+      "SAC": {
+        "total_portfolio_value": 746988.25,
+        "mean_value": 364.7403564453125,
+        "roas": 3.8482413291931152,
+        "budget_utilization_pct": 100.89749145507812,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 1.676782250404358,
+        "guardrail_rates_pct": {
+          "fallback_to_pid": 20.571392059326172,
+          "circuit_breaker": 0.90789794921875,
+          "slew_clamp": 15.268452644348145
+        }
+      },
+      "SAC_vs_PID": {
+        "value_lift_pct": 1.5260056257247925,
+        "value_lift_ci95_pct": 0.10284948584421771,
+        "paired_win_rate_pct": 84.326171875
+      },
+      "SAC_vs_Unpaced": {
+        "value_lift_pct": 10.8998384475708
+      }
+    },
+    "morning_cpc_spike": {
+      "Unpaced": {
+        "total_portfolio_value": 657270.5,
+        "mean_value": 320.932861328125,
+        "roas": 3.397209882736206,
+        "budget_utilization_pct": 100.72542572021484,
+        "early_exhaustion_rate_pct": 22.802734375,
+        "mean_traj_error_pct_of_budget": 8.547375679016113
+      },
+      "Linear": {
+        "total_portfolio_value": 636653.625,
+        "mean_value": 310.86602783203125,
+        "roas": 3.6413910388946533,
+        "budget_utilization_pct": 91.03700256347656,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 4.353918552398682
+      },
+      "PID": {
+        "total_portfolio_value": 712841.25,
+        "mean_value": 348.0670166015625,
+        "roas": 3.721860885620117,
+        "budget_utilization_pct": 99.56370544433594,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 3.5342111587524414
+      },
+      "SAC": {
+        "total_portfolio_value": 725461.1875,
+        "mean_value": 354.2290954589844,
+        "roas": 3.736067295074463,
+        "budget_utilization_pct": 100.92706298828125,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 3.008575439453125,
+        "guardrail_rates_pct": {
+          "fallback_to_pid": 35.323081970214844,
+          "circuit_breaker": 0.9165446162223816,
+          "slew_clamp": 18.46771240234375
+        }
+      },
+      "SAC_vs_PID": {
+        "value_lift_pct": 1.770371437072754,
+        "value_lift_ci95_pct": 0.1119002188071557,
+        "paired_win_rate_pct": 83.203125
+      },
+      "SAC_vs_Unpaced": {
+        "value_lift_pct": 10.374829292297363
+      }
+    }
+  },
+  "benchmark": [
+    {
+      "entities": 1000,
+      "dual_cuda_ms": 142.30390003649518,
+      "dual_cuda_mroas_cv": 2.1638376581265157e-13,
+      "dual_cpu_ms": 190.66009996458888,
+      "dual_cpu_mroas_cv": 2.1907282055633568e-13
+    },
+    {
+      "entities": 10000,
+      "dual_cuda_ms": 159.0626999968663,
+      "dual_cuda_mroas_cv": 2.1914689420691246e-13,
+      "dual_cpu_ms": 894.2216000286862,
+      "dual_cpu_mroas_cv": 2.1798653190293467e-13
+    },
+    {
+      "entities": 50000,
+      "dual_cuda_ms": 371.15179997636005,
+      "dual_cuda_mroas_cv": 2.203856639659046e-13,
+      "dual_cpu_ms": 1971.473799960222,
+      "dual_cpu_mroas_cv": 2.201513127300856e-13
+    }
+  ]
+}
