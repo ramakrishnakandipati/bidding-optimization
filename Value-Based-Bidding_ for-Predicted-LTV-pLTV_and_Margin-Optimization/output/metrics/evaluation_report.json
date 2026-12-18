@@ -1,0 +1,247 @@
+{
+  "manifest": {
+    "version": "20261217-222429",
+    "trained_at": "2026-12-17T22:24:29.950120+00:00",
+    "serving_model": "xgboost",
+    "val_mae_expected_margin": {
+      "pytorch": 118.58265469961559,
+      "xgboost": 118.39464648786699
+    },
+    "p99_cap": 2050.8251905785887,
+    "device": "cuda:0",
+    "n_rows": 120000
+  },
+  "holdout": {
+    "pytorch": {
+      "auroc_cancel": 0.7368351351152576,
+      "brier_cancel": 0.16041132807731628,
+      "drift_cancel": 0.9826329350471497,
+      "auroc_repeat": 0.7212861786174365,
+      "brier_repeat": 0.13057366013526917,
+      "drift_repeat": 0.9951580166816711,
+      "tweedie_deviance_margin": 7.279578487916334,
+      "margin_drift": 0.9906772375106812,
+      "spearman": 0.6918531708710014,
+      "top_decile_lift": 5.641748514915624,
+      "bottom_decile_lift": -0.019606617064501886,
+      "mae": 125.87157944444445,
+      "calibration_drift": 0.9753771726280515,
+      "calibration_drift_raw": 0.9920914526552553,
+      "train_seconds": 12.23,
+      "peak_vram_mib": 79.5
+    },
+    "xgboost": {
+      "auroc_cancel": 0.7377669022198289,
+      "brier_cancel": 0.16047973930835724,
+      "drift_cancel": 1.0005818605422974,
+      "auroc_repeat": 0.719427342211939,
+      "brier_repeat": 0.13082344830036163,
+      "drift_repeat": 0.9743075966835022,
+      "tweedie_deviance_margin": 7.178487457528117,
+      "margin_drift": 0.9633199572563171,
+      "spearman": 0.6916064168320323,
+      "top_decile_lift": 5.643214307638712,
+      "bottom_decile_lift": -0.01954071596075401,
+      "mae": 125.67939555555556,
+      "calibration_drift": 0.9442656419880165,
+      "calibration_drift_raw": 0.9592808691493109,
+      "train_seconds": 1.5,
+      "peak_vram_mib": null
+    }
+  },
+  "bidding_simulation": {
+    "gross": {
+      "n_acquired": 5518,
+      "spend": 193935.67543198797,
+      "gross_revenue": 6028137.719999999,
+      "net_margin": 2154446.66,
+      "net_profit": 1960510.9845680122,
+      "gross_roas": 31.083181093795346,
+      "net_margin_roas": 11.10907859114117,
+      "wasted_spend": 58985.46208829789,
+      "wasted_share": 0.304149620521902,
+      "cancel_rate": 0.2720188474084813
+    },
+    "vbb": {
+      "n_acquired": 3445,
+      "spend": 193839.02838721627,
+      "gross_revenue": 5437963.29,
+      "net_margin": 2631590.36,
+      "net_profit": 2437751.3316127835,
+      "gross_roas": 28.054016444701883,
+      "net_margin_roas": 13.576163592520121,
+      "wasted_spend": 41766.125728544546,
+      "wasted_share": 0.21546809265423986,
+      "cancel_rate": 0.20870827285921625
+    },
+    "by_channel": {
+      "Meta Prospecting": {
+        "gross": {
+          "n_acquired": 1088,
+          "spend": 38065.84085930574,
+          "gross_revenue": 1190080.6099999999,
+          "net_margin": 341386.08999999997,
+          "net_profit": 303320.2491406942,
+          "gross_roas": 31.263741536634612,
+          "net_margin_roas": 8.968305501559497,
+          "wasted_spend": 14455.875715085851,
+          "wasted_share": 0.37975978958446954,
+          "cancel_rate": 0.35202205882352944
+        },
+        "vbb": {
+          "n_acquired": 665,
+          "spend": 38130.88798968788,
+          "gross_revenue": 1075015.6400000001,
+          "net_margin": 404341.06,
+          "net_profit": 366210.1720103121,
+          "gross_roas": 28.192777474543142,
+          "net_margin_roas": 10.604029471051135,
+          "wasted_spend": 11543.455139842074,
+          "wasted_share": 0.30273239749789954,
+          "cancel_rate": 0.28421052631578947
+        }
+      },
+      "Meta Retargeting": {
+        "gross": {
+          "n_acquired": 847,
+          "spend": 29458.454807806276,
+          "gross_revenue": 923711.8299999998,
+          "net_margin": 429650.8,
+          "net_profit": 400192.3451921937,
+          "gross_roas": 31.356425040841685,
+          "net_margin_roas": 14.58497408649369,
+          "wasted_spend": 6698.843706206686,
+          "wasted_share": 0.22739969729951828,
+          "cancel_rate": 0.18536009445100354
+        },
+        "vbb": {
+          "n_acquired": 507,
+          "spend": 29444.42688653993,
+          "gross_revenue": 839178.23,
+          "net_margin": 485409.93000000005,
+          "net_profit": 455965.50311346014,
+          "gross_roas": 28.50040971195189,
+          "net_margin_roas": 16.48563009463423,
+          "wasted_spend": 6137.936145387065,
+          "wasted_share": 0.20845833301625336,
+          "cancel_rate": 0.1854043392504931
+        }
+      },
+      "Paid Search Brand": {
+        "gross": {
+          "n_acquired": 1147,
+          "spend": 40478.21426561348,
+          "gross_revenue": 1255221.32,
+          "net_margin": 559293.97,
+          "net_profit": 518815.7557343865,
+          "gross_roas": 31.009799784234037,
+          "net_margin_roas": 13.817160172382506,
+          "wasted_spend": 7218.12495929625,
+          "wasted_share": 0.17832123008025325,
+          "cancel_rate": 0.15954664341761116
+        },
+        "vbb": {
+          "n_acquired": 744,
+          "spend": 40518.63416553753,
+          "gross_revenue": 1154920.0699999998,
+          "net_margin": 634378.28,
+          "net_profit": 593859.6458344625,
+          "gross_roas": 28.50343042861742,
+          "net_margin_roas": 15.656457653737013,
+          "wasted_spend": 6008.052941072152,
+          "wasted_share": 0.14827876271757956,
+          "cancel_rate": 0.15053763440860216
+        }
+      },
+      "Paid Search Non-Brand": {
+        "gross": {
+          "n_acquired": 1386,
+          "spend": 48120.86122973192,
+          "gross_revenue": 1488509.6600000001,
+          "net_margin": 473476.31999999995,
+          "net_profit": 425355.458770268,
+          "gross_roas": 30.932731085043645,
+          "net_margin_roas": 9.839315172261676,
+          "wasted_spend": 15555.981927581219,
+          "wasted_share": 0.32326898417956434,
+          "cancel_rate": 0.2950937950937951
+        },
+        "vbb": {
+          "n_acquired": 882,
+          "spend": 48115.9121853705,
+          "gross_revenue": 1357726.1300000001,
+          "net_margin": 572048.98,
+          "net_profit": 523933.06781462947,
+          "gross_roas": 28.217819601325417,
+          "net_margin_roas": 11.88897713912467,
+          "wasted_spend": 11614.770368493082,
+          "wasted_share": 0.24139146159686686,
+          "cancel_rate": 0.2256235827664399
+        }
+      },
+      "Performance Max": {
+        "gross": {
+          "n_acquired": 1112,
+          "spend": 37606.564339968165,
+          "gross_revenue": 1168509.87,
+          "net_margin": 380856.38,
+          "net_profit": 343249.81566003186,
+          "gross_roas": 31.071965506780174,
+          "net_margin_roas": 10.127390967093124,
+          "wasted_spend": 12275.553297481176,
+          "wasted_share": 0.32642049368053405,
+          "cancel_rate": 0.302158273381295
+        },
+        "vbb": {
+          "n_acquired": 687,
+          "spend": 37691.21917276072,
+          "gross_revenue": 1055413.1600000001,
+          "net_margin": 460711.17,
+          "net_profit": 423019.95082723926,
+          "gross_roas": 28.001565965866728,
+          "net_margin_roas": 12.223302406013811,
+          "wasted_spend": 9830.09962527473,
+          "wasted_share": 0.2608060933295281,
+          "cancel_rate": 0.2576419213973799
+        }
+      }
+    },
+    "net_profit_uplift": 477240.3470447713,
+    "net_profit_uplift_pct": 0.2434265101299234,
+    "net_margin_uplift_pct": 0.22146925651897997
+  },
+  "troas": {
+    "gross_troas": 4.0,
+    "value_to_gross_ratio": 0.2996749855561364,
+    "net_troas": 1.1986999422245457,
+    "actual_value_to_gross_ratio": 0.31736300912655624
+  },
+  "benchmark": {
+    "device": "cuda:0",
+    "gpu": {
+      "device": "cuda:0",
+      "name": "NVIDIA GeForce RTX 3090",
+      "allocated_mib": 2.8,
+      "reserved_mib": 106.0,
+      "total_mib": 24575.5
+    },
+    "torch_train_seconds": 12.23,
+    "xgb_train_seconds": 1.5,
+    "torch_epochs_run": 18,
+    "torch_cpu_seconds_per_epoch": 2.833710034688314,
+    "torch_gpu_seconds_per_epoch": 0.679202119509379,
+    "torch_speedup": 4.172116006845269,
+    "xgb_cpu_seconds": 1.8863399028778076,
+    "xgb_speedup": 1.257238604279251,
+    "pytorch_infer_rows_per_sec": 219362.8895644911,
+    "xgboost_infer_rows_per_sec": 264497.6988980692
+  },
+  "n_holdout": 18000,
+  "dataset": {
+    "rows": 120000,
+    "cancel_rate": 0.24753333333333333,
+    "repeat_rate": 0.12925,
+    "mean_net_margin": 215.42005216666664,
+    "negative_immediate_margin_share": 0.148125
+  }
+}

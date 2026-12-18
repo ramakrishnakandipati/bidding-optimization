@@ -1,0 +1,46 @@
+{
+  "customerId": "1234567890",
+  "conversions": [
+    {
+      "gclid": "Cj0KCQ466441775809",
+      "conversionAction": "customers/1234567890/conversionActions/987654321",
+      "conversionDateTime": "2024-12-12 03:02:15+00:00",
+      "conversionValue": 78.67,
+      "currencyCode": "USD",
+      "orderId": "CNV-00104310",
+      "userIdentifiers": [
+        {
+          "hashedEmail": "d066a7ce3b70d8d76fb2cb601cc9275a8b033f9c15b9fe457365f93f48953fb8"
+        }
+      ]
+    },
+    {
+      "gclid": "Cj0KCQ300113172011",
+      "conversionAction": "customers/1234567890/conversionActions/987654321",
+      "conversionDateTime": "2024-12-12 03:05:38+00:00",
+      "conversionValue": 255.0,
+      "currencyCode": "USD",
+      "orderId": "CNV-00028041",
+      "userIdentifiers": [
+        {
+          "hashedEmail": "118e6124c65048b577e63e63875190f2f458ea1a51eebc7a950a77307d720b70"
+        }
+      ]
+    },
+    {
+      "gclid": "Cj0KCQ054476805443",
+      "conversionAction": "customers/1234567890/conversionActions/987654321",
+      "conversionDateTime": "2024-12-12 03:16:13+00:00",
+      "conversionValue": 1.75,
+      "currencyCode": "USD",
+      "orderId": "CNV-00042902",
+      "userIdentifiers": [
+        {
+          "hashedEmail": "52b495e51deb66262a40eb359fd685f39aa087068a13ee07d5a1528343f79f2e"
+        }
+      ]
+    }
+  ],
+  "partialFailure": true,
+  "validateOnly": false
+}

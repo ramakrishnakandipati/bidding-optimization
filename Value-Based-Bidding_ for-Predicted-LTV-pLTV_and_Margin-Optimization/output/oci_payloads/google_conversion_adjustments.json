@@ -1,0 +1,30 @@
+{
+  "customerId": "1234567890",
+  "conversionAdjustments": [
+    {
+      "conversionAction": "customers/1234567890/conversionActions/987654321",
+      "adjustmentType": "RETRACTION",
+      "adjustmentDateTime": "2024-12-24 03:02:15+00:00",
+      "orderId": "CNV-00104310",
+      "gclidDateTimePair": {
+        "gclid": "Cj0KCQ466441775809",
+        "conversionDateTime": "2024-12-12 03:02:15+00:00"
+      }
+    },
+    {
+      "conversionAction": "customers/1234567890/conversionActions/987654321",
+      "adjustmentType": "RESTATEMENT",
+      "adjustmentDateTime": "2024-12-15 03:05:38+00:00",
+      "orderId": "CNV-00028041",
+      "gclidDateTimePair": {
+        "gclid": "Cj0KCQ300113172011",
+        "conversionDateTime": "2024-12-12 03:05:38+00:00"
+      },
+      "restatementValue": {
+        "adjustedValue": 344.25,
+        "currencyCode": "USD"
+      }
+    }
+  ],
+  "partialFailure": true
+}

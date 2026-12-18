@@ -1,0 +1,81 @@
+seed: 42
+paths:
+  data: output/data
+  models: output/models
+  plots: output/plots
+  oci: output/oci_payloads
+  screenshots: output/screenshots
+  metrics: output/metrics
+  logs: output/logs
+
+gpu:
+  prefer_cuda: true          # falls back to CPU automatically
+  amp: true                  # mixed precision for the PyTorch net on CUDA
+  xgb_device: cuda           # XGBoost device when CUDA is present
+
+data:
+  n_rows: 120000
+  start_date: "2024-01-01"
+  n_days: 420
+  split: {train: 0.70, val: 0.15, holdout: 0.15}   # time-ordered
+  repeat_window_days: 90
+  extraction_lag_days: 90    # >= window => outcomes fully matured; lower => censoring weights kick in
+
+model:
+  tweedie_power: 1.5
+  pytorch:
+    emb_dim: 8
+    hidden: 192
+    n_blocks: 3
+    dropout: 0.1
+    lr: 0.002
+    weight_decay: 0.0001
+    batch_size: 2048
+    epochs: 40
+    patience: 6
+  xgboost:
+    n_estimators: 600
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.85
+    colsample_bytree: 0.85
+    min_child_weight: 5
+    early_stopping_rounds: 40
+  serving_model: auto        # auto | pytorch | xgboost  (auto = best validation MAE of expected margin)
+
+vbb:
+  gamma_discount: 0.90       # discount on 90d repeat margin
+  min_bid_value: 0.50        # V_min floor (keeps tROAS from dropping negative-margin conversions)
+  max_bid_value: 2500.0      # V_max whale cap
+  cap_mode: fixed            # fixed | percentile
+  cap_percentile: 99
+  n_buckets: 7
+  bucketing: false
+  currency: USD
+
+troas:
+  gross_troas: 4.0
+
+simulation:
+  budget_fraction: 0.35      # share of total (all-conversions) cost the budget affords
+  cost_coef: 0.12            # market clearing cost per conversion = coef * G^exp * noise
+  cost_exp: 0.85
+  cost_noise: 0.30
+
+oci:
+  google:
+    customer_id: "1234567890"
+    conversion_action: "customers/1234567890/conversionActions/987654321"
+    currency_code: USD
+    datetime_format: "%Y-%m-%d %H:%M:%S+00:00"
+  meta:
+    pixel_id: "PIXEL_ID_PLACEHOLDER"
+    event_name: Purchase
+    action_source: website
+
+api:
+  host: 0.0.0.0
+  port: 5000
+  max_batch: 10000
+ui:
+  port: 8501

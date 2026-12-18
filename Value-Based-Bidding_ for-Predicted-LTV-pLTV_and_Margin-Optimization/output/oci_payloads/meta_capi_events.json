@@ -1,0 +1,62 @@
+{
+  "data": [
+    {
+      "event_name": "Purchase",
+      "event_time": 1733973449,
+      "event_id": "CNV-00064713",
+      "action_source": "website",
+      "event_source_url": "https://www.example.com/checkout",
+      "user_data": {
+        "em": [
+          "d95da39a76755fdb948e52bc86d3f1367d5eaf9ebe20009633dbc71de8f5297d"
+        ],
+        "fbc": "fb.1.1733973449000.IwAR668365923342"
+      },
+      "custom_data": {
+        "value": 254.5,
+        "currency": "USD",
+        "predicted_ltv": 32.66,
+        "order_id": "CNV-00064713"
+      }
+    },
+    {
+      "event_name": "Purchase",
+      "event_time": 1733974461,
+      "event_id": "CNV-00031878",
+      "action_source": "website",
+      "event_source_url": "https://www.example.com/checkout",
+      "user_data": {
+        "em": [
+          "487612307f6d49e65ca695babc24a7525c52a1bc9679db2ba5b7c6e6913ce4f9"
+        ],
+        "fbc": "fb.1.1733974461000.IwAR697918466652"
+      },
+      "custom_data": {
+        "value": 0.5,
+        "currency": "USD",
+        "predicted_ltv": 0.7,
+        "order_id": "CNV-00031878"
+      }
+    },
+    {
+      "event_name": "Purchase",
+      "event_time": 1733974984,
+      "event_id": "CNV-00041511",
+      "action_source": "website",
+      "event_source_url": "https://www.example.com/checkout",
+      "user_data": {
+        "em": [
+          "f0fe66c1bad2a40a1d158473a326ba8586e1bd712c2eb3c0885bd33ce5a95f58"
+        ],
+        "fbc": "fb.1.1733974984000.IwAR142034983122"
+      },
+      "custom_data": {
+        "value": 132.35,
+        "currency": "USD",
+        "predicted_ltv": 29.9,
+        "order_id": "CNV-00041511"
+      }
+    }
+  ],
+  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+}

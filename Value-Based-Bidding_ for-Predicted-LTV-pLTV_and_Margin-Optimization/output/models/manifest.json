@@ -1,0 +1,12 @@
+{
+  "version": "20261217-222429",
+  "trained_at": "2026-12-17T22:24:29.950120+00:00",
+  "serving_model": "xgboost",
+  "val_mae_expected_margin": {
+    "pytorch": 118.58265469961559,
+    "xgboost": 118.39464648786699
+  },
+  "p99_cap": 2050.8251905785887,
+  "device": "cuda:0",
+  "n_rows": 120000
+}
