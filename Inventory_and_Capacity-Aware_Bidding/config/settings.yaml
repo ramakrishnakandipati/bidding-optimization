@@ -1,0 +1,52 @@
+seed: 42
+gpu:
+  prefer_cuda: true
+  xgb_device: auto          # auto -> cuda if available else cpu
+data:
+  n_items: 200
+  n_days: 90
+  rows_per_item_day: 3      # auction opportunities sampled per item-date
+  hospitality_share: 0.6
+  test_frac_days: 0.2
+  val_frac_days: 0.15
+shadow:
+  epochs: 40
+  batch_size: 4096
+  lr: 0.002
+  hidden: 64
+  max_demand_support: 400   # NB survival support for vectorised sums
+bidder:
+  safety_stock_frac: 0.05    # of capacity, min 1 unit
+  min_safety_stock: 1
+  sellout_throttle_prob: 0.85
+  throttle_modifier: -0.85
+  max_parity_loss_pct: 0.03
+  min_profit_threshold: 0.02 # expected profit per click ($)
+  distressed_days: 14
+  target_load_factor: 0.60
+  boost_min: 0.20
+  boost_max: 0.40
+  parity_tolerance_pct: 0.005
+  target_roas: 4.0
+  max_cpc_frac_of_margin: 0.9
+  base_cpc: 0.8
+monotone_net:
+  epochs: 80
+  lr: 0.005
+  hidden: 48
+xgb:
+  n_estimators: 300
+  max_depth: 5
+  learning_rate: 0.08
+api:
+  host: 127.0.0.1
+  port: 5055
+  max_batch: 50000
+ui:
+  port: 8515
+economics:
+  base_cannibalization: 0.20     # share of paid buyers who would have booked direct anyway
+  organic_value_ratio: 1.0       # E[V_organic] = ratio * incrementality-adjusted unit margin
+  parity_decay: 8.0              # psi(gap) = exp(-k * max(gap,0))
+  market_cpc_frac: 0.05          # prior clearing CPC as a fraction of unit margin (when unknown)
+  static_pcvr: 0.075             # fallback item-agnostic historical CVR for the static ROAS bid

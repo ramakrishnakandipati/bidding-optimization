@@ -1,0 +1,44 @@
+{
+  "health": {
+    "active_overrides": 0,
+    "cuda_runtime": "13.2",
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3090",
+    "models": {
+      "bidder": "capacity-aware-bidder-1.0.0",
+      "demand_shadow_price": "nb-mlp-1.0",
+      "monotone_pcvr_net": "mono-net-1.0",
+      "parity_pcvr_xgb": "xgb-hist-monotone-1.0"
+    },
+    "status": "ok",
+    "torch": "2.15.0+cu132",
+    "uptime_s": 0.4,
+    "vram_allocated_mb": 0.0,
+    "vram_reserved_mb": 23.1,
+    "vram_total_gb": 25.77,
+    "xgboost_device": "cuda"
+  },
+  "swagger_operations": 8,
+  "tab1_live_bid_parity": {
+    "exceptions": 0,
+    "charts": 12
+  },
+  "tab2_elasticity_load_factor": {
+    "exceptions": 0,
+    "charts": 12
+  },
+  "tab3_parity_matrix": {
+    "exceptions": 0,
+    "charts": 12
+  },
+  "tab4_batch_circuit_breaker": {
+    "exceptions": 0,
+    "charts": 12
+  },
+  "tab5_backtest_diagnostics": {
+    "exceptions": 0,
+    "charts": 12
+  },
+  "console_errors": [],
+  "failures": []
+}

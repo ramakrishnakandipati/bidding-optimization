@@ -1,0 +1,113 @@
+{"ts": "2026-12-17T22:37:25", "level": "INFO", "logger": "data", "msg": "generated 54000 rows | items=200 dates=90 | CTR=0.140 CVR|click=0.111 sellout=0.46"}
+{"ts": "2026-12-17T22:37:50", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 0  val NB-NLL 125.1862"}
+{"ts": "2026-12-17T22:37:51", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 10  val NB-NLL 7.7205"}
+{"ts": "2026-12-17T22:37:51", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 20  val NB-NLL 7.3989"}
+{"ts": "2026-12-17T22:37:51", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 30  val NB-NLL 7.1385"}
+{"ts": "2026-12-17T22:37:51", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 39  val NB-NLL 7.0927"}
+{"ts": "2026-12-17T22:37:52", "level": "INFO", "logger": "shadow", "msg": "shadow metrics {'val_nb_nll': 7.092700481414795, 'demand_mae': 144.82630920410156, 'baseline_mae_forecast': 70.8748804000307, 'sellout_auc': 0.7056833738890104, 'sellout_brier': 0.3477474481590678, 'device': 'cuda'}"}
+{"ts": "2026-12-17T22:38:03", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 0  val NB-NLL 5.3982"}
+{"ts": "2026-12-17T22:38:03", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 10  val NB-NLL 5.3954"}
+{"ts": "2026-12-17T22:38:03", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 20  val NB-NLL 5.3933"}
+{"ts": "2026-12-17T22:38:03", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 30  val NB-NLL 5.3922"}
+{"ts": "2026-12-17T22:38:04", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 39  val NB-NLL 5.3920"}
+{"ts": "2026-12-17T22:38:04", "level": "INFO", "logger": "shadow", "msg": "shadow metrics {'val_nb_nll': 5.391975402832031, 'demand_mae': 70.27468872070312, 'baseline_mae_forecast': 70.8748804000307, 'sellout_auc': 0.8401839096244988, 'sellout_brier': 0.1622059625281101, 'device': 'cuda'}"}
+{"ts": "2026-12-17T22:38:35", "level": "INFO", "logger": "xgb", "msg": "xgb[pctr] on cuda: {'logloss': 0.3689, 'roc_auc': 0.6825, 'brier': 0.1106, 'ece': 0.0079, 'positive_rate': 0.1337}"}
+{"ts": "2026-12-17T22:38:35", "level": "INFO", "logger": "xgb", "msg": "xgb[pcvr] on cuda: {'logloss': 0.3199, 'roc_auc': 0.725, 'brier': 0.095, 'ece': 0.008, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:38:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 0 val logloss 0.8907"}
+{"ts": "2026-12-17T22:38:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 10 val logloss 0.4003"}
+{"ts": "2026-12-17T22:38:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 20 val logloss 0.3784"}
+{"ts": "2026-12-17T22:38:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 29 val logloss 0.3757"}
+{"ts": "2026-12-17T22:38:37", "level": "INFO", "logger": "monotone", "msg": "monotone metrics {'logloss': 0.3757, 'roc_auc': 0.7151, 'brier': 0.1019, 'ece': 0.0562, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:38:47", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 0 val logloss 0.5273"}
+{"ts": "2026-12-17T22:38:47", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 10 val logloss 0.3375"}
+{"ts": "2026-12-17T22:38:48", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 20 val logloss 0.3217"}
+{"ts": "2026-12-17T22:38:48", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 30 val logloss 0.3196"}
+{"ts": "2026-12-17T22:38:48", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 40 val logloss 0.3205"}
+{"ts": "2026-12-17T22:38:49", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 50 val logloss 0.3206"}
+{"ts": "2026-12-17T22:38:49", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 60 val logloss 0.3206"}
+{"ts": "2026-12-17T22:38:50", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 70 val logloss 0.3209"}
+{"ts": "2026-12-17T22:38:50", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 79 val logloss 0.3209"}
+{"ts": "2026-12-17T22:38:50", "level": "INFO", "logger": "monotone", "msg": "monotone metrics {'logloss': 0.3194, 'roc_auc': 0.7283, 'brier': 0.0952, 'ece': 0.0139, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:40:46", "level": "INFO", "logger": "backtest", "msg": "Static_ROAS_Bidder          inc.margin(exp)=       -3035 wasted=     147446 won=64.0%"}
+{"ts": "2026-12-17T22:40:46", "level": "INFO", "logger": "backtest", "msg": "Heuristic_Rule_Bidder       inc.margin(exp)=       42837 wasted=     102179 won=43.5%"}
+{"ts": "2026-12-17T22:40:46", "level": "INFO", "logger": "backtest", "msg": "GPU_Capacity_Aware_Bidder   inc.margin(exp)=      137456 wasted=      30715 won=21.1%"}
+{"ts": "2026-12-17T22:41:27", "level": "INFO", "logger": "backtest", "msg": "Static_ROAS_Bidder          inc.margin(exp)=       -3035 wasted=     147446 won=64.0%"}
+{"ts": "2026-12-17T22:41:27", "level": "INFO", "logger": "backtest", "msg": "Heuristic_Rule_Bidder       inc.margin(exp)=       42837 wasted=     102179 won=43.5%"}
+{"ts": "2026-12-17T22:41:27", "level": "INFO", "logger": "backtest", "msg": "GPU_Capacity_Aware_Bidder   inc.margin(exp)=      137456 wasted=      30715 won=21.1%"}
+{"ts": "2026-12-17T22:41:27", "level": "INFO", "logger": "xgb", "msg": "xgb[pctr] on cuda: {'logloss': 0.3689, 'roc_auc': 0.6825, 'brier': 0.1106, 'ece': 0.0079, 'positive_rate': 0.1337}"}
+{"ts": "2026-12-17T22:41:28", "level": "INFO", "logger": "xgb", "msg": "xgb[pcvr] on cuda: {'logloss': 0.3199, 'roc_auc': 0.725, 'brier': 0.095, 'ece': 0.008, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:41:28", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\shadow_price_surface.png"}
+{"ts": "2026-12-17T22:41:28", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\price_parity_pcvr_curve.png"}
+{"ts": "2026-12-17T22:41:28", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\policy_comparison_net_margin.png"}
+{"ts": "2026-12-17T22:41:29", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\bid_multiplier_heatmap.png"}
+{"ts": "2026-12-17T22:41:29", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\calibration_curves.png"}
+{"ts": "2026-12-17T22:42:33", "level": "INFO", "logger": "pipeline", "msg": "HARDWARE: {\"device\": \"cuda\", \"torch\": \"2.15.0+cu132\", \"cuda_runtime\": \"13.2\", \"gpu_name\": \"NVIDIA GeForce RTX 3090\", \"vram_total_gb\": 25.77, \"vram_allocated_mb\": 0.0, \"vram_reserved_mb\": 0.0}"}
+{"ts": "2026-12-17T22:42:33", "level": "INFO", "logger": "pipeline", "msg": "== 1/5 synthetic data =="}
+{"ts": "2026-12-17T22:42:33", "level": "INFO", "logger": "data", "msg": "generated 54000 rows | items=200 dates=90 | CTR=0.140 CVR|click=0.111 sellout=0.46"}
+{"ts": "2026-12-17T22:42:33", "level": "INFO", "logger": "pipeline", "msg": "== 2/5 train shadow-price demand net (PyTorch, cuda) =="}
+{"ts": "2026-12-17T22:42:35", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 0  val NB-NLL 5.3982"}
+{"ts": "2026-12-17T22:42:35", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 10  val NB-NLL 5.3957"}
+{"ts": "2026-12-17T22:42:35", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 20  val NB-NLL 5.3934"}
+{"ts": "2026-12-17T22:42:35", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 30  val NB-NLL 5.3922"}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 39  val NB-NLL 5.3920"}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "shadow", "msg": "shadow metrics {'val_nb_nll': 5.391961574554443, 'demand_mae': 70.22535705566406, 'baseline_mae_forecast': 70.8748804000307, 'sellout_auc': 0.8403565466304455, 'sellout_brier': 0.16214192430742672, 'device': 'cuda'}"}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "pipeline", "msg": "== 3/5 train XGBoost pCTR/pCVR (device=cuda) =="}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "xgb", "msg": "xgb[pctr] on cuda: {'logloss': 0.3689, 'roc_auc': 0.6825, 'brier': 0.1106, 'ece': 0.0079, 'positive_rate': 0.1337}"}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "xgb", "msg": "xgb[pcvr] on cuda: {'logloss': 0.3199, 'roc_auc': 0.725, 'brier': 0.095, 'ece': 0.008, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "pipeline", "msg": "== 4/5 train monotone pCVR net =="}
+{"ts": "2026-12-17T22:42:36", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 0 val logloss 0.5228"}
+{"ts": "2026-12-17T22:42:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 10 val logloss 0.3396"}
+{"ts": "2026-12-17T22:42:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 20 val logloss 0.3228"}
+{"ts": "2026-12-17T22:42:37", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 30 val logloss 0.3198"}
+{"ts": "2026-12-17T22:42:38", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 40 val logloss 0.3206"}
+{"ts": "2026-12-17T22:42:38", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 50 val logloss 0.3208"}
+{"ts": "2026-12-17T22:42:38", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 60 val logloss 0.3206"}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 70 val logloss 0.3209"}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 79 val logloss 0.3208"}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "monotone", "msg": "monotone metrics {'logloss': 0.3188, 'roc_auc': 0.7309, 'brier': 0.0951, 'ece': 0.0156, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "pipeline", "msg": "== 5/5 backtest + plots =="}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "backtest", "msg": "Static_ROAS_Bidder          inc.margin(exp)=       -3035 wasted=     147446 won=64.0%"}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "backtest", "msg": "Heuristic_Rule_Bidder       inc.margin(exp)=       42837 wasted=     102179 won=43.5%"}
+{"ts": "2026-12-17T22:42:39", "level": "INFO", "logger": "backtest", "msg": "GPU_Capacity_Aware_Bidder   inc.margin(exp)=      137610 wasted=      30902 won=21.1%"}
+{"ts": "2026-12-17T22:42:40", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\shadow_price_surface.png"}
+{"ts": "2026-12-17T22:42:40", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\price_parity_pcvr_curve.png"}
+{"ts": "2026-12-17T22:42:41", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\policy_comparison_net_margin.png"}
+{"ts": "2026-12-17T22:42:41", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\bid_multiplier_heatmap.png"}
+{"ts": "2026-12-17T22:42:41", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\calibration_curves.png"}
+{"ts": "2026-12-17T22:42:41", "level": "INFO", "logger": "pipeline", "msg": "RESULT incremental net margin vs Static ROAS: +140645 | wasted spend -79.0% | single p50 1.63 ms | 50k batch 0.134s"}
+{"ts": "2026-12-17T22:42:41", "level": "INFO", "logger": "pipeline", "msg": "pipeline finished in 7.9s"}
+{"ts": "2026-12-17T22:55:58", "level": "INFO", "logger": "pipeline", "msg": "HARDWARE: {\"device\": \"cuda\", \"torch\": \"2.15.0+cu132\", \"cuda_runtime\": \"13.2\", \"gpu_name\": \"NVIDIA GeForce RTX 3090\", \"vram_total_gb\": 25.77, \"vram_allocated_mb\": 0.0, \"vram_reserved_mb\": 0.0}"}
+{"ts": "2026-12-17T22:55:58", "level": "INFO", "logger": "pipeline", "msg": "== 1/5 synthetic data =="}
+{"ts": "2026-12-17T22:55:58", "level": "INFO", "logger": "data", "msg": "generated 54000 rows | items=200 dates=90 | CTR=0.140 CVR|click=0.111 sellout=0.46"}
+{"ts": "2026-12-17T22:55:58", "level": "INFO", "logger": "pipeline", "msg": "== 2/5 train shadow-price demand net (PyTorch, cuda) =="}
+{"ts": "2026-12-17T22:56:00", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 0  val NB-NLL 5.3982"}
+{"ts": "2026-12-17T22:56:00", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 10  val NB-NLL 5.3957"}
+{"ts": "2026-12-17T22:56:00", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 20  val NB-NLL 5.3934"}
+{"ts": "2026-12-17T22:56:00", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 30  val NB-NLL 5.3922"}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 39  val NB-NLL 5.3920"}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "shadow", "msg": "shadow metrics {'val_nb_nll': 5.391961574554443, 'demand_mae': 70.22535705566406, 'baseline_mae_forecast': 70.8748804000307, 'sellout_auc': 0.8403565466304455, 'sellout_brier': 0.16214192430742672, 'device': 'cuda'}"}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "pipeline", "msg": "== 3/5 train XGBoost pCTR/pCVR (device=cuda) =="}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "xgb", "msg": "xgb[pctr] on cuda: {'logloss': 0.3689, 'roc_auc': 0.6825, 'brier': 0.1106, 'ece': 0.0079, 'positive_rate': 0.1337}"}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "xgb", "msg": "xgb[pcvr] on cuda: {'logloss': 0.3199, 'roc_auc': 0.725, 'brier': 0.095, 'ece': 0.008, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "pipeline", "msg": "== 4/5 train monotone pCVR net =="}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 0 val logloss 0.5228"}
+{"ts": "2026-12-17T22:56:01", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 10 val logloss 0.3396"}
+{"ts": "2026-12-17T22:56:02", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 20 val logloss 0.3228"}
+{"ts": "2026-12-17T22:56:02", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 30 val logloss 0.3198"}
+{"ts": "2026-12-17T22:56:02", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 40 val logloss 0.3206"}
+{"ts": "2026-12-17T22:56:03", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 50 val logloss 0.3208"}
+{"ts": "2026-12-17T22:56:03", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 60 val logloss 0.3206"}
+{"ts": "2026-12-17T22:56:03", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 70 val logloss 0.3209"}
+{"ts": "2026-12-17T22:56:04", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 79 val logloss 0.3208"}
+{"ts": "2026-12-17T22:56:04", "level": "INFO", "logger": "monotone", "msg": "monotone metrics {'logloss': 0.3188, 'roc_auc': 0.7309, 'brier': 0.0951, 'ece': 0.0156, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T22:56:04", "level": "INFO", "logger": "pipeline", "msg": "== 5/5 backtest + plots =="}
+{"ts": "2026-12-17T22:56:04", "level": "INFO", "logger": "backtest", "msg": "Static_ROAS_Bidder          inc.margin(exp)=       -3035 wasted=     147446 won=64.0%"}
+{"ts": "2026-12-17T22:56:04", "level": "INFO", "logger": "backtest", "msg": "Heuristic_Rule_Bidder       inc.margin(exp)=       42837 wasted=     102179 won=43.5%"}
+{"ts": "2026-12-17T22:56:04", "level": "INFO", "logger": "backtest", "msg": "GPU_Capacity_Aware_Bidder   inc.margin(exp)=      137610 wasted=      30902 won=21.1%"}
+{"ts": "2026-12-17T22:56:05", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\shadow_price_surface.png"}
+{"ts": "2026-12-17T22:56:05", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\price_parity_pcvr_curve.png"}
+{"ts": "2026-12-17T22:56:06", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\policy_comparison_net_margin.png"}
+{"ts": "2026-12-17T22:56:06", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\bid_multiplier_heatmap.png"}
+{"ts": "2026-12-17T22:56:06", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\calibration_curves.png"}
+{"ts": "2026-12-17T22:56:06", "level": "INFO", "logger": "pipeline", "msg": "RESULT incremental net margin vs Static ROAS: +140645 | wasted spend -79.0% | single p50 2.64 ms | 50k batch 0.161s"}
+{"ts": "2026-12-17T22:56:06", "level": "INFO", "logger": "pipeline", "msg": "pipeline finished in 7.9s"}

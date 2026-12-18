@@ -1,0 +1,93 @@
+{
+  "Static_ROAS_Bidder": {
+    "expected": {
+      "auctions_won_pct": 64.03703703703704,
+      "spend": 286832.22322287835,
+      "paid_conversions": 10083.576593605212,
+      "incremental_conversions": 4761.626941767384,
+      "total_net_margin": 307261.3814708071,
+      "incremental_net_margin": -3035.100913491042,
+      "wasted_spend": 147446.00509786134,
+      "distressed_clearance_rate": 0.008938979458067656,
+      "revpam": -0.00416687385499355,
+      "roas_on_spend": 2.071223372389561
+    },
+    "realized": {
+      "auctions_won_pct": 64.03703703703704,
+      "spend": 275841.8347418896,
+      "paid_conversions": 9700.0,
+      "incremental_conversions": 4600.0,
+      "total_net_margin": 225519.51021251187,
+      "incremental_net_margin": -32443.209486616397,
+      "wasted_spend": 152278.3496752683,
+      "distressed_clearance_rate": 0.009353495312117231,
+      "revpam": -0.04454110925305798,
+      "roas_on_spend": 1.817568192379284
+    }
+  },
+  "Heuristic_Rule_Bidder": {
+    "expected": {
+      "auctions_won_pct": 43.47222222222222,
+      "spend": 242563.2105270765,
+      "paid_conversions": 9955.062787424402,
+      "incremental_conversions": 4784.200879915457,
+      "total_net_margin": 344863.4428330186,
+      "incremental_net_margin": 42837.487586561765,
+      "wasted_spend": 102179.13684661133,
+      "distressed_clearance_rate": 0.009439204690316035,
+      "revpam": 0.05881135821370172,
+      "roas_on_spend": 2.421746694742576
+    },
+    "realized": {
+      "auctions_won_pct": 43.47222222222222,
+      "spend": 236424.08065857214,
+      "paid_conversions": 9400.0,
+      "incremental_conversions": 4600.0,
+      "total_net_margin": 249243.71640457166,
+      "incremental_net_margin": 6974.544596701075,
+      "wasted_spend": 110682.05441088324,
+      "distressed_clearance_rate": 0.009353495312117231,
+      "revpam": 0.009575315074796777,
+      "roas_on_spend": 2.0542230542264974
+    }
+  },
+  "GPU_Capacity_Aware_Bidder": {
+    "expected": {
+      "auctions_won_pct": 21.074074074074073,
+      "spend": 146922.65072657357,
+      "paid_conversions": 7472.591295372744,
+      "incremental_conversions": 4600.404542033857,
+      "total_net_margin": 313755.1275865616,
+      "incremental_net_margin": 137610.398631094,
+      "wasted_spend": 30901.899180792316,
+      "distressed_clearance_rate": 0.012219109513625951,
+      "revpam": 0.1889245822708419,
+      "roas_on_spend": 3.1355122987160575
+    },
+    "realized": {
+      "auctions_won_pct": 21.074074074074073,
+      "spend": 138073.9356272529,
+      "paid_conversions": 6300.0,
+      "incremental_conversions": 4000.0,
+      "total_net_margin": 241100.3314768651,
+      "incremental_net_margin": 90770.79928099821,
+      "wasted_spend": 30898.5859414834,
+      "distressed_clearance_rate": 0.01469834977618422,
+      "revpam": 0.12461874616412985,
+      "roas_on_spend": 2.7461683146900677
+    }
+  },
+  "uplift_vs_static": {
+    "incremental_net_margin_delta": 140645.49954458504,
+    "incremental_net_margin_pct": null,
+    "wasted_spend_reduction_pct": 79.0418878013803,
+    "spend_change_pct": -48.77749470553394
+  },
+  "action_mix": {
+    "STANDARD_COMPETITIVE_BID": 0.5168,
+    "SUPPRESS_PRICE_DISADVANTAGE": 0.2985,
+    "THROTTLE_CAPACITY_FULL": 0.1509,
+    "BOOST_DISTRESSED_INVENTORY": 0.0338
+  },
+  "n_test_rows": 10800
+}
