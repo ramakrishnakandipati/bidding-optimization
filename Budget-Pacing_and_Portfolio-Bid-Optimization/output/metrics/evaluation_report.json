@@ -1,0 +1,99 @@
+{
+  "n_scenarios": 2048,
+  "scenarios": {
+    "normal": {
+      "Unpaced": {
+        "total_portfolio_value": 673570.1875,
+        "mean_value": 328.8916931152344,
+        "roas": 3.4446654319763184,
+        "budget_utilization_pct": 101.68063354492188,
+        "early_exhaustion_rate_pct": 46.19140625,
+        "mean_traj_error_pct_of_budget": 13.426054954528809
+      },
+      "Linear": {
+        "total_portfolio_value": 698632.5,
+        "mean_value": 341.129150390625,
+        "roas": 3.698646068572998,
+        "budget_utilization_pct": 98.359130859375,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 6.841556072235107
+      },
+      "PID": {
+        "total_portfolio_value": 735760.5625,
+        "mean_value": 359.2580871582031,
+        "roas": 3.840503692626953,
+        "budget_utilization_pct": 99.59123992919922,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 2.2790632247924805
+      },
+      "SAC": {
+        "total_portfolio_value": 746988.25,
+        "mean_value": 364.7403564453125,
+        "roas": 3.8482413291931152,
+        "budget_utilization_pct": 100.89749145507812,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 1.676782250404358,
+        "guardrail_rates_pct": {
+          "fallback_to_pid": 20.571392059326172,
+          "circuit_breaker": 0.90789794921875,
+          "slew_clamp": 15.268452644348145
+        }
+      },
+      "SAC_vs_PID": {
+        "value_lift_pct": 1.5260056257247925,
+        "value_lift_ci95_pct": 0.10284948584421771,
+        "paired_win_rate_pct": 84.326171875
+      },
+      "SAC_vs_Unpaced": {
+        "value_lift_pct": 10.8998384475708
+      }
+    },
+    "morning_cpc_spike": {
+      "Unpaced": {
+        "total_portfolio_value": 657270.5,
+        "mean_value": 320.932861328125,
+        "roas": 3.397209882736206,
+        "budget_utilization_pct": 100.72542572021484,
+        "early_exhaustion_rate_pct": 22.802734375,
+        "mean_traj_error_pct_of_budget": 8.547375679016113
+      },
+      "Linear": {
+        "total_portfolio_value": 636653.625,
+        "mean_value": 310.86602783203125,
+        "roas": 3.6413910388946533,
+        "budget_utilization_pct": 91.03700256347656,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 4.353918552398682
+      },
+      "PID": {
+        "total_portfolio_value": 712841.25,
+        "mean_value": 348.0670166015625,
+        "roas": 3.721860885620117,
+        "budget_utilization_pct": 99.56370544433594,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 3.5342111587524414
+      },
+      "SAC": {
+        "total_portfolio_value": 725461.1875,
+        "mean_value": 354.2290954589844,
+        "roas": 3.736067295074463,
+        "budget_utilization_pct": 100.92706298828125,
+        "early_exhaustion_rate_pct": 0.0,
+        "mean_traj_error_pct_of_budget": 3.008575439453125,
+        "guardrail_rates_pct": {
+          "fallback_to_pid": 35.323081970214844,
+          "circuit_breaker": 0.9165446162223816,
+          "slew_clamp": 18.46771240234375
+        }
+      },
+      "SAC_vs_PID": {
+        "value_lift_pct": 1.770371437072754,
+        "value_lift_ci95_pct": 0.1119002188071557,
+        "paired_win_rate_pct": 83.203125
+      },
+      "SAC_vs_Unpaced": {
+        "value_lift_pct": 10.374829292297363
+      }
+    }
+  }
+}

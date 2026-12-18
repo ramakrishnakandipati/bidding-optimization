@@ -1,0 +1,340 @@
+{
+  "device": {
+    "cuda": true,
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "total_vram_gb": 24.0,
+    "torch": "2.15.0+cu132",
+    "cuda_version": "13.2",
+    "vram_allocated_mb": 0.0
+  },
+  "quick": false,
+  "data": {
+    "rows": 734400,
+    "campaigns": 510,
+    "days": 60,
+    "total_spend": 3811383.5132265827,
+    "total_revenue": 12096190.631296556
+  },
+  "response_curves": {
+    "revenue_mape": 0.03093566931784153,
+    "cost_mape": 0.014884424395859241,
+    "mroas_mape": 0.09551034867763519,
+    "fit_seconds": 2.5861053466796875,
+    "device": "cuda"
+  },
+  "forecasting": {
+    "xgboost_gpu": {
+      "device": "cuda",
+      "wape_volume": 0.09202411620698316,
+      "wape_pcvr": 0.07319493210037302,
+      "mape_volume": 0.09275811580750967
+    },
+    "lstm_attention": {
+      "wape_volume": 0.08037041380714426,
+      "wape_pcvr": 0.06399625886613385,
+      "mape_volume": 0.08096228105266408
+    }
+  },
+  "portfolio": {
+    "budget": 55000.0,
+    "share_bounds": {
+      "Paid Search": [
+        0.25,
+        0.45
+      ],
+      "Paid Social": [
+        0.15,
+        0.45
+      ],
+      "Hospitality/Travel Metasearch": [
+        0.15,
+        0.5
+      ]
+    },
+    "baseline": {
+      "revenue": 198637.76984123563,
+      "cost": 55000.0,
+      "channels": [
+        {
+          "channel": "Paid Search",
+          "n": 198,
+          "budget": 21773.613057800416,
+          "share": 0.3958838737781894,
+          "revenue": 96074.13439341681,
+          "roas": 4.412411212524885
+        },
+        {
+          "channel": "Paid Social",
+          "n": 162,
+          "budget": 17401.755605819042,
+          "share": 0.3163955564694371,
+          "revenue": 46344.87299641562,
+          "roas": 2.663229736482345
+        },
+        {
+          "channel": "Hospitality/Travel Metasearch",
+          "n": 150,
+          "budget": 15824.631336380544,
+          "share": 0.28772056975237353,
+          "revenue": 56218.7624514032,
+          "roas": 3.552611195570621
+        }
+      ]
+    },
+    "dual_bisection_unconstrained_channels": {
+      "revenue": 204301.73069821548,
+      "cost": 54999.99999852262,
+      "lambda": 1.2895102351228354,
+      "seconds": 0.16925420000916347,
+      "kkt": {
+        "primal_budget_violation": 0.0,
+        "channel_share_violation": 0.0,
+        "stationarity_max_rel": 1.0889483800119948e-12,
+        "stationarity_mean_rel": 1.568404528092768e-13,
+        "bound_sign_conditions_ok": true,
+        "complementary_slackness_budget": 3.4638195441709265e-11,
+        "lambda": 1.2895102351228354,
+        "interior_fraction": 1.0,
+        "channel_mean_mroas": [
+          1.289510235122836,
+          1.289510235122855,
+          1.289510235122833
+        ],
+        "channel_shares": [
+          0.5003153051484324,
+          0.2217368570737869,
+          0.2779478377509189
+        ],
+        "mroas_cv_interior": 2.2342997672437837e-13,
+        "mroas_channel_gap_rel": 1.7047104620680873e-14
+      },
+      "channels": [
+        {
+          "channel": "Paid Search",
+          "n": 198,
+          "budget": 27517.341783163785,
+          "share": 0.5003153051618717,
+          "revenue": 106247.30631732257,
+          "roas": 3.861103559876882
+        },
+        {
+          "channel": "Paid Social",
+          "n": 162,
+          "budget": 12195.52713905828,
+          "share": 0.2217368570797431,
+          "revenue": 41649.204932455716,
+          "roas": 3.415121335679452
+        },
+        {
+          "channel": "Hospitality/Travel Metasearch",
+          "n": 150,
+          "budget": 15287.13107630055,
+          "share": 0.27794783775838516,
+          "revenue": 56405.21944843719,
+          "roas": 3.689719095552304
+        }
+      ]
+    },
+    "primal_dual_pgd_constrained": {
+      "revenue": 203969.62454187975,
+      "cost": 54999.99999999995,
+      "lambda": 1.182984557906445,
+      "seconds": 1.0160646000294946,
+      "iters": 130,
+      "mu_hi": [
+        0.24127258759058884,
+        0.0,
+        0.0
+      ],
+      "mu_lo": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "kkt": {
+        "primal_budget_violation": 0.0,
+        "channel_share_violation": 1.928163786135695e-06,
+        "stationarity_max_rel": 1.4370208672161553e-12,
+        "stationarity_mean_rel": 1.4717328499830432e-13,
+        "bound_sign_conditions_ok": true,
+        "complementary_slackness_budget": 1.0954803365622851e-15,
+        "lambda": 1.182984557906445,
+        "interior_fraction": 1.0,
+        "channel_mean_mroas": [
+          1.424257145497042,
+          1.182984557906416,
+          1.1829845579064329
+        ],
+        "channel_shares": [
+          0.45000192816378615,
+          0.24498547582595984,
+          0.305012596010253
+        ],
+        "mroas_cv_interior": 0.09219350221398137,
+        "mroas_channel_gap_rel": 0.16940240626732186
+      },
+      "channels": [
+        {
+          "channel": "Paid Search",
+          "n": 198,
+          "budget": 24750.106049008253,
+          "share": 0.4500019281637868,
+          "revenue": 102498.18736714762,
+          "roas": 4.141323158946818
+        },
+        {
+          "channel": "Paid Social",
+          "n": 162,
+          "budget": 13474.201170427792,
+          "share": 0.2449854758259601,
+          "revenue": 43228.09871996836,
+          "roas": 3.208212358803302
+        },
+        {
+          "channel": "Hospitality/Travel Metasearch",
+          "n": 150,
+          "budget": 16775.692780563906,
+          "share": 0.3050125960102531,
+          "revenue": 58243.3384547638,
+          "roas": 3.4718887152156097
+        }
+      ]
+    },
+    "revenue_lift_vs_baseline_pct": {
+      "dual": 2.8514017558226135,
+      "pgd": 2.684209908772983
+    },
+    "benchmark": [
+      {
+        "entities": 1000,
+        "dual_cuda_ms": 142.30390003649518,
+        "dual_cuda_mroas_cv": 2.1638376581265157e-13,
+        "dual_cpu_ms": 190.66009996458888,
+        "dual_cpu_mroas_cv": 2.1907282055633568e-13
+      },
+      {
+        "entities": 10000,
+        "dual_cuda_ms": 159.0626999968663,
+        "dual_cuda_mroas_cv": 2.1914689420691246e-13,
+        "dual_cpu_ms": 894.2216000286862,
+        "dual_cpu_mroas_cv": 2.1798653190293467e-13
+      },
+      {
+        "entities": 50000,
+        "dual_cuda_ms": 371.15179997636005,
+        "dual_cuda_mroas_cv": 2.203856639659046e-13,
+        "dual_cpu_ms": 1971.473799960222,
+        "dual_cpu_mroas_cv": 2.201513127300856e-13
+      }
+    ]
+  },
+  "evaluation": {
+    "n_scenarios": 2048,
+    "scenarios": {
+      "normal": {
+        "Unpaced": {
+          "total_portfolio_value": 673570.1875,
+          "mean_value": 328.8916931152344,
+          "roas": 3.4446654319763184,
+          "budget_utilization_pct": 101.68063354492188,
+          "early_exhaustion_rate_pct": 46.19140625,
+          "mean_traj_error_pct_of_budget": 13.426054954528809
+        },
+        "Linear": {
+          "total_portfolio_value": 698632.5,
+          "mean_value": 341.129150390625,
+          "roas": 3.698646068572998,
+          "budget_utilization_pct": 98.359130859375,
+          "early_exhaustion_rate_pct": 0.0,
+          "mean_traj_error_pct_of_budget": 6.841556072235107
+        },
+        "PID": {
+          "total_portfolio_value": 735760.5625,
+          "mean_value": 359.2580871582031,
+          "roas": 3.840503692626953,
+          "budget_utilization_pct": 99.59123992919922,
+          "early_exhaustion_rate_pct": 0.0,
+          "mean_traj_error_pct_of_budget": 2.2790632247924805
+        },
+        "SAC": {
+          "total_portfolio_value": 746988.25,
+          "mean_value": 364.7403564453125,
+          "roas": 3.8482413291931152,
+          "budget_utilization_pct": 100.89749145507812,
+          "early_exhaustion_rate_pct": 0.0,
+          "mean_traj_error_pct_of_budget": 1.676782250404358,
+          "guardrail_rates_pct": {
+            "fallback_to_pid": 20.571392059326172,
+            "circuit_breaker": 0.90789794921875,
+            "slew_clamp": 15.268452644348145
+          }
+        },
+        "SAC_vs_PID": {
+          "value_lift_pct": 1.5260056257247925,
+          "value_lift_ci95_pct": 0.10284948584421771,
+          "paired_win_rate_pct": 84.326171875
+        },
+        "SAC_vs_Unpaced": {
+          "value_lift_pct": 10.8998384475708
+        }
+      },
+      "morning_cpc_spike": {
+        "Unpaced": {
+          "total_portfolio_value": 657270.5,
+          "mean_value": 320.932861328125,
+          "roas": 3.397209882736206,
+          "budget_utilization_pct": 100.72542572021484,
+          "early_exhaustion_rate_pct": 22.802734375,
+          "mean_traj_error_pct_of_budget": 8.547375679016113
+        },
+        "Linear": {
+          "total_portfolio_value": 636653.625,
+          "mean_value": 310.86602783203125,
+          "roas": 3.6413910388946533,
+          "budget_utilization_pct": 91.03700256347656,
+          "early_exhaustion_rate_pct": 0.0,
+          "mean_traj_error_pct_of_budget": 4.353918552398682
+        },
+        "PID": {
+          "total_portfolio_value": 712841.25,
+          "mean_value": 348.0670166015625,
+          "roas": 3.721860885620117,
+          "budget_utilization_pct": 99.56370544433594,
+          "early_exhaustion_rate_pct": 0.0,
+          "mean_traj_error_pct_of_budget": 3.5342111587524414
+        },
+        "SAC": {
+          "total_portfolio_value": 725461.1875,
+          "mean_value": 354.2290954589844,
+          "roas": 3.736067295074463,
+          "budget_utilization_pct": 100.92706298828125,
+          "early_exhaustion_rate_pct": 0.0,
+          "mean_traj_error_pct_of_budget": 3.008575439453125,
+          "guardrail_rates_pct": {
+            "fallback_to_pid": 35.323081970214844,
+            "circuit_breaker": 0.9165446162223816,
+            "slew_clamp": 18.46771240234375
+          }
+        },
+        "SAC_vs_PID": {
+          "value_lift_pct": 1.770371437072754,
+          "value_lift_ci95_pct": 0.1119002188071557,
+          "paired_win_rate_pct": 83.203125
+        },
+        "SAC_vs_Unpaced": {
+          "value_lift_pct": 10.374829292297363
+        }
+      }
+    }
+  },
+  "env_forecast_noise": 0.10046301725893032,
+  "stage_seconds": {
+    "data": 1.3466722965240479,
+    "curves": 3.152231216430664,
+    "forecast": 16.17122220993042,
+    "solver": 9.114280939102173,
+    "sac_train": 135.9115128517151,
+    "evaluation": 2.8429415225982666
+  },
+  "total_seconds": 168.54386711120605
+}

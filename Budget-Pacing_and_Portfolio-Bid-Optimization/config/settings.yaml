@@ -1,0 +1,66 @@
+seed: 42
+paths:
+  data: output/data
+  models: output/models
+  plots: output/plots
+  metrics: output/metrics
+  logs: output/logs
+  screenshots: output/screenshots
+data:
+  n_campaigns: 510
+  n_days: 60
+  channels: [Paid Search, Paid Social, Hospitality/Travel Metasearch]
+  channel_mix: [0.4, 0.3, 0.3]
+  val_days: 12
+curves:
+  epochs: 600
+  lr: 0.05
+  lbfgs_iters: 30
+  gamma_max: 1.0          # gamma<=1 keeps Hill revenue concave on b>0 (documented in README)
+forecaster:
+  lookback: 168
+  horizon: 24
+  hidden: 64
+  heads: 4
+  epochs: 25
+  batch_size: 256
+  lr: 0.002
+  n_series: 24            # aggregated series used for the sequence model
+  xgb: {n_estimators: 300, max_depth: 6, learning_rate: 0.08}
+solver:
+  total_budget: 55000.0
+  bid_min: 0.05
+  bid_max: 20.0
+  channel_share:           # min/max share of total budget per channel
+    "Paid Search": [0.25, 0.45]
+    "Paid Social": [0.15, 0.45]
+    "Hospitality/Travel Metasearch": [0.15, 0.50]
+  tol: 1.0e-6
+  pgd_iters: 1500
+  benchmark_sizes: [1000, 10000, 50000]
+env:
+  steps: 96                # 96 x 15 min
+  n_envs: 1024
+  alpha_min: 0.2
+  alpha_max: 2.0
+  surge_prob: 0.03
+  conv_delay_steps: 8
+sac:
+  hidden: 128
+  gamma: 0.99
+  tau: 0.01
+  lr: 0.0003
+  batch_size: 1024
+  buffer_size: 400000
+  iterations: 4000
+  updates_per_iter: 4
+  warmup_iters: 200
+pid: {kp: 1.2, ki: 0.15, kd: 0.1, cpc_power: 1.0}   # cpc_power: cost-aware feed-forward on live/forecast CPC
+guardrails:
+  slew: 0.15
+  breaker_mult: 1.02
+  cpc_sigma: 3.0
+  cpc_rel_sigma: 0.12     # historical relative std of CPC forecast error
+  fallback_recover_steps: 2
+api: {host: 127.0.0.1, port: 5055}
+ui: {port: 8505}
