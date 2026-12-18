@@ -114,7 +114,8 @@ pip install -r requirements.txt && python -m playwright install chromium
 python scripts/run_pipeline.py            # data → train → evaluate → plots → OCI payloads  (~1.5 min on RTX 3090)
 python -m src.api.app                     # API :5000, docs at /apidocs
 streamlit run ui/streamlit_app.py         # UI :8501
-python scripts/verify_e2e.py              # pytest + live API checks + Playwright screenshots
+python scripts/build_flows.py             # end-to-end flow traces → output/metrics/e2e_flows.{md,json}
+python scripts/verify_e2e.py              # pytest + live API checks + Playwright screenshots (all tabs + 4 flows)
 ```
 Pipeline flags: `--rows N`, `--epochs N`, `--cpu`, `--no-bench`.
 
@@ -136,11 +137,62 @@ Errors are `{"error","details"}` with 422 (validation), 413 (batch > 10,000), 40
 ![swagger](output/screenshots/00_swagger_apidocs.png)
 
 ## UI
+Six tabs: executive overview, live scorer, diagnostics, batch lab, OCI inspector, **end-to-end flow**.
+
 | | |
 |---|---|
 | ![t1](output/screenshots/01_executive_overview.png) | ![t2](output/screenshots/02_live_scorer_waterfall.png) |
 | ![t3](output/screenshots/03_model_diagnostics.png) | ![t4](output/screenshots/04_batch_signal_shaping.png) |
-| ![t5](output/screenshots/05_oci_inspector.png) | |
+| ![t5](output/screenshots/05_oci_inspector.png) | ![t6](output/screenshots/06_end_to_end_flow_A.png) |
+
+## End-to-end flow (Streamlit tab 6)
+
+Tab **6 · End-to-End Flow** traces real holdout conversions through every stage: **1** ingest & features → **2** GPU model scoring → **3** VBB valuation → **4** guardrails → **5** OCI payloads → **6** post-conversion event (RETRACTION / RESTATEMENT / realised outcome). Each stage shows its own metrics, each example and flow ends with overall metrics, and the tab closes with all-example and holdout-wide numbers. Regenerate the full trace with `python scripts/build_flows.py` → [`output/metrics/e2e_flows.md`](output/metrics/e2e_flows.md) / `.json`.
+
+4 flows × 2 examples. Examples are real holdout rows **picked by rule** (illustrative, not random) — the holdout-wide block below is the evidence.
+
+| Flow | Example | P(cancel) | P(repeat) | V_raw → V_bid | Stage 5 payload checks | Stage 6 event | V_actual | VBB error vs gross-signal error |
+|---|---|---|---|---|---|---|---|---|
+| A | A1 · Hospitality, Gold/Platinum loyalty | 0.268 | 0.313 | $534.04 → $534.04 | 6/6 | repeat $0.00 | $563.67 | $29.63 vs $768.10 (96.1% lower) |
+| A | A2 · High-ticket retail, Pro/Flagship | 0.116 | 0.205 | $691.23 → $691.23 | 6/6 | repeat $483.34 | $1,128.55 | $437.32 vs $540.61 (19.1% lower) |
+| B | B1 · Hospitality, refundable + long lead | 0.507 | 0.172 | $301.02 → $301.02 | 6/6 | RETRACTION (−$301.02) | $0.00 | $301.02 vs $1,427.25 (78.9% lower) |
+| B | B2 · Retail, promo-heavy cancel | 0.440 | 0.050 | $74.24 → $74.24 | 6/6 | RETRACTION (−$74.24) | $0.00 | $74.24 vs $634.34 (88.3% lower) |
+| C | C1 · Hospitality Deluxe → Suite | 0.440 | 0.086 | $122.11 → $122.11 | 6/6 | RESTATEMENT 122.11→256.15 (+109.8%) | $204.88 | $82.77 vs $537.75 (84.6% lower) |
+| C | C2 · Retail Mid → Pro | 0.162 | 0.123 | $78.67 → $78.67 | 6/6 | RESTATEMENT 78.67→174.93 (+122.4%) | $84.90 | $6.23 vs $299.00 (97.9% lower) |
+| D | D1 · Floor: negative-margin retail | 0.062 | 0.150 | $-25.42 → $0.50 | 6/6 | clamp: floor | $-29.38 | $29.88 vs $317.10 (90.6% lower) |
+| D | D2 · Cap: whale Penthouse | 0.435 | 0.123 | $2,557.44 → $2,500.00 | 6/6 | clamp: cap | $4,191.66 | $1,691.66 vs $3,485.27 (51.5% lower) |
+
+**Per-flow overall**
+
+| Flow | Σ V_bid | Σ V_actual | MAE VBB | MAE gross signal | payload checks |
+|---|---|---|---|---|---|
+| A · Kept, high-value booking | $1,225.27 | $1,692.22 | $233.47 | $654.36 | 12/12 |
+| B · High cancellation risk → RETRACTION | $375.26 | $0.00 | $187.63 | $1,030.80 | 12/12 |
+| C · Guest upgrade → RESTATEMENT | $200.78 | $289.78 | $44.50 | $418.38 | 12/12 |
+| D · Guardrails: floor & whale cap | $2,500.50 | $4,162.28 | $860.77 | $1,901.19 | 12/12 |
+
+**Overall**
+
+| scope | metric | value |
+|---|---|---|
+| 8 examples | MAE VBB vs gross signal | $331.59 vs $1,001.18 (66.9% lower) |
+| 8 examples | payload schema checks | 48/48 |
+| holdout (n=18,000) | MAE VBB vs gross signal | $125.68 vs $504.15 (75.1% lower) |
+| holdout | Spearman vs V_actual | VBB 0.692 · gross signal 0.590 |
+| holdout | head AUROC cancel / repeat | 0.738 / 0.719 |
+| holdout | value drift ΣV̂/ΣV | 0.959 |
+| holdout | floored / capped share | 13.1% / 0.48% |
+| holdout (sim) | net-margin uplift · profit uplift | +22.1% · +24.3% |
+| holdout (sim) | wasted-spend share gross → VBB | 30.4% → 21.5% |
+| holdout (sim) | tROAS | 4.00 → 1.20 |
+
+Gross-signal error = what a revenue-based system implicitly claims (`|G − V_actual|`); the 8 examples are small by design, so lean on the holdout rows.
+
+| Flow A · kept | Flow B · retraction |
+|---|---|
+| ![A](output/screenshots/06_end_to_end_flow_A.png) | ![B](output/screenshots/06_end_to_end_flow_B.png) |
+| **Flow C · restatement** | **Flow D · guardrails** |
+| ![C](output/screenshots/06_end_to_end_flow_C.png) | ![D](output/screenshots/06_end_to_end_flow_D.png) |
 
 ## tROAS rollout checklist
 - [ ] Conversion action for `V_bid` created **separately** (don't overwrite the gross action) and set as primary only for the test arm.

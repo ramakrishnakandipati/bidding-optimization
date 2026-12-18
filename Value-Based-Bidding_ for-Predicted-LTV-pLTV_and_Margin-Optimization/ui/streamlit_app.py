@@ -17,6 +17,7 @@ import streamlit as st
 
 from src.data.generator import CHANNELS, DEVICES, GEO_TIERS, LOYALTY, TIERS, VERTICALS
 from src.evaluation import metrics as M
+from src.evaluation.flows import build_flows
 from src.utils.device import load_config, out_dir
 from src.valuation.scoring_service import ScoringService
 from src.valuation.vbb_engine import VBBEngine, VBBParams, translate_troas
@@ -49,7 +50,7 @@ st.title("Value-Based Bidding · pLTV & Margin Optimization")
 st.caption(f"Compute: **{dev['device']}** ({dev['gpu'].get('name', 'CPU')}) · serving model: **{dev['serving_model']}** · "
            f"holdout n={len(ho):,} (time-ordered, synthetic data)")
 tabs = st.tabs(["1 · Executive Overview", "2 · Live Scorer & Waterfall", "3 · Model Diagnostics",
-                "4 · Batch & Signal Shaping", "5 · OCI Inspector"])
+                "4 · Batch & Signal Shaping", "5 · OCI Inspector", "6 · End-to-End Flow"])
 layout = dict(template="plotly_white", margin=dict(l=10, r=10, t=40, b=10), height=380)
 
 # ------------------------------------------------------------------ TAB 1
@@ -225,3 +226,75 @@ with tabs[4]:
         col.markdown(f"**{title}**")
         col.json(payload)
         col.download_button("Download JSON", json.dumps(payload, indent=2), fn, "application/json", key=fn)
+
+# ------------------------------------------------------------------ TAB 6
+@st.cache_resource(show_spinner="Tracing flows…")
+def get_flows():
+    return build_flows(svc, ho, rep)
+
+
+def md_table(d: dict) -> str:
+    def f(v):
+        if isinstance(v, bool):
+            return "yes" if v else "no"
+        if isinstance(v, float):
+            return f"{v:,.4g}" if abs(v) < 1 else f"{v:,.2f}"
+        return str(v)
+    rows = "".join(f"<tr><td style='padding:1px 8px 1px 0;color:#555'>{k}</td><td style='padding:1px 0;text-align:right'><b>{f(v)}</b></td></tr>" for k, v in d.items())
+    return f"<table style='width:100%;font-size:12.5px;border-collapse:collapse;line-height:1.25'>{rows}</table>"
+
+
+with tabs[5]:
+    FL = get_flows()
+    ref = FL["holdout"]
+    st.subheader("End-to-end flow: conversion → score → value → guardrails → OCI → post-conversion")
+    st.caption("4 flows × 2 real holdout conversions each (picked by rule, not at random — illustrative; the holdout-wide numbers below are the evidence). "
+               "Every stage shows its own metrics; each example and flow ends with overall metrics.")
+    ids = [f["id"] for f in FL["flows"]]
+    names = {f["id"]: f"{f['id']} · {f['title']}" for f in FL["flows"]}
+    fid = st.radio("Flow", ids, format_func=lambda i: names[i], horizontal=True, key="flow_pick")
+    flow = next(f for f in FL["flows"] if f["id"] == fid)
+    st.info(flow["story"])
+    steps = ["1 Ingest & features", "2 Model scoring", "3 VBB valuation", "4 Guardrails", "5 OCI payloads", "6 Post-conversion"]
+    st.markdown("<div style='display:flex;gap:6px;margin:4px 0 14px'>" + "".join(
+        f"<div style='flex:1;text-align:center;background:#eaf1fd;border:1px solid #c9dafa;border-radius:8px;padding:6px 2px;font-size:13px;color:#1b3f87'>{t}</div>"
+        + ("<div style='align-self:center;color:#8a8f98'>→</div>" if i < 5 else "") for i, t in enumerate(steps)) + "</div>", unsafe_allow_html=True)
+    cols = st.columns(len(flow["examples"]))
+    for col, exm in zip(cols, flow["examples"]):
+        with col:
+            st.markdown(f"#### {exm['label']}")
+            st.caption(exm["conversion_id"])
+            for stg in exm["stages"]:
+                with st.container(border=True):
+                    st.markdown(f"**{stg['stage']}** — {stg['summary']}")
+                    st.markdown(md_table(stg["metrics"]), unsafe_allow_html=True)
+                    if stg.get("payload"):
+                        with st.expander("payload JSON"):
+                            st.json(stg["payload"])
+            with st.container(border=True):
+                st.markdown("**Overall · this example**")
+                st.markdown(md_table(exm["overall"]), unsafe_allow_html=True)
+    st.markdown(f"### Flow {fid} overall")
+    k = st.columns(len(flow["overall"]))
+    for c, (kk, vv) in zip(k, flow["overall"].items()):
+        c.metric(kk, f"{vv:,.2f}" if isinstance(vv, float) else str(vv))
+    st.markdown("### Overall · all 8 examples vs holdout-wide")
+    rows = [(e["label"].split(" · ")[0], e["overall"]) for f in FL["flows"] for e in f["examples"]]
+    fig = go.Figure()
+    fig.add_bar(x=[r[0] for r in rows], y=[r[1]["gross signal $"] for r in rows], name="Gross signal", marker_color=GRAY)
+    fig.add_bar(x=[r[0] for r in rows], y=[r[1]["V_bid $"] for r in rows], name="VBB value sent", marker_color=GREEN)
+    fig.add_bar(x=[r[0] for r in rows], y=[r[1]["V_actual $"] for r in rows], name="Realised net margin", marker_color=BLUE)
+    fig.update_layout(barmode="group", title="Signal sent to the platform vs what the order actually earned ($)", **layout)
+    st.plotly_chart(fig, width="stretch")
+    oe = FL["overall_examples"]
+    k = st.columns(4)
+    k[0].metric("Examples: MAE, VBB vs gross signal", f"${oe['MAE VBB $']:,.0f} vs ${oe['MAE gross signal $']:,.0f}", oe["error reduction vs gross"] + " lower error", delta_color="normal")
+    k[1].metric("Examples: payload schema checks", oe["payload schema checks"])
+    k[2].metric("Holdout: MAE VBB vs gross signal", f"${ref['mae_vbb']:,.0f} vs ${ref['mae_gross_signal']:,.0f}",
+                f"{(1 - ref['mae_vbb']/ref['mae_gross_signal'])*100:.1f}% lower error", delta_color="normal")
+    k[3].metric("Holdout: Spearman vs V_actual", f"{ref['spearman_vbb']:.3f} VBB", f"gross signal {ref['spearman_gross']:.3f}", delta_color="off")
+    k = st.columns(4)
+    k[0].metric("Holdout: net-margin uplift (sim)", f"{ref['net_margin_uplift_pct']*100:+.1f}%", f"profit {ref['net_profit_uplift_pct']*100:+.1f}%")
+    k[1].metric("Holdout: wasted-spend share", f"{ref['wasted_share_vbb']*100:.1f}%", f"{(ref['wasted_share_vbb']-ref['wasted_share_gross'])*100:+.1f} pp vs gross", delta_color="inverse")
+    k[2].metric("Holdout: net-margin ROAS", f"{ref['net_margin_roas_vbb']:.2f}", f"gross bidding {ref['net_margin_roas_gross']:.2f}", delta_color="off")
+    k[3].metric("tROAS recalibration", f"{ref['gross_troas']:.2f} → {ref['net_troas']:.2f}")

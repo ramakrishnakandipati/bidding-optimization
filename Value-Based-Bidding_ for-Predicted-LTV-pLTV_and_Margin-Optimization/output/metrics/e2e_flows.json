@@ -1,0 +1,1304 @@
+{
+  "flows": [
+    {
+      "id": "A",
+      "title": "Kept, high-value booking",
+      "story": "A healthy conversion is scored, uploaded at its margin-based value and is never cancelled; the 90-day repeat is the upside.",
+      "examples": [
+        {
+          "label": "A1 \u00b7 Hospitality, Gold/Platinum loyalty",
+          "conversion_id": "CNV-00085757",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "Hospitality \u00b7 Suite/Pro \u00b7 Paid Search Non-Brand \u00b7 lead 18d \u00b7 promo 0%",
+              "metrics": {
+                "gross_value $": 1331.77,
+                "margin rate": 0.484,
+                "variable cost $": 80.77,
+                "immediate margin before risk $": 563.67,
+                "margin / gross": 0.423,
+                "lead time (d)": 18,
+                "refundable": 1,
+                "promo %": 0.0
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.2682,
+                "holdout observed cancel rate @ this P": 0.2863,
+                "P(repeat | stay)": 0.313,
+                "holdout observed repeat rate @ this P": 0.2963,
+                "E[repeat margin] $": 589.53,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 67.8
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 412.51,
+                "cancel haircut $": 151.17,
+                "pLTV uplift (\u03b3=0.90) $": 121.54,
+                "V_raw $": 534.04,
+                "V_raw percentile in holdout": "88.8%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: none",
+              "metrics": {
+                "V_raw $": 534.04,
+                "V_bid $": 534.04,
+                "clamped": false,
+                "clamp reason": "none",
+                "clamp adjustment $": -0.0,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ701661712381",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2024-12-12 04:46:30+00:00",
+                      "conversionValue": 534.04,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00085757",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "c24a18908f41a0c9e566fd3ac6ddf5f2336f07de21724ce0a47c5dcd2b110068"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1733978790,
+                      "event_id": "CNV-00085757",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "c24a18908f41a0c9e566fd3ac6ddf5f2336f07de21724ce0a47c5dcd2b110068"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 534.04,
+                        "currency": "USD",
+                        "predicted_ltv": 121.54,
+                        "order_id": "CNV-00085757"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "No adjustment (booking kept)",
+              "metrics": {
+                "realised repeat margin 90d $": 0.0,
+                "repeat happened": false,
+                "pLTV predicted $": 121.54
+              },
+              "payload": null
+            }
+          ],
+          "overall": {
+            "V_bid $": 534.04,
+            "V_actual $": 563.67,
+            "gross signal $": 1331.77,
+            "|V_bid \u2212 V_actual| $": 29.63,
+            "|gross \u2212 V_actual| $": 768.1,
+            "error reduction vs gross": "96.1%",
+            "V_bid / V_actual": 0.947,
+            "stage checks passed": "6/6 payload \u00b7 unclamped",
+            "end-to-end ms": 67.8
+          }
+        },
+        {
+          "label": "A2 \u00b7 High-ticket retail, Pro/Flagship",
+          "conversion_id": "CNV-00027885",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "High-Ticket Retail \u00b7 Penthouse/Flagship \u00b7 Paid Search Brand \u00b7 lead 21d \u00b7 promo 0%",
+              "metrics": {
+                "gross_value $": 1669.16,
+                "margin rate": 0.441,
+                "variable cost $": 90.39,
+                "immediate margin before risk $": 645.21,
+                "margin / gross": 0.387,
+                "lead time (d)": 21,
+                "refundable": 0,
+                "promo %": 0.0
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.1155,
+                "holdout observed cancel rate @ this P": 0.1266,
+                "P(repeat | stay)": 0.2049,
+                "holdout observed repeat rate @ this P": 0.199,
+                "E[repeat margin] $": 738.83,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 20.2
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 570.71,
+                "cancel haircut $": 74.5,
+                "pLTV uplift (\u03b3=0.90) $": 120.53,
+                "V_raw $": 691.23,
+                "V_raw percentile in holdout": "91.9%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: none",
+              "metrics": {
+                "V_raw $": 691.23,
+                "V_bid $": 691.23,
+                "clamped": false,
+                "clamp reason": "none",
+                "clamp adjustment $": -0.0,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ757175188707",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2024-12-12 07:19:14+00:00",
+                      "conversionValue": 691.23,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00027885",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "bc4c183361847d65dea8edf14afab103b704c117346c0a142a52b08848a26eec"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1733987954,
+                      "event_id": "CNV-00027885",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "bc4c183361847d65dea8edf14afab103b704c117346c0a142a52b08848a26eec"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 691.23,
+                        "currency": "USD",
+                        "predicted_ltv": 120.53,
+                        "order_id": "CNV-00027885"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "No adjustment (booking kept)",
+              "metrics": {
+                "realised repeat margin 90d $": 483.34,
+                "repeat happened": true,
+                "pLTV predicted $": 120.53
+              },
+              "payload": null
+            }
+          ],
+          "overall": {
+            "V_bid $": 691.23,
+            "V_actual $": 1128.55,
+            "gross signal $": 1669.16,
+            "|V_bid \u2212 V_actual| $": 437.32,
+            "|gross \u2212 V_actual| $": 540.61,
+            "error reduction vs gross": "19.1%",
+            "V_bid / V_actual": 0.612,
+            "stage checks passed": "6/6 payload \u00b7 unclamped",
+            "end-to-end ms": 20.2
+          }
+        }
+      ],
+      "overall": {
+        "examples": 2,
+        "\u03a3 V_bid $": 1225.27,
+        "\u03a3 V_actual $": 1692.22,
+        "MAE VBB $": 233.47,
+        "MAE gross signal $": 654.36,
+        "payload checks": "12/12"
+      }
+    },
+    {
+      "id": "B",
+      "title": "High cancellation risk \u2192 RETRACTION",
+      "story": "A refundable, long-lead, promo-heavy booking is haircut at upload time; when it later cancels, a RETRACTION removes the value.",
+      "examples": [
+        {
+          "label": "B1 \u00b7 Hospitality, refundable + long lead",
+          "conversion_id": "CNV-00006541",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "Hospitality \u00b7 Suite/Pro \u00b7 Performance Max \u00b7 lead 45d \u00b7 promo 4%",
+              "metrics": {
+                "gross_value $": 1427.25,
+                "margin rate": 0.442,
+                "variable cost $": 93.77,
+                "immediate margin before risk $": 537.22,
+                "margin / gross": 0.376,
+                "lead time (d)": 45,
+                "refundable": 1,
+                "promo %": 4.1
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.5073,
+                "holdout observed cancel rate @ this P": 0.5124,
+                "P(repeat | stay)": 0.1722,
+                "holdout observed repeat rate @ this P": 0.1588,
+                "E[repeat margin] $": 475.96,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 18.9
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 264.68,
+                "cancel haircut $": 272.54,
+                "pLTV uplift (\u03b3=0.90) $": 36.34,
+                "V_raw $": 301.02,
+                "V_raw percentile in holdout": "80.5%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: none",
+              "metrics": {
+                "V_raw $": 301.02,
+                "V_bid $": 301.02,
+                "clamped": false,
+                "clamp reason": "none",
+                "clamp adjustment $": 0.0,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ331700004032",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2024-12-12 09:43:53+00:00",
+                      "conversionValue": 301.02,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00006541",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "717dbcac1986de314808ad93251884fff2ef9251276787d8be270210759bfa70"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1733996633,
+                      "event_id": "CNV-00006541",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "717dbcac1986de314808ad93251884fff2ef9251276787d8be270210759bfa70"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 301.02,
+                        "currency": "USD",
+                        "predicted_ltv": 36.34,
+                        "order_id": "CNV-00006541"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "Cancellation \u2192 RETRACTION",
+              "metrics": {
+                "value removed (V_bid) $": 301.02,
+                "value a gross-bidding system would retract $": 1427.25,
+                "over-credit avoided vs gross $": 1126.23,
+                "residual value after retraction $": 0.0
+              },
+              "payload": {
+                "customerId": "1234567890",
+                "conversionAdjustments": [
+                  {
+                    "conversionAction": "customers/1234567890/conversionActions/987654321",
+                    "adjustmentType": "RETRACTION",
+                    "adjustmentDateTime": "2024-12-29 09:43:53+00:00",
+                    "orderId": "CNV-00006541",
+                    "gclidDateTimePair": {
+                      "gclid": "Cj0KCQ331700004032",
+                      "conversionDateTime": "2024-12-12 09:43:53+00:00"
+                    }
+                  }
+                ],
+                "partialFailure": true
+              }
+            }
+          ],
+          "overall": {
+            "V_bid $": 301.02,
+            "V_actual $": 0.0,
+            "gross signal $": 1427.25,
+            "|V_bid \u2212 V_actual| $": 301.02,
+            "|gross \u2212 V_actual| $": 1427.25,
+            "error reduction vs gross": "78.9%",
+            "V_bid / V_actual": "n/a (V_actual = 0)",
+            "stage checks passed": "6/6 payload \u00b7 unclamped",
+            "end-to-end ms": 18.9
+          }
+        },
+        {
+          "label": "B2 \u00b7 Retail, promo-heavy cancel",
+          "conversion_id": "CNV-00110109",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "High-Ticket Retail \u00b7 Suite/Pro \u00b7 Performance Max \u00b7 lead 24d \u00b7 promo 24%",
+              "metrics": {
+                "gross_value $": 634.34,
+                "margin rate": 0.262,
+                "variable cost $": 41.02,
+                "immediate margin before risk $": 125.11,
+                "margin / gross": 0.197,
+                "lead time (d)": 24,
+                "refundable": 1,
+                "promo %": 23.8
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.4404,
+                "holdout observed cancel rate @ this P": 0.4489,
+                "P(repeat | stay)": 0.0504,
+                "holdout observed repeat rate @ this P": 0.0688,
+                "E[repeat margin] $": 166.57,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 18.3
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 70.01,
+                "cancel haircut $": 55.1,
+                "pLTV uplift (\u03b3=0.90) $": 4.22,
+                "V_raw $": 74.24,
+                "V_raw percentile in holdout": "52.7%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: none",
+              "metrics": {
+                "V_raw $": 74.24,
+                "V_bid $": 74.24,
+                "clamped": false,
+                "clamp reason": "none",
+                "clamp adjustment $": 0.0,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ541759907136",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2024-12-12 08:36:02+00:00",
+                      "conversionValue": 74.24,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00110109",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "5684afb538e645f13b3b4626c441e60316a18d7aa9c0e2362d4dfdf8b207dd67"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1733992562,
+                      "event_id": "CNV-00110109",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "5684afb538e645f13b3b4626c441e60316a18d7aa9c0e2362d4dfdf8b207dd67"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 74.24,
+                        "currency": "USD",
+                        "predicted_ltv": 4.22,
+                        "order_id": "CNV-00110109"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "Cancellation \u2192 RETRACTION",
+              "metrics": {
+                "value removed (V_bid) $": 74.24,
+                "value a gross-bidding system would retract $": 634.34,
+                "over-credit avoided vs gross $": 560.1,
+                "residual value after retraction $": 0.0
+              },
+              "payload": {
+                "customerId": "1234567890",
+                "conversionAdjustments": [
+                  {
+                    "conversionAction": "customers/1234567890/conversionActions/987654321",
+                    "adjustmentType": "RETRACTION",
+                    "adjustmentDateTime": "2024-12-29 08:36:02+00:00",
+                    "orderId": "CNV-00110109",
+                    "gclidDateTimePair": {
+                      "gclid": "Cj0KCQ541759907136",
+                      "conversionDateTime": "2024-12-12 08:36:02+00:00"
+                    }
+                  }
+                ],
+                "partialFailure": true
+              }
+            }
+          ],
+          "overall": {
+            "V_bid $": 74.24,
+            "V_actual $": 0.0,
+            "gross signal $": 634.34,
+            "|V_bid \u2212 V_actual| $": 74.24,
+            "|gross \u2212 V_actual| $": 634.34,
+            "error reduction vs gross": "88.3%",
+            "V_bid / V_actual": "n/a (V_actual = 0)",
+            "stage checks passed": "6/6 payload \u00b7 unclamped",
+            "end-to-end ms": 18.3
+          }
+        }
+      ],
+      "overall": {
+        "examples": 2,
+        "\u03a3 V_bid $": 375.26,
+        "\u03a3 V_actual $": 0.0,
+        "MAE VBB $": 187.63,
+        "MAE gross signal $": 1030.8,
+        "payload checks": "12/12"
+      }
+    },
+    {
+      "id": "C",
+      "title": "Guest upgrade \u2192 RESTATEMENT",
+      "story": "After upload the guest/customer upgrades tier; the order is re-scored and a RESTATEMENT raises the uploaded value.",
+      "examples": [
+        {
+          "label": "C1 \u00b7 Hospitality Deluxe \u2192 Suite",
+          "conversion_id": "CNV-00053753",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "Hospitality \u00b7 Deluxe/Mid \u00b7 Performance Max \u00b7 lead 4d \u00b7 promo 9%",
+              "metrics": {
+                "gross_value $": 742.63,
+                "margin rate": 0.385,
+                "variable cost $": 81.18,
+                "immediate margin before risk $": 204.88,
+                "margin / gross": 0.276,
+                "lead time (d)": 4,
+                "refundable": 1,
+                "promo %": 8.9
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.4404,
+                "holdout observed cancel rate @ this P": 0.4494,
+                "P(repeat | stay)": 0.0855,
+                "holdout observed repeat rate @ this P": 0.0873,
+                "E[repeat margin] $": 173.45,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 18.4
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 114.65,
+                "cancel haircut $": 90.23,
+                "pLTV uplift (\u03b3=0.90) $": 7.46,
+                "V_raw $": 122.11,
+                "V_raw percentile in holdout": "62.6%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: none",
+              "metrics": {
+                "V_raw $": 122.11,
+                "V_bid $": 122.11,
+                "clamped": false,
+                "clamp reason": "none",
+                "clamp adjustment $": -0.0,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ998357635383",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2024-12-12 05:27:41+00:00",
+                      "conversionValue": 122.11,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00053753",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "df9813fc2649053b9f35495f983ad7b8148832d7361de3ca67804d4124258ed8"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1733981261,
+                      "event_id": "CNV-00053753",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "df9813fc2649053b9f35495f983ad7b8148832d7361de3ca67804d4124258ed8"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 122.11,
+                        "currency": "USD",
+                        "predicted_ltv": 7.46,
+                        "order_id": "CNV-00053753"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "Upgrade Deluxe/Mid \u2192 Suite/Pro \u2192 RESTATEMENT",
+              "metrics": {
+                "upgraded gross $": 1136.81,
+                "upgraded P(cancel)": 0.4437,
+                "original V_bid $": 122.11,
+                "restated V_bid $": 256.15,
+                "\u0394 value $": 134.04,
+                "\u0394 value %": "+109.8%"
+              },
+              "payload": {
+                "customerId": "1234567890",
+                "conversionAdjustments": [
+                  {
+                    "conversionAction": "customers/1234567890/conversionActions/987654321",
+                    "adjustmentType": "RESTATEMENT",
+                    "adjustmentDateTime": "2024-12-15 05:27:41+00:00",
+                    "orderId": "CNV-00053753",
+                    "gclidDateTimePair": {
+                      "gclid": "Cj0KCQ998357635383",
+                      "conversionDateTime": "2024-12-12 05:27:41+00:00"
+                    },
+                    "restatementValue": {
+                      "adjustedValue": 256.15,
+                      "currencyCode": "USD"
+                    }
+                  }
+                ],
+                "partialFailure": true
+              }
+            }
+          ],
+          "overall": {
+            "V_bid $": 122.11,
+            "V_actual $": 204.88,
+            "gross signal $": 742.63,
+            "|V_bid \u2212 V_actual| $": 82.77,
+            "|gross \u2212 V_actual| $": 537.75,
+            "error reduction vs gross": "84.6%",
+            "V_bid / V_actual": 0.596,
+            "stage checks passed": "6/6 payload \u00b7 unclamped",
+            "end-to-end ms": 18.4
+          }
+        },
+        {
+          "label": "C2 \u00b7 Retail Mid \u2192 Pro",
+          "conversion_id": "CNV-00104310",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "High-Ticket Retail \u00b7 Deluxe/Mid \u00b7 Paid Search Brand \u00b7 lead 6d \u00b7 promo 0%",
+              "metrics": {
+                "gross_value $": 383.9,
+                "margin rate": 0.311,
+                "variable cost $": 34.38,
+                "immediate margin before risk $": 84.9,
+                "margin / gross": 0.221,
+                "lead time (d)": 6,
+                "refundable": 1,
+                "promo %": 0.0
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.1624,
+                "holdout observed cancel rate @ this P": 0.157,
+                "P(repeat | stay)": 0.1233,
+                "holdout observed repeat rate @ this P": 0.1203,
+                "E[repeat margin] $": 81.35,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 18.3
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 71.11,
+                "cancel haircut $": 13.79,
+                "pLTV uplift (\u03b3=0.90) $": 7.56,
+                "V_raw $": 78.67,
+                "V_raw percentile in holdout": "54.0%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: none",
+              "metrics": {
+                "V_raw $": 78.67,
+                "V_bid $": 78.67,
+                "clamped": false,
+                "clamp reason": "none",
+                "clamp adjustment $": -0.0,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ466441775809",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2024-12-12 03:02:15+00:00",
+                      "conversionValue": 78.67,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00104310",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "d066a7ce3b70d8d76fb2cb601cc9275a8b033f9c15b9fe457365f93f48953fb8"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1733972535,
+                      "event_id": "CNV-00104310",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "d066a7ce3b70d8d76fb2cb601cc9275a8b033f9c15b9fe457365f93f48953fb8"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 78.67,
+                        "currency": "USD",
+                        "predicted_ltv": 7.56,
+                        "order_id": "CNV-00104310"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "Upgrade Deluxe/Mid \u2192 Suite/Pro \u2192 RESTATEMENT",
+              "metrics": {
+                "upgraded gross $": 616.66,
+                "upgraded P(cancel)": 0.1624,
+                "original V_bid $": 78.67,
+                "restated V_bid $": 174.93,
+                "\u0394 value $": 96.26,
+                "\u0394 value %": "+122.4%"
+              },
+              "payload": {
+                "customerId": "1234567890",
+                "conversionAdjustments": [
+                  {
+                    "conversionAction": "customers/1234567890/conversionActions/987654321",
+                    "adjustmentType": "RESTATEMENT",
+                    "adjustmentDateTime": "2024-12-15 03:02:15+00:00",
+                    "orderId": "CNV-00104310",
+                    "gclidDateTimePair": {
+                      "gclid": "Cj0KCQ466441775809",
+                      "conversionDateTime": "2024-12-12 03:02:15+00:00"
+                    },
+                    "restatementValue": {
+                      "adjustedValue": 174.93,
+                      "currencyCode": "USD"
+                    }
+                  }
+                ],
+                "partialFailure": true
+              }
+            }
+          ],
+          "overall": {
+            "V_bid $": 78.67,
+            "V_actual $": 84.9,
+            "gross signal $": 383.9,
+            "|V_bid \u2212 V_actual| $": 6.23,
+            "|gross \u2212 V_actual| $": 299.0,
+            "error reduction vs gross": "97.9%",
+            "V_bid / V_actual": 0.927,
+            "stage checks passed": "6/6 payload \u00b7 unclamped",
+            "end-to-end ms": 18.3
+          }
+        }
+      ],
+      "overall": {
+        "examples": 2,
+        "\u03a3 V_bid $": 200.78,
+        "\u03a3 V_actual $": 289.78,
+        "MAE VBB $": 44.5,
+        "MAE gross signal $": 418.38,
+        "payload checks": "12/12"
+      }
+    },
+    {
+      "id": "D",
+      "title": "Guardrails: floor & whale cap",
+      "story": "Negative-margin conversions are floored to V_min so tROAS keeps them; whale outliers are capped at V_max to protect pacing.",
+      "examples": [
+        {
+          "label": "D1 \u00b7 Floor: negative-margin retail",
+          "conversion_id": "CNV-00041088",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "High-Ticket Retail \u00b7 Standard/Base \u00b7 Paid Search Brand \u00b7 lead 6d \u00b7 promo 2%",
+              "metrics": {
+                "gross_value $": 287.72,
+                "margin rate": 0.12,
+                "variable cost $": 63.91,
+                "immediate margin before risk $": -29.38,
+                "margin / gross": -0.102,
+                "lead time (d)": 6,
+                "refundable": 0,
+                "promo %": 1.6
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.062,
+                "holdout observed cancel rate @ this P": 0.073,
+                "P(repeat | stay)": 0.1504,
+                "holdout observed repeat rate @ this P": 0.1411,
+                "E[repeat margin] $": 16.86,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 18.3
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": -27.56,
+                "cancel haircut $": -1.82,
+                "pLTV uplift (\u03b3=0.90) $": 2.14,
+                "V_raw $": -25.42,
+                "V_raw percentile in holdout": "0.0%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: floor",
+              "metrics": {
+                "V_raw $": -25.42,
+                "V_bid $": 0.5,
+                "clamped": true,
+                "clamp reason": "floor",
+                "clamp adjustment $": 25.92,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ362058613004",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2025-01-30 09:27:22+00:00",
+                      "conversionValue": 0.5,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00041088",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "251ebc66151d799770bb7780aa27692fd9e81874d0ce4e19c24c05d8a78e747b"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1738229242,
+                      "event_id": "CNV-00041088",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "251ebc66151d799770bb7780aa27692fd9e81874d0ce4e19c24c05d8a78e747b"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 0.5,
+                        "currency": "USD",
+                        "predicted_ltv": 2.14,
+                        "order_id": "CNV-00041088"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "No adjustment (booking kept)",
+              "metrics": {
+                "realised repeat margin 90d $": 0.0,
+                "repeat happened": false,
+                "pLTV predicted $": 2.14
+              },
+              "payload": null
+            }
+          ],
+          "overall": {
+            "V_bid $": 0.5,
+            "V_actual $": -29.38,
+            "gross signal $": 287.72,
+            "|V_bid \u2212 V_actual| $": 29.88,
+            "|gross \u2212 V_actual| $": 317.1,
+            "error reduction vs gross": "90.6%",
+            "V_bid / V_actual": "n/a (V_actual = 0)",
+            "stage checks passed": "6/6 payload \u00b7 clamped",
+            "end-to-end ms": 18.3
+          }
+        },
+        {
+          "label": "D2 \u00b7 Cap: whale Penthouse",
+          "conversion_id": "CNV-00038444",
+          "stages": [
+            {
+              "stage": "1 \u00b7 Ingest & features",
+              "summary": "Hospitality \u00b7 Penthouse/Flagship \u00b7 Paid Search Non-Brand \u00b7 lead 3d \u00b7 promo 0%",
+              "metrics": {
+                "gross_value $": 7676.93,
+                "margin rate": 0.589,
+                "variable cost $": 330.05,
+                "immediate margin before risk $": 4191.66,
+                "margin / gross": 0.546,
+                "lead time (d)": 3,
+                "refundable": 1,
+                "promo %": 0.0
+              }
+            },
+            {
+              "stage": "2 \u00b7 Model scoring (GPU)",
+              "summary": "xgboost hurdle: P(cancel), P(repeat | stay), E[repeat margin]",
+              "metrics": {
+                "P(cancel)": 0.4353,
+                "holdout observed cancel rate @ this P": 0.4497,
+                "P(repeat | stay)": 0.1233,
+                "holdout observed repeat rate @ this P": 0.1203,
+                "E[repeat margin] $": 3040.72,
+                "head AUROC cancel / repeat": "0.738 / 0.719",
+                "head Brier cancel / repeat": "0.160 / 0.131",
+                "calibration drift cancel / repeat": "1.001 / 0.974",
+                "inference latency ms": 18.3
+              }
+            },
+            {
+              "stage": "3 \u00b7 VBB valuation",
+              "summary": "V_raw = (G\u00b7M \u2212 C)(1\u2212Pc) + (1\u2212Pc)\u00b7Pr\u00b7E[M]\u00b7\u03b3",
+              "metrics": {
+                "immediate net margin $": 2366.84,
+                "cancel haircut $": 1824.82,
+                "pLTV uplift (\u03b3=0.90) $": 190.59,
+                "V_raw $": 2557.44,
+                "V_raw percentile in holdout": "99.5%",
+                "holdout Spearman(V\u0302, V_actual)": 0.692,
+                "holdout top-decile lift": 5.64,
+                "holdout value drift \u03a3V\u0302/\u03a3V": 0.959
+              }
+            },
+            {
+              "stage": "4 \u00b7 Guardrails",
+              "summary": "clamp to [$0.50, $2,500] \u00b7 reason: cap",
+              "metrics": {
+                "V_raw $": 2557.44,
+                "V_bid $": 2500.0,
+                "clamped": true,
+                "clamp reason": "cap",
+                "clamp adjustment $": -57.44,
+                "holdout floored share": "13.1%",
+                "holdout capped share": "0.48%"
+              }
+            },
+            {
+              "stage": "5 \u00b7 OCI payloads",
+              "summary": "Google UploadClickConversions + Meta CAPI Purchase",
+              "metrics": {
+                "schema checks passed": "6/6",
+                "google required keys": "\u2713",
+                "google datetime format": "\u2713",
+                "google value == V_bid": "\u2713",
+                "identifier is SHA-256": "\u2713",
+                "meta Purchase + value": "\u2713",
+                "meta predicted_ltv present": "\u2713"
+              },
+              "payload": {
+                "google": {
+                  "customerId": "1234567890",
+                  "conversions": [
+                    {
+                      "gclid": "Cj0KCQ467111559994",
+                      "conversionAction": "customers/1234567890/conversionActions/987654321",
+                      "conversionDateTime": "2025-02-13 08:31:05+00:00",
+                      "conversionValue": 2500.0,
+                      "currencyCode": "USD",
+                      "orderId": "CNV-00038444",
+                      "userIdentifiers": [
+                        {
+                          "hashedEmail": "562ac79ffc191a83aac9a4fffb9a88ee7aeac43bd0b6059fadb3cd1ac36cc9d4"
+                        }
+                      ]
+                    }
+                  ],
+                  "partialFailure": true,
+                  "validateOnly": false
+                },
+                "meta": {
+                  "data": [
+                    {
+                      "event_name": "Purchase",
+                      "event_time": 1739435465,
+                      "event_id": "CNV-00038444",
+                      "action_source": "website",
+                      "event_source_url": "https://www.example.com/checkout",
+                      "user_data": {
+                        "em": [
+                          "562ac79ffc191a83aac9a4fffb9a88ee7aeac43bd0b6059fadb3cd1ac36cc9d4"
+                        ]
+                      },
+                      "custom_data": {
+                        "value": 2500.0,
+                        "currency": "USD",
+                        "predicted_ltv": 190.59,
+                        "order_id": "CNV-00038444"
+                      }
+                    }
+                  ],
+                  "pixel_id": "PIXEL_ID_PLACEHOLDER"
+                }
+              }
+            },
+            {
+              "stage": "6 \u00b7 Post-conversion event",
+              "summary": "No adjustment (booking kept)",
+              "metrics": {
+                "realised repeat margin 90d $": 0.0,
+                "repeat happened": false,
+                "pLTV predicted $": 190.59
+              },
+              "payload": null
+            }
+          ],
+          "overall": {
+            "V_bid $": 2500.0,
+            "V_actual $": 4191.66,
+            "gross signal $": 7676.93,
+            "|V_bid \u2212 V_actual| $": 1691.66,
+            "|gross \u2212 V_actual| $": 3485.27,
+            "error reduction vs gross": "51.5%",
+            "V_bid / V_actual": 0.596,
+            "stage checks passed": "6/6 payload \u00b7 clamped",
+            "end-to-end ms": 18.3
+          }
+        }
+      ],
+      "overall": {
+        "examples": 2,
+        "\u03a3 V_bid $": 2500.5,
+        "\u03a3 V_actual $": 4162.28,
+        "MAE VBB $": 860.77,
+        "MAE gross signal $": 1901.19,
+        "payload checks": "12/12"
+      }
+    }
+  ],
+  "overall_examples": {
+    "examples": 8,
+    "MAE VBB $": 331.59,
+    "MAE gross signal $": 1001.18,
+    "error reduction vs gross": "66.9%",
+    "payload schema checks": "48/48",
+    "mean P(cancel) of examples": 0.304,
+    "actual cancel share of examples": 0.25
+  },
+  "holdout": {
+    "model": "xgboost",
+    "n_holdout": 18000,
+    "auroc_cancel": 0.7377669022198289,
+    "brier_cancel": 0.16047973930835724,
+    "drift_cancel": 1.0005818605422974,
+    "auroc_repeat": 0.719427342211939,
+    "brier_repeat": 0.13082344830036163,
+    "drift_repeat": 0.9743075966835022,
+    "tweedie_deviance": 7.178487457528117,
+    "spearman_vbb": 0.6916064168320323,
+    "spearman_gross": 0.5895632935345341,
+    "mae_vbb": 125.67939555555556,
+    "mae_gross_signal": 504.1548433333333,
+    "value_drift": 0.9592808691493109,
+    "floored_share": 0.13133333333333333,
+    "capped_share": 0.0047777777777777775,
+    "top_decile_lift": 5.643214307638712,
+    "net_margin_uplift_pct": 0.22146925651897997,
+    "net_profit_uplift_pct": 0.2434265101299234,
+    "wasted_share_gross": 0.304149620521902,
+    "wasted_share_vbb": 0.21546809265423986,
+    "net_margin_roas_gross": 11.10907859114117,
+    "net_margin_roas_vbb": 13.576163592520121,
+    "net_troas": 1.1986999422245457,
+    "gross_troas": 4.0
+  }
+}

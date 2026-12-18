@@ -5,35 +5,35 @@ WARNING: This is a development server. Do not use it in a production deployment.
  * Running on http://127.0.0.1:5000
  * Running on http://192.168.1.92:5000
 Press CTRL+C to quit
-17:35:26 | INFO    | vbb.api | GET /api/v1/health 200 0.5ms
-127.0.0.1 - - [17/Dec/2026 17:35:26] "GET /api/v1/health HTTP/1.1" 200 -
-17:35:28 | INFO    | vbb.api | GET /api/v1/health 200 0.3ms
-127.0.0.1 - - [17/Dec/2026 17:35:28] "GET /api/v1/health HTTP/1.1" 200 -
-[17:35:30] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\common\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+19:32:07 | INFO    | vbb.api | GET /api/v1/health 200 0.3ms
+127.0.0.1 - - [17/Dec/2026 19:32:07] "GET /api/v1/health HTTP/1.1" 200 -
+19:32:09 | INFO    | vbb.api | GET /api/v1/health 200 0.6ms
+127.0.0.1 - - [17/Dec/2026 19:32:09] "GET /api/v1/health HTTP/1.1" 200 -
+[19:32:11] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\common\error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
 Potential solutions:
 - Use a data structure that matches the device ordinal in the booster.
 - Set the device for booster before call to inplace_predict.
 
 This warning will only be shown once.
 
-17:35:30 | INFO    | vbb.api | POST /api/v1/score/single 200 74.4ms
-127.0.0.1 - - [17/Dec/2026 17:35:30] "POST /api/v1/score/single HTTP/1.1" 200 -
-17:35:32 | INFO    | vbb.api | POST /api/v1/score/batch 200 35.8ms
-127.0.0.1 - - [17/Dec/2026 17:35:32] "POST /api/v1/score/batch HTTP/1.1" 200 -
-17:35:34 | INFO    | vbb.api | POST /api/v1/score/batch 200 188.2ms
-127.0.0.1 - - [17/Dec/2026 17:35:34] "POST /api/v1/score/batch HTTP/1.1" 200 -
-17:35:36 | INFO    | vbb.api | POST /api/v1/oci/adjustment 200 0.2ms
-127.0.0.1 - - [17/Dec/2026 17:35:36] "POST /api/v1/oci/adjustment HTTP/1.1" 200 -
-17:35:38 | INFO    | vbb.api | POST /api/v1/oci/adjustment 200 0.2ms
-127.0.0.1 - - [17/Dec/2026 17:35:38] "POST /api/v1/oci/adjustment HTTP/1.1" 200 -
-17:35:40 | INFO    | vbb.api | POST /api/v1/simulate/troas 200 55.1ms
-127.0.0.1 - - [17/Dec/2026 17:35:40] "POST /api/v1/simulate/troas HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 17:35:42] "GET /apidocs/ HTTP/1.1" 200 -
-17:35:44 | INFO    | vbb.api | POST /api/v1/score/single 422 0.3ms
-127.0.0.1 - - [17/Dec/2026 17:35:44] "POST /api/v1/score/single HTTP/1.1" 422 -
-127.0.0.1 - - [17/Dec/2026 17:35:45] "GET /apidocs/ HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 17:35:45] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 17:35:45] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 17:35:45] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 17:35:45] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
-127.0.0.1 - - [17/Dec/2026 17:35:45] "GET /apispec_1.json HTTP/1.1" 200 -
+19:32:11 | INFO    | vbb.api | POST /api/v1/score/single 200 88.8ms
+127.0.0.1 - - [17/Dec/2026 19:32:11] "POST /api/v1/score/single HTTP/1.1" 200 -
+19:32:13 | INFO    | vbb.api | POST /api/v1/score/batch 200 39.5ms
+127.0.0.1 - - [17/Dec/2026 19:32:13] "POST /api/v1/score/batch HTTP/1.1" 200 -
+19:32:15 | INFO    | vbb.api | POST /api/v1/score/batch 200 194.6ms
+127.0.0.1 - - [17/Dec/2026 19:32:15] "POST /api/v1/score/batch HTTP/1.1" 200 -
+19:32:18 | INFO    | vbb.api | POST /api/v1/oci/adjustment 200 0.4ms
+127.0.0.1 - - [17/Dec/2026 19:32:18] "POST /api/v1/oci/adjustment HTTP/1.1" 200 -
+19:32:20 | INFO    | vbb.api | POST /api/v1/oci/adjustment 200 0.2ms
+127.0.0.1 - - [17/Dec/2026 19:32:20] "POST /api/v1/oci/adjustment HTTP/1.1" 200 -
+19:32:22 | INFO    | vbb.api | POST /api/v1/simulate/troas 200 54.0ms
+127.0.0.1 - - [17/Dec/2026 19:32:22] "POST /api/v1/simulate/troas HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 19:32:24] "GET /apidocs/ HTTP/1.1" 200 -
+19:32:26 | INFO    | vbb.api | POST /api/v1/score/single 422 0.2ms
+127.0.0.1 - - [17/Dec/2026 19:32:26] "POST /api/v1/score/single HTTP/1.1" 422 -
+127.0.0.1 - - [17/Dec/2026 19:32:26] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 19:32:26] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 19:32:26] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 19:32:26] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 19:32:26] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 19:32:26] "GET /apispec_1.json HTTP/1.1" 200 -

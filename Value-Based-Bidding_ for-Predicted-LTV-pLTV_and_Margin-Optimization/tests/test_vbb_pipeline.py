@@ -185,3 +185,27 @@ def test_api_adjustment(client):
 def test_api_troas(client):
     j = client.post("/api/v1/simulate/troas", json={"gross_troas": 4.0}).get_json()
     assert 0 < j["net_troas"] < 4.0 and "projected" in j
+
+
+# ---------------- end-to-end flows
+@pytest.mark.skipif(not HAVE_MODELS, reason="run scripts/run_pipeline.py first")
+def test_end_to_end_flows():
+    import json
+    from src.evaluation.flows import build_flows
+    from src.valuation.scoring_service import ScoringService
+    svc = ScoringService(CFG)
+    ho = pd.read_parquet(ROOT / "output" / "data" / "holdout_scored.parquet")
+    rep = json.loads((ROOT / "output" / "metrics" / "evaluation_report.json").read_text())
+    fl = build_flows(svc, ho, rep)
+    assert [f["id"] for f in fl["flows"]] == ["A", "B", "C", "D"]
+    for f in fl["flows"]:
+        assert len(f["examples"]) == 2
+        for e in f["examples"]:
+            assert len(e["stages"]) == 6 and "V_bid $" in e["overall"]
+            assert e["stages"][4]["metrics"]["schema checks passed"] == "6/6"
+    d = {e["label"][:2]: e for f in fl["flows"] for e in f["examples"]}
+    assert d["D1"]["stages"][3]["metrics"]["clamp reason"] == "floor" and d["D1"]["overall"]["V_bid $"] == CFG["vbb"]["min_bid_value"]
+    assert d["D2"]["stages"][3]["metrics"]["clamp reason"] == "cap"
+    assert d["B1"]["stages"][5]["summary"].startswith("Cancellation")
+    assert d["C1"]["stages"][5]["metrics"]["restated V_bid $"] > d["C1"]["stages"][5]["metrics"]["original V_bid $"]
+    assert fl["overall_examples"]["examples"] == 8

@@ -46,6 +46,15 @@ def spawn(cmd, logname):
     return subprocess.Popen(cmd, cwd=ROOT, stdout=f, stderr=subprocess.STDOUT, creationflags=flags), f
 
 
+def shot(pg, path):
+    """Streamlit scrolls inside its own container, so grow the viewport to the content height first."""
+    h = pg.evaluate("(document.querySelector('[data-testid=\"stMain\"]')||document.body).scrollHeight")
+    pg.set_viewport_size({"width": 1500, "height": int(min(max(h + 60, 1000), 7000))})
+    pg.wait_for_timeout(1500)
+    pg.screenshot(path=path)
+    pg.set_viewport_size({"width": 1500, "height": 1000})
+
+
 def kill(p):
     if p.poll() is None:
         if sys.platform == "win32":
@@ -93,15 +102,23 @@ def main() -> int:
             check("screenshot swagger", True)
             pg.goto(UI, wait_until="networkidle")
             pg.wait_for_selector('[role="tab"]', timeout=90000)
-            names = ["01_executive_overview", "02_live_scorer_waterfall", "03_model_diagnostics", "04_batch_signal_shaping", "05_oci_inspector"]
+            names = ["01_executive_overview", "02_live_scorer_waterfall", "03_model_diagnostics", "04_batch_signal_shaping", "05_oci_inspector", "06_end_to_end_flow_A"]
             for i, nm in enumerate(names):
                 pg.locator('[role="tab"]').nth(i).click()
                 pg.wait_for_timeout(4000)
                 pg.locator(".js-plotly-plot, [data-testid='stJson'], [data-testid='stDataFrame']").locator("visible=true").first.wait_for(timeout=60000)
                 pg.wait_for_timeout(1500)
                 exc = pg.locator('[data-testid="stException"]').count()
-                pg.screenshot(path=str(SHOTS / f"{nm}.png"), full_page=True)
+                shot(pg, str(SHOTS / f"{nm}.png"))
                 check(f"screenshot tab {i+1}", exc == 0, "no Streamlit exception" if exc == 0 else f"{exc} exception(s)")
+            # end-to-end flow tab: one screenshot per flow (A-D)
+            for fl, lab in (("B", "B · High cancellation"), ("C", "C · Guest upgrade"), ("D", "D · Guardrails")):
+                pg.get_by_text(lab, exact=False).first.click()
+                pg.wait_for_timeout(3500)
+                pg.get_by_text("Flow %s overall" % fl).first.wait_for(timeout=60000)
+                exc = pg.locator('[data-testid="stException"]').count()
+                shot(pg, str(SHOTS / f"06_end_to_end_flow_{fl}.png"))
+                check(f"screenshot e2e flow {fl}", exc == 0, "no Streamlit exception" if exc == 0 else f"{exc} exception(s)")
             br.close()
     except Exception as e:  # noqa
         check("verification run", False, repr(e))
