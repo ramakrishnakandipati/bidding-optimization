@@ -1,0 +1,222 @@
+{
+  "models": {
+    "x_learner": {
+      "stages": {
+        "stage2_mae_raw": 0.0497168643341352,
+        "stage2_corr_true_tau": 0.41731828678468624,
+        "stage2_qini": 0.007717769359742899,
+        "stage3_mae_cal": 0.03626195528190501,
+        "stage3_ece_raw": 0.033186877997067384,
+        "stage3_ece_cal": 0.012159317038254699,
+        "stage4_accuracy_pct": 69.99666722212964,
+        "stage56_iROAS": 2.7869762179589164,
+        "stage56_incremental_conversions": 387.58667164318246,
+        "stage56_spend": 4212.266920056054,
+        "stage56_sure_thing_waste_pct": 15.315558083205737,
+        "stage56_iROAS_lift_pct": 104.20463045874655,
+        "stage56_sure_thing_spend_saved": 2155.7640513487595
+      },
+      "flows": {
+        "PERSUADABLE": {
+          "n": 8396,
+          "mae_cal": 0.04387432829985105,
+          "mean_tau_hat_cal": 0.05291135220773723,
+          "mean_tau_true": 0.08944469151977133,
+          "recall_pct": 76.83420676512625,
+          "uplift_spend_per_1k": 3.6929218498537852,
+          "uplift_inc_conv_per_1k": 0.5436543288006658,
+          "spend_saved_vs_pcvr_pct": 27.013558969063965,
+          "uplift_iROAS": 4.549984270185634
+        },
+        "SURE_THING": {
+          "n": 4777,
+          "mae_cal": 0.03175897998853272,
+          "mean_tau_hat_cal": 0.03375206560712179,
+          "mean_tau_true": 0.0019930856185890727,
+          "recall_pct": 73.14213941804479,
+          "uplift_spend_per_1k": 1.53494239343325,
+          "uplift_inc_conv_per_1k": 0.0036930512076489693,
+          "spend_saved_vs_pcvr_pct": 78.15900556100313,
+          "uplift_iROAS": 0.08128806806889803
+        },
+        "SLEEPING_DOG": {
+          "n": 2414,
+          "mae_cal": 0.0644273742464104,
+          "mean_tau_hat_cal": 0.01951391939968298,
+          "mean_tau_true": -0.044913454846727416,
+          "recall_pct": 0.0,
+          "uplift_spend_per_1k": 0.6355716978284134,
+          "uplift_inc_conv_per_1k": -0.0452219950911241,
+          "spend_saved_vs_pcvr_pct": 87.42722418759661,
+          "uplift_iROAS": -2.271891085430457
+        },
+        "LOST_CAUSE": {
+          "n": 8417,
+          "mae_cal": 0.023146344938249137,
+          "mean_tau_hat_cal": 0.023146344938249137,
+          "mean_tau_true": 0.0,
+          "recall_pct": 81.46608055126529,
+          "uplift_spend_per_1k": 0.7398879876989419,
+          "uplift_inc_conv_per_1k": 0.0,
+          "spend_saved_vs_pcvr_pct": 80.29510163612674,
+          "uplift_iROAS": 0.0
+        }
+      }
+    },
+    "dr_learner": {
+      "stages": {
+        "stage2_mae_raw": 0.03571453015814254,
+        "stage2_corr_true_tau": 0.5332063880595489,
+        "stage2_qini": 0.006574235476344149,
+        "stage3_mae_cal": 0.03393333607690054,
+        "stage3_ece_raw": 0.024399270655881534,
+        "stage3_ece_cal": 0.013736521192954406,
+        "stage4_accuracy_pct": 71.32144642559574,
+        "stage56_iROAS": 3.035496522993008,
+        "stage56_incremental_conversions": 420.6159919237847,
+        "stage56_spend": 4244.264613051044,
+        "stage56_sure_thing_waste_pct": 18.28856412690083,
+        "stage56_iROAS_lift_pct": 122.41397028876078,
+        "stage56_sure_thing_spend_saved": 2024.6811826364062
+      },
+      "flows": {
+        "PERSUADABLE": {
+          "n": 8396,
+          "mae_cal": 0.03699880546076293,
+          "mean_tau_hat_cal": 0.05833844662193144,
+          "mean_tau_true": 0.08944469151977133,
+          "recall_pct": 81.53882801333968,
+          "uplift_spend_per_1k": 4.010522402883433,
+          "uplift_inc_conv_per_1k": 0.5861932358303893,
+          "spend_saved_vs_pcvr_pct": 20.736541751380678,
+          "uplift_iROAS": 4.540161615166501
+        },
+        "SURE_THING": {
+          "n": 4777,
+          "mae_cal": 0.02914222323311836,
+          "mean_tau_hat_cal": 0.031135308851707434,
+          "mean_tau_true": 0.0019930856185890727,
+          "recall_pct": 66.92484823110739,
+          "uplift_spend_per_1k": 1.7992993160762425,
+          "uplift_inc_conv_per_1k": 0.004444257817029324,
+          "spend_saved_vs_pcvr_pct": 74.39741939199945,
+          "uplift_iROAS": 0.08754284855620563
+        },
+        "SLEEPING_DOG": {
+          "n": 2414,
+          "mae_cal": 0.060348289961047415,
+          "mean_tau_hat_cal": 0.01543483511431999,
+          "mean_tau_true": -0.044913454846727416,
+          "recall_pct": 0.0,
+          "uplift_spend_per_1k": 0.08400112538396082,
+          "uplift_inc_conv_per_1k": -0.006659599399887754,
+          "spend_saved_vs_pcvr_pct": 98.33830341871634,
+          "uplift_iROAS": -2.3374059795679645
+        },
+        "LOST_CAUSE": {
+          "n": 8417,
+          "mae_cal": 0.02601884949397414,
+          "mean_tau_hat_cal": 0.02601884949397414,
+          "mean_tau_true": 0.0,
+          "recall_pct": 84.0798384222407,
+          "uplift_spend_per_1k": 0.7083674619643022,
+          "uplift_inc_conv_per_1k": 0.0,
+          "spend_saved_vs_pcvr_pct": 81.13456486070021,
+          "uplift_iROAS": 0.0
+        }
+      }
+    },
+    "dragonnet": {
+      "stages": {
+        "stage2_mae_raw": 0.026814222790608192,
+        "stage2_corr_true_tau": 0.7073246470493374,
+        "stage2_qini": 0.006259506140607117,
+        "stage3_mae_cal": 0.02702297625322212,
+        "stage3_ece_raw": 0.022603147702431083,
+        "stage3_ece_cal": 0.01814703953049409,
+        "stage4_accuracy_pct": 81.35727378770204,
+        "stage56_iROAS": 3.648057262559128,
+        "stage56_incremental_conversions": 445.49192320081846,
+        "stage56_spend": 3729.0099150642227,
+        "stage56_sure_thing_waste_pct": 7.133544149305478,
+        "stage56_iROAS_lift_pct": 167.29692933612785,
+        "stage56_sure_thing_spend_saved": 2534.885669486521
+      },
+      "flows": {
+        "PERSUADABLE": {
+          "n": 8396,
+          "mae_cal": 0.032483130059447377,
+          "mean_tau_hat_cal": 0.06977257766294473,
+          "mean_tau_true": 0.08944469151977133,
+          "recall_pct": 86.60076226774655,
+          "uplift_spend_per_1k": 4.318900473837132,
+          "uplift_inc_conv_per_1k": 0.6300423923114248,
+          "spend_saved_vs_pcvr_pct": 14.641796504663052,
+          "uplift_iROAS": 4.493441075794956
+        },
+        "SURE_THING": {
+          "n": 4777,
+          "mae_cal": 0.021146663237481246,
+          "mean_tau_hat_cal": 0.01728578665462055,
+          "mean_tau_true": 0.0019930856185890727,
+          "recall_pct": 83.58802595771405,
+          "uplift_spend_per_1k": 0.6417706317121502,
+          "uplift_inc_conv_per_1k": 0.0018029448478848547,
+          "spend_saved_vs_pcvr_pct": 90.86812061592451,
+          "uplift_iROAS": 0.10376564774833803
+        },
+        "SLEEPING_DOG": {
+          "n": 2414,
+          "mae_cal": 0.049449379309817805,
+          "mean_tau_hat_cal": 0.004535924463090381,
+          "mean_tau_true": -0.044913454846727416,
+          "recall_pct": 62.510356255178124,
+          "uplift_spend_per_1k": 0.14551360168724478,
+          "uplift_inc_conv_per_1k": -0.011184409219538907,
+          "spend_saved_vs_pcvr_pct": 97.12147363087428,
+          "uplift_iROAS": -2.4859467424485358
+        },
+        "LOST_CAUSE": {
+          "n": 8417,
+          "mae_cal": 0.018479594875118865,
+          "mean_tau_hat_cal": 0.017346082948119748,
+          "mean_tau_true": 0.0,
+          "recall_pct": 80.26612807413568,
+          "uplift_spend_per_1k": 0.4551341702330691,
+          "uplift_inc_conv_per_1k": 0.0,
+          "spend_saved_vs_pcvr_pct": 87.87874284287257,
+          "uplift_iROAS": 0.0
+        }
+      }
+    }
+  },
+  "flow_quadrants": [
+    "PERSUADABLE",
+    "SURE_THING",
+    "SLEEPING_DOG",
+    "LOST_CAUSE"
+  ],
+  "budget": 10000.0,
+  "pcvr_reference": {
+    "PERSUADABLE": {
+      "spend_per_1k": 5.05973684658566,
+      "inc_conv_per_1k": 0.7330158309726266,
+      "iROAS": 4.432844808347462
+    },
+    "SURE_THING": {
+      "spend_per_1k": 7.027804515588475,
+      "inc_conv_per_1k": 0.016346634266096845,
+      "iROAS": 0.07391727123509746
+    },
+    "SLEEPING_DOG": {
+      "spend_per_1k": 5.055142216099996,
+      "inc_conv_per_1k": -0.36954704200254257,
+      "iROAS": -2.2297482213991735
+    },
+    "LOST_CAUSE": {
+      "spend_per_1k": 3.7548429534427057,
+      "inc_conv_per_1k": 0.0,
+      "iROAS": 0.0
+    }
+  }
+}

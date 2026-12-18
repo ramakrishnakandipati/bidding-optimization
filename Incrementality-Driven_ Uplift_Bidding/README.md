@@ -119,6 +119,10 @@ Per-stage metrics: (1) raw features and treatment/outcome, (2) μ̂₀, pCVR, τ
 
 Note: the 10 examples are chosen by rule among correctly classified users, so their checks pass by construction; the flow-level and overall numbers (which include the misclassified users) are the honest evidence. Sleeping Dog detection is the weakest (63%).
 
+## Presentation (`presentation/`)
+
+`presentation/Uplift_Bidding_End_to_End.pptx` (+ `.pdf`): 61 slides covering the end-to-end flow, documentation map, all models, model comparison across stages/flows, stage/flow/overall metrics, Streamlit scenario stories, appendix, glossary and abbreviations. Rebuild with `python presentation/charts.py && python presentation/build_deck.py` (then `python presentation/render_deck.py Uplift_Bidding_End_to_End.pptx render Uplift_Bidding_End_to_End.pdf` from that folder).
+
 ## Output artifacts
 
 | Folder | Contents |

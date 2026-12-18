@@ -72,8 +72,11 @@ def run(cfg=None, splits=None, models_dir=None, metrics_dir=None, plots_dir=None
 
     # end-to-end flow traces (real serving engine + test-set rows)
     from ..bidding.uplift_bidder import UpliftBiddingEngine
-    from .flows import build_flows
+    from .flows import build_flows, model_flow_comparison, stage_metrics
     fl = build_flows(cfg, te, taus, tau_cal, pcvr, mu0, UpliftBiddingEngine(cfg, d), comp, rep)
+    mfc = model_flow_comparison(cfg, te, taus, tau_cal, pcvr, mu0, comp, budget)
+    (md / "model_flow_comparison.json").write_text(json.dumps(mfc, indent=2), encoding="utf-8")
+    fl["stage_metrics"] = stage_metrics(cfg, te, tau_cal[best], mu0, fl["overall"]["latency"], rep, mfc, best)
     (md / "flow_report.json").write_text(json.dumps(fl, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o)), encoding="utf-8")
     log.info(f"Flow report: {fl['overall']['examples']} examples, checks {fl['overall']['checks_passed']}/{fl['overall']['checks_total']}, "
              f"latency p50={fl['overall']['latency']['p50_ms']:.1f}ms")

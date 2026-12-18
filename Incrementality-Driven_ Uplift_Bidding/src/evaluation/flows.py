@@ -197,3 +197,83 @@ def build_flows(cfg, te, taus, tau_cal, pcvr, mu0, engine, comp, rep, reps_laten
             "examples": sum(len(f["examples"]) for f in flows_out)}
     return {"flows": flows_out, "overall": allm,
             "stage_names": ["Ingest & features", "Causal scoring", "Calibration", "Quadrant decision", "Bid valuation & shading", "Auction outcome & incrementality"]}
+
+
+# ---------------------------------------------------------------------------------------------- model x flow comparison
+def model_flow_comparison(cfg, te, taus, tau_cal, pcvr, mu0, comp, budget=10000.0):
+    """Compare every model at every stage and in every flow (true-quadrant cohort). Also stage-level metrics of the serving model."""
+    from .uplift_metrics import simulate_policies, ece
+    b = cfg["bidding"]
+    V = te.predicted_margin_rate.values * b["order_value"]
+    clr = te.market_clearing_cpm.values
+    true_q = te.quadrant.values
+    div = b["exposure_divisor"]
+    T, Y = te.treatment.values, te.converted.values
+    dec_of = {"PERSUADABLE": "BID", "SURE_THING": "SUPPRESS_SURE_THING", "LOST_CAUSE": "NO_BID", "SLEEPING_DOG": "BLOCK_SLEEPING_DOG"}
+
+    def per_1k(bid, mask):
+        c = clr[mask]
+        z = np.where(bid > 0, np.log(np.maximum(bid, 1e-9) / c) / SIGMA, -50.0)
+        win = norm.cdf(z)
+        return win * bid, win * te.tau_true.values[mask] / div * 1000, win * te.tau_true.values[mask] / div * 1000 * V[mask]
+
+    std_bid = ub.standard_pcvr_bids(pcvr, V, clr, 1.0, b)
+    out = {"models": {}, "flow_quadrants": ["PERSUADABLE", "SURE_THING", "SLEEPING_DOG", "LOST_CAUSE"], "budget": budget}
+    for m in taus:
+        qa = ub.quadrant_aware_bids(mu0, tau_cal[m], V, clr, 1.0, b)
+        pq = ub.QUAD_CODES[qa["quadrant"]]
+        pol = simulate_policies(te, pcvr, taus[m], tau_cal[m], mu0, budget, b)
+        q = pol["policies"][2]
+        stage = {
+            "stage2_mae_raw": float(np.abs(taus[m] - te.tau_true.values).mean()),
+            "stage2_corr_true_tau": comp["models"][m]["corr_with_true_tau"], "stage2_qini": comp["models"][m]["qini_coefficient"],
+            "stage3_mae_cal": float(np.abs(tau_cal[m] - te.tau_true.values).mean()),
+            "stage3_ece_raw": comp["models"][m]["ece_raw"], "stage3_ece_cal": comp["models"][m]["ece_calibrated"],
+            "stage4_accuracy_pct": float(100 * (pq == true_q).mean()),
+            "stage56_iROAS": q["iROAS"], "stage56_incremental_conversions": q["incremental_conversions"],
+            "stage56_spend": q["total_spend"], "stage56_sure_thing_waste_pct": q["pct_budget_wasted_on_sure_things"],
+            "stage56_iROAS_lift_pct": pol["summary"]["iROAS_lift_pct"], "stage56_sure_thing_spend_saved": pol["summary"]["sure_thing_spend_saved_usd"]}
+        flows = {}
+        for tq in out["flow_quadrants"]:
+            mk = true_q == tq
+            sp_u, inc_u, mg_u = per_1k(qa["shaded_cpm"][mk], mk)
+            sp_s, inc_s, mg_s = per_1k(std_bid[mk], mk)
+            flows[tq] = {"n": int(mk.sum()), "mae_cal": float(np.abs(tau_cal[m][mk] - te.tau_true.values[mk]).mean()),
+                         "mean_tau_hat_cal": float(tau_cal[m][mk].mean()), "mean_tau_true": float(te.tau_true.values[mk].mean()),
+                         "recall_pct": float(100 * (pq[mk] == tq).mean()),
+                         "uplift_spend_per_1k": float(sp_u.mean()), "uplift_inc_conv_per_1k": float(inc_u.mean()),
+                         "spend_saved_vs_pcvr_pct": float(100 * (1 - sp_u.sum() / sp_s.sum())),
+                         "uplift_iROAS": float(mg_u.sum() / sp_u.sum()) if sp_u.sum() > 0 else None}
+        out["models"][m] = {"stages": stage, "flows": flows}
+    # standard pCVR reference (no causal model)
+    ref = {}
+    for tq in out["flow_quadrants"]:
+        mk = true_q == tq
+        sp_s, inc_s, mg_s = per_1k(std_bid[mk], mk)
+        ref[tq] = {"spend_per_1k": float(sp_s.mean()), "inc_conv_per_1k": float(inc_s.mean()), "iROAS": float(mg_s.sum() / sp_s.sum()) if sp_s.sum() > 0 else None}
+    out["pcvr_reference"] = ref
+    return out
+
+
+def stage_metrics(cfg, te, tau_cal_best, mu0, engine_latency, rep, mfc, best):
+    """Cohort-wide metric per stage for the serving model."""
+    from ..data.feature_visualizer import smd
+    b = cfg["bidding"]
+    V = te.predicted_margin_rate.values * b["order_value"]
+    qa = ub.quadrant_aware_bids(mu0, tau_cal_best, V, te.market_clearing_cpm.values, 1.0, b)
+    bid = qa["shaded_cpm"][qa["shaded_cpm"] > 0]
+    s = mfc["models"][best]["stages"]
+    pq = ub.QUAD_CODES[qa["quadrant"]]
+    recall = {q: float(100 * (pq[te.quadrant.values == q] == q).mean()) for q in mfc["flow_quadrants"]}
+    sm = smd(te, FEATURES)
+    return {
+        "1 Ingest & features": {"test rows": int(len(te)), "treated share": float(te.treatment.mean()), "max |SMD| (T vs ghost-ad C)": float(max(abs(v) for v in sm.values())),
+                                "missing values": int(te[FEATURES].isna().sum().sum()), "observed ATE": float(te[te.treatment == 1].converted.mean() - te[te.treatment == 0].converted.mean())},
+        "2 Causal scoring": {"corr(τ̂ raw, true τ)": s["stage2_corr_true_tau"], "MAE τ̂ raw": s["stage2_mae_raw"], "Qini coefficient": s["stage2_qini"]},
+        "3 Calibration": {"ECE raw": s["stage3_ece_raw"], "ECE calibrated": s["stage3_ece_cal"], "MAE τ̂ calibrated": s["stage3_mae_cal"]},
+        "4 Quadrant decision": {"accuracy %": s["stage4_accuracy_pct"], **{f"recall {k} %": v for k, v in recall.items()}},
+        "5 Bid valuation & shading": {"latency p50 ms": engine_latency["p50_ms"], "latency p95 ms": engine_latency["p95_ms"], "share of requests bid on %": float(100 * (qa["shaded_cpm"] > 0).mean()),
+                                      "median shaded CPM $": float(np.median(bid)) if len(bid) else 0.0, "max shaded CPM $": float(bid.max()) if len(bid) else 0.0},
+        "6 Outcome & incrementality": {"iROAS lift vs pCVR %": rep["summary"]["iROAS_lift_pct"], "Sure-Thing spend saved $": rep["summary"]["sure_thing_spend_saved_usd"],
+                                       "Sure-Thing waste % (uplift)": rep["policies"][2]["pct_budget_wasted_on_sure_things"], "Sure-Thing waste % (pCVR)": rep["policies"][0]["pct_budget_wasted_on_sure_things"],
+                                       "iROAS uplift / pCVR": f"{rep['policies'][2]['iROAS']:.2f} / {rep['policies'][0]['iROAS']:.2f}"}}

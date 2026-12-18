@@ -111,7 +111,7 @@
                 "predicted clearing CPM ($)": 8.08,
                 "win probability": 0.19,
                 "engine decision": "BID",
-                "engine latency (ms)": 4.56
+                "engine latency (ms)": 4.94
               },
               "checks": [
                 {
@@ -277,7 +277,7 @@
                 "predicted clearing CPM ($)": 5.7,
                 "win probability": 0.824,
                 "engine decision": "BID",
-                "engine latency (ms)": 4.17
+                "engine latency (ms)": 3.89
               },
               "checks": [
                 {
@@ -468,7 +468,7 @@
                 "predicted clearing CPM ($)": 7.41,
                 "win probability": 0.0,
                 "engine decision": "SUPPRESS_SURE_THING",
-                "engine latency (ms)": 4.12
+                "engine latency (ms)": 4.93
               },
               "checks": [
                 {
@@ -634,7 +634,7 @@
                 "predicted clearing CPM ($)": 7.78,
                 "win probability": 0.0,
                 "engine decision": "SUPPRESS_SURE_THING",
-                "engine latency (ms)": 3.55
+                "engine latency (ms)": 4.41
               },
               "checks": [
                 {
@@ -825,7 +825,7 @@
                 "predicted clearing CPM ($)": 5.14,
                 "win probability": 0.0,
                 "engine decision": "BLOCK_SLEEPING_DOG",
-                "engine latency (ms)": 4.16
+                "engine latency (ms)": 4.68
               },
               "checks": [
                 {
@@ -991,7 +991,7 @@
                 "predicted clearing CPM ($)": 5.77,
                 "win probability": 0.0,
                 "engine decision": "BLOCK_SLEEPING_DOG",
-                "engine latency (ms)": 3.62
+                "engine latency (ms)": 4.48
               },
               "checks": [
                 {
@@ -1182,7 +1182,7 @@
                 "predicted clearing CPM ($)": 5.19,
                 "win probability": 0.0,
                 "engine decision": "NO_BID",
-                "engine latency (ms)": 3.92
+                "engine latency (ms)": 4.57
               },
               "checks": [
                 {
@@ -1348,7 +1348,7 @@
                 "predicted clearing CPM ($)": 7.61,
                 "win probability": 0.0,
                 "engine decision": "NO_BID",
-                "engine latency (ms)": 3.73
+                "engine latency (ms)": 4.19
               },
               "checks": [
                 {
@@ -1540,7 +1540,7 @@
                 "predicted clearing CPM ($)": 6.21,
                 "win probability": 0.824,
                 "engine decision": "GHOST_HOLDOUT",
-                "engine latency (ms)": 3.95
+                "engine latency (ms)": 4.47
               },
               "checks": [
                 {
@@ -1707,7 +1707,7 @@
                 "predicted clearing CPM ($)": 3.56,
                 "win probability": 0.824,
                 "engine decision": "GHOST_HOLDOUT",
-                "engine latency (ms)": 3.47
+                "engine latency (ms)": 5.06
               },
               "checks": [
                 {
@@ -1847,9 +1847,9 @@
       }
     },
     "latency": {
-      "p50_ms": 3.5629500343929976,
-      "p95_ms": 4.623694976908154,
-      "max_ms": 5.203599983360618,
+      "p50_ms": 3.63140000263229,
+      "p95_ms": 4.968049994204193,
+      "max_ms": 12.125000008381903,
       "n": 200,
       "contract_ms": 10.0
     },
@@ -1864,5 +1864,45 @@
     "Quadrant decision",
     "Bid valuation & shading",
     "Auction outcome & incrementality"
-  ]
+  ],
+  "stage_metrics": {
+    "1 Ingest & features": {
+      "test rows": 24004,
+      "treated share": 0.8498166972171305,
+      "max |SMD| (T vs ghost-ad C)": 0.031220905761371393,
+      "missing values": 0,
+      "observed ATE": 0.030318515926272244
+    },
+    "2 Causal scoring": {
+      "corr(\u03c4\u0302 raw, true \u03c4)": 0.7073246470493374,
+      "MAE \u03c4\u0302 raw": 0.026814222790608192,
+      "Qini coefficient": 0.006259506140607117
+    },
+    "3 Calibration": {
+      "ECE raw": 0.022603147702431083,
+      "ECE calibrated": 0.01814703953049409,
+      "MAE \u03c4\u0302 calibrated": 0.02702297625322212
+    },
+    "4 Quadrant decision": {
+      "accuracy %": 81.35727378770204,
+      "recall PERSUADABLE %": 86.60076226774655,
+      "recall SURE_THING %": 83.58802595771405,
+      "recall SLEEPING_DOG %": 62.510356255178124,
+      "recall LOST_CAUSE %": 80.26612807413568
+    },
+    "5 Bid valuation & shading": {
+      "latency p50 ms": 3.63140000263229,
+      "latency p95 ms": 4.968049994204193,
+      "share of requests bid on %": 36.018996833861024,
+      "median shaded CPM $": 5.945499999999999,
+      "max shaded CPM $": 16.03445
+    },
+    "6 Outcome & incrementality": {
+      "iROAS lift vs pCVR %": 167.29692933612785,
+      "Sure-Thing spend saved $": 2534.885669486521,
+      "Sure-Thing waste % (uplift)": 7.133544149305478,
+      "Sure-Thing waste % (pCVR)": 28.008962381096055,
+      "iROAS uplift / pCVR": "3.65 / 1.36"
+    }
+  }
 }
