@@ -1,0 +1,651 @@
+{
+ "flows": {
+  "A": {
+   "rows": 1555,
+   "clicked_rows": 253,
+   "converted": 22,
+   "demand": {
+    "NB demand net": {
+     "demand_mae": 80.57541254141707,
+     "sellout_brier": 0.04965024655169386,
+     "sellout_prob_bias": -0.007811098939023542,
+     "sellout_auc": 0.7754781912765106
+    },
+    "Poisson-on-forecast": {
+     "demand_mae": 82.18845405168472,
+     "sellout_brier": 0.05464746765184087,
+     "sellout_prob_bias": 0.04935023795689386,
+     "sellout_auc": 0.7422609043617447
+    }
+   },
+   "pctr": {
+    "XGBoost (GPU)": {
+     "mae_vs_true": 0.021433744101465688,
+     "logloss": 0.40875619649887085,
+     "auc": 0.7017206729689198
+    },
+    "Constant (train mean)": {
+     "mae_vs_true": 0.08128652831786079,
+     "logloss": 0.44597716127450104,
+     "auc": null
+    }
+   },
+   "pcvr": {
+    "Static item-mean": {
+     "mae_vs_true": 0.08506050020609005,
+     "bias": 0.033348994635637286,
+     "logloss_clicked": 0.4032492951113559,
+     "auc_clicked": 0.4349665486029122
+    },
+    "XGBoost": {
+     "mae_vs_true": 0.019537318795561427,
+     "bias": 0.010319584920506122,
+     "logloss_clicked": 0.2362346053123474,
+     "auc_clicked": 0.8138528138528138
+    },
+    "Monotone NN": {
+     "mae_vs_true": 0.02112073861218864,
+     "bias": 0.014340350324258122,
+     "logloss_clicked": 0.2328997364594472,
+     "auc_clicked": 0.8270365997638724
+    },
+    "Blended (production)": {
+     "mae_vs_true": 0.014019464137626383,
+     "bias": 0.007748588544541024,
+     "logloss_clicked": 0.22574039119958747,
+     "auc_clicked": 0.8262495080676899
+    }
+   },
+   "policies": {
+    "Static_ROAS_Bidder": {
+     "auctions_won_pct": 53.633440514469456,
+     "spend": 40780.78030717556,
+     "paid_conversions": 1031.493223997345,
+     "incremental_conversions": 56.899109069835475,
+     "total_net_margin": 21685.23617943975,
+     "incremental_net_margin": -37494.27789739229,
+     "wasted_spend": 39306.18845002531,
+     "distressed_clearance_rate": 0.004618342774565073,
+     "revpam": -0.2329821160328107,
+     "roas_on_spend": 1.5317513793531836
+    },
+    "Heuristic_Rule_Bidder": {
+     "auctions_won_pct": 23.729903536977492,
+     "spend": 19961.358290395976,
+     "paid_conversions": 893.2410755855565,
+     "incremental_conversions": 53.272249529860645,
+     "total_net_margin": 35173.9361231553,
+     "incremental_net_margin": -16838.00670978063,
+     "wasted_spend": 18545.71438271475,
+     "distressed_clearance_rate": 0.004618342774565073,
+     "revpam": -0.10462808335061163,
+     "roas_on_spend": 2.762101336564785
+    },
+    "GPU_Capacity_Aware_Bidder": {
+     "auctions_won_pct": 0.2572347266881029,
+     "spend": 156.23330832158973,
+     "paid_conversions": 13.713996108144894,
+     "incremental_conversions": 1.4560598855794782,
+     "total_net_margin": 651.9569933706905,
+     "incremental_net_margin": -73.55954662020386,
+     "wasted_spend": 136.29803279368008,
+     "distressed_clearance_rate": 0.004618342774565073,
+     "revpam": -0.00045708464829992705,
+     "roas_on_spend": 5.1729705424192005
+    }
+   }
+  },
+  "B": {
+   "rows": 337,
+   "clicked_rows": 70,
+   "converted": 15,
+   "demand": {
+    "NB demand net": {
+     "demand_mae": 26.771155438720296,
+     "sellout_brier": 0.08401928397741465,
+     "sellout_prob_bias": 0.038509759996600904,
+     "sellout_auc": 0.8584684684684685
+    },
+    "Poisson-on-forecast": {
+     "demand_mae": 26.807230490074666,
+     "sellout_brier": 0.11292671835265249,
+     "sellout_prob_bias": 0.010394390487276334,
+     "sellout_auc": 0.8448648648648649
+    }
+   },
+   "pctr": {
+    "XGBoost (GPU)": {
+     "mae_vs_true": 0.019074188941719604,
+     "logloss": 0.5037174224853516,
+     "auc": 0.577019796682718
+    },
+    "Constant (train mean)": {
+     "mae_vs_true": 0.07448014172394411,
+     "logloss": 0.5272946801622965,
+     "auc": null
+    }
+   },
+   "pcvr": {
+    "Static item-mean": {
+     "mae_vs_true": 0.08282039332126045,
+     "bias": -0.06600520761964136,
+     "logloss_clicked": 0.5937984582937065,
+     "auc_clicked": 0.5212121212121212
+    },
+    "XGBoost": {
+     "mae_vs_true": 0.025747408255752842,
+     "bias": -0.005939132318144469,
+     "logloss_clicked": 0.5242285132408142,
+     "auc_clicked": 0.5527272727272727
+    },
+    "Monotone NN": {
+     "mae_vs_true": 0.030056179249979238,
+     "bias": 0.002016768061740115,
+     "logloss_clicked": 0.5183774931746639,
+     "auc_clicked": 0.5721212121212121
+    },
+    "Blended (production)": {
+     "mae_vs_true": 0.022793627333601282,
+     "bias": -0.0030774082221634025,
+     "logloss_clicked": 0.5196436959033276,
+     "auc_clicked": 0.56
+    }
+   },
+   "policies": {
+    "Static_ROAS_Bidder": {
+     "auctions_won_pct": 64.98516320474778,
+     "spend": 14598.151660068772,
+     "paid_conversions": 852.9353377061457,
+     "incremental_conversions": 620.80301710285,
+     "total_net_margin": 38676.862184187965,
+     "incremental_net_margin": 24615.991158323228,
+     "wasted_spend": 1177.918659581081,
+     "distressed_clearance_rate": 0.01674399143482606,
+     "revpam": 0.383390822638433,
+     "roas_on_spend": 3.649435564502538
+    },
+    "Heuristic_Rule_Bidder": {
+     "auctions_won_pct": 67.95252225519289,
+     "spend": 15526.38623849455,
+     "paid_conversions": 899.6576425519133,
+     "incremental_conversions": 658.1536346466479,
+     "total_net_margin": 40607.98745824036,
+     "incremental_net_margin": 25973.676639521003,
+     "wasted_spend": 1178.6480613145804,
+     "distressed_clearance_rate": 0.017751393787922554,
+     "revpam": 0.40453659532630915,
+     "roas_on_spend": 3.6154178335175655
+    },
+    "GPU_Capacity_Aware_Bidder": {
+     "auctions_won_pct": 87.83382789317507,
+     "spend": 21725.305010317763,
+     "paid_conversions": 1230.4774780925973,
+     "incremental_conversions": 891.6642528138577,
+     "total_net_margin": 54436.107555353185,
+     "incremental_net_margin": 33603.1843645043,
+     "wasted_spend": 1926.044338835624,
+     "distressed_clearance_rate": 0.024049526501225615,
+     "revpam": 0.5233651740414338,
+     "roas_on_spend": 3.5056544674286707
+    }
+   }
+  },
+  "C": {
+   "rows": 1783,
+   "clicked_rows": 82,
+   "converted": 0,
+   "demand": {
+    "NB demand net": {
+     "demand_mae": 52.80298708508808,
+     "sellout_brier": 0.14943481213379584,
+     "sellout_prob_bias": 0.05791457702165867,
+     "sellout_auc": 0.7654274195046726
+    },
+    "Poisson-on-forecast": {
+     "demand_mae": 53.02150293119958,
+     "sellout_brier": 0.18195749820799548,
+     "sellout_prob_bias": 0.007136908807337694,
+     "sellout_auc": 0.7529271872619513
+    }
+   },
+   "pctr": {
+    "XGBoost (GPU)": {
+     "mae_vs_true": 0.007761755648377934,
+     "logloss": 0.18244501948356628,
+     "auc": 0.622324027473079
+    },
+    "Constant (train mean)": {
+     "mae_vs_true": 0.09142542898949726,
+     "logloss": 0.2351401280543387,
+     "auc": null
+    }
+   },
+   "pcvr": {
+    "Static item-mean": {
+     "mae_vs_true": 0.11232587349895035,
+     "bias": 0.11225634825284556,
+     "logloss_clicked": 0.10056390856032489,
+     "auc_clicked": null
+    },
+    "XGBoost": {
+     "mae_vs_true": 0.011490745397253777,
+     "bias": 0.011490744314976506,
+     "logloss_clicked": 0.012412786483764648,
+     "auc_clicked": null
+    },
+    "Monotone NN": {
+     "mae_vs_true": 0.00490224287212988,
+     "bias": 0.004902242872129881,
+     "logloss_clicked": 0.008222939862054461,
+     "auc_clicked": null
+    },
+    "Blended (production)": {
+     "mae_vs_true": 0.006959130400658711,
+     "bias": 0.006959130400658711,
+     "logloss_clicked": 0.009448439383140522,
+     "auc_clicked": null
+    }
+   },
+   "policies": {
+    "Static_ROAS_Bidder": {
+     "auctions_won_pct": 67.13404374649468,
+     "spend": 16951.698643020543,
+     "paid_conversions": 6.902135065155437,
+     "incremental_conversions": 4.3644888878508885,
+     "total_net_margin": -16571.765255415,
+     "incremental_net_margin": -16709.288332220927,
+     "wasted_spend": 16951.698643020543,
+     "distressed_clearance_rate": 2.6308235480762896e-05,
+     "revpam": -0.06086618097521511,
+     "roas_on_spend": 0.02241270303386215
+    },
+    "Heuristic_Rule_Bidder": {
+     "auctions_won_pct": 0.0,
+     "spend": 0.0,
+     "paid_conversions": 0.0,
+     "incremental_conversions": 0.0,
+     "total_net_margin": 0.0,
+     "incremental_net_margin": 0.0,
+     "wasted_spend": 0.0,
+     "distressed_clearance_rate": 0.0,
+     "revpam": 0.0,
+     "roas_on_spend": 0.0
+    },
+    "GPU_Capacity_Aware_Bidder": {
+     "auctions_won_pct": 0.0,
+     "spend": 0.0,
+     "paid_conversions": 0.0,
+     "incremental_conversions": 0.0,
+     "total_net_margin": 0.0,
+     "incremental_net_margin": 0.0,
+     "wasted_spend": 0.0,
+     "distressed_clearance_rate": 0.0,
+     "revpam": 0.0,
+     "roas_on_spend": 0.0
+    }
+   }
+  },
+  "D": {
+   "rows": 1329,
+   "clicked_rows": 298,
+   "converted": 34,
+   "demand": {
+    "NB demand net": {
+     "demand_mae": 56.92396687923113,
+     "sellout_brier": 0.1607874166377322,
+     "sellout_prob_bias": 0.05391943446157585,
+     "sellout_auc": 0.731859410430839
+    },
+    "Poisson-on-forecast": {
+     "demand_mae": 57.032232608895626,
+     "sellout_brier": 0.19387121674023466,
+     "sellout_prob_bias": -0.00016176048615693106,
+     "sellout_auc": 0.7234791059280856
+    }
+   },
+   "pctr": {
+    "XGBoost (GPU)": {
+     "mae_vs_true": 0.015062472932733792,
+     "logloss": 0.5324710607528687,
+     "auc": 0.5393831492198231
+    },
+    "Constant (train mean)": {
+     "mae_vs_true": 0.06923317290464653,
+     "logloss": 0.5571263046599088,
+     "auc": null
+    }
+   },
+   "pcvr": {
+    "Static item-mean": {
+     "mae_vs_true": 0.04768425099951804,
+     "bias": -0.00034113241006142325,
+     "logloss_clicked": 0.3891339318517333,
+     "auc_clicked": 0.5831662210338681
+    },
+    "XGBoost": {
+     "mae_vs_true": 0.01730542480701423,
+     "bias": -0.0062925980237331786,
+     "logloss_clicked": 0.34891873598098755,
+     "auc_clicked": 0.5892379679144385
+    },
+    "Monotone NN": {
+     "mae_vs_true": 0.013182265746904318,
+     "bias": -0.005702180194044976,
+     "logloss_clicked": 0.35328318526979896,
+     "auc_clicked": 0.5407754010695187
+    },
+    "Blended (production)": {
+     "mae_vs_true": 0.012515128543749091,
+     "bias": -0.006486966305226077,
+     "logloss_clicked": 0.35046655403991345,
+     "auc_clicked": 0.5845588235294118
+    }
+   },
+   "policies": {
+    "Static_ROAS_Bidder": {
+     "auctions_won_pct": 67.19337848006019,
+     "spend": 54256.27186522905,
+     "paid_conversions": 2128.116707818831,
+     "incremental_conversions": 1291.2861805065515,
+     "total_net_margin": 65338.78860227503,
+     "incremental_net_margin": 18428.874154053643,
+     "wasted_spend": 13007.680994944189,
+     "distressed_clearance_rate": 0.0,
+     "revpam": 0.08412437361197096,
+     "roas_on_spend": 2.2042624079401296
+    },
+    "Heuristic_Rule_Bidder": {
+     "auctions_won_pct": 67.19337848006019,
+     "spend": 54256.27186522905,
+     "paid_conversions": 2128.116707818831,
+     "incremental_conversions": 1291.2861805065515,
+     "total_net_margin": 65338.78860227503,
+     "incremental_net_margin": 18428.874154053643,
+     "wasted_spend": 13007.680994944189,
+     "distressed_clearance_rate": 0.0,
+     "revpam": 0.08412437361197096,
+     "roas_on_spend": 2.2042624079401296
+    },
+    "GPU_Capacity_Aware_Bidder": {
+     "auctions_won_pct": 52.29495861550038,
+     "spend": 38546.90366181501,
+     "paid_conversions": 1714.4561217879668,
+     "incremental_conversions": 1120.064837384256,
+     "total_net_margin": 61182.76499464677,
+     "incremental_net_margin": 26575.872360837442,
+     "wasted_spend": 6536.543699481333,
+     "distressed_clearance_rate": 0.0,
+     "revpam": 0.12131390104779562,
+     "roas_on_spend": 2.587229042608034
+    }
+   }
+  },
+  "ALL": {
+   "rows": 10800,
+   "clicked_rows": 1540,
+   "converted": 174,
+   "demand": {
+    "NB demand net": {
+     "demand_mae": 69.33024290739387,
+     "sellout_brier": 0.15419854625704355,
+     "sellout_prob_bias": 0.03892582625160185,
+     "sellout_auc": 0.8594268651926948
+    },
+    "Poisson-on-forecast": {
+     "demand_mae": 70.10615112646035,
+     "sellout_brier": 0.198690767272872,
+     "sellout_prob_bias": 0.09591018456554123,
+     "sellout_auc": 0.8563602282727373
+    }
+   },
+   "pctr": {
+    "XGBoost (GPU)": {
+     "mae_vs_true": 0.014239132460625097,
+     "logloss": 0.3823740780353546,
+     "auc": 0.6831815026226472
+    },
+    "Constant (train mean)": {
+     "mae_vs_true": 0.0691929611869311,
+     "logloss": 0.4096516450448959,
+     "auc": null
+    }
+   },
+   "pcvr": {
+    "Static item-mean": {
+     "mae_vs_true": 0.07963296633655233,
+     "bias": 0.03385549498211193,
+     "logloss_clicked": 0.4360309259327487,
+     "auc_clicked": 0.47990188653842913
+    },
+    "XGBoost": {
+     "mae_vs_true": 0.017325979808912668,
+     "bias": 0.004004362492316102,
+     "logloss_clicked": 0.3250060975551605,
+     "auc_clicked": 0.690204220730045
+    },
+    "Monotone NN": {
+     "mae_vs_true": 0.0189931896070027,
+     "bias": 0.004742715948308135,
+     "logloss_clicked": 0.3225047319495389,
+     "auc_clicked": 0.7080619646253009
+    },
+    "Blended (production)": {
+     "mae_vs_true": 0.014829728598705154,
+     "bias": 0.002730986532717042,
+     "logloss_clicked": 0.3211174216092659,
+     "auc_clicked": 0.7059583312296999
+    }
+   },
+   "policies": {
+    "Static_ROAS_Bidder": {
+     "auctions_won_pct": 64.03703703703704,
+     "spend": 286832.22322287835,
+     "paid_conversions": 10083.576593605212,
+     "incremental_conversions": 4761.626941767384,
+     "total_net_margin": 307261.3814708071,
+     "incremental_net_margin": -3035.100913491042,
+     "wasted_spend": 147446.00509786134,
+     "distressed_clearance_rate": 0.008938979458067656,
+     "revpam": -0.00416687385499355,
+     "roas_on_spend": 2.071223372389561
+    },
+    "Heuristic_Rule_Bidder": {
+     "auctions_won_pct": 43.47222222222222,
+     "spend": 242563.2105270765,
+     "paid_conversions": 9955.062787424402,
+     "incremental_conversions": 4784.200879915457,
+     "total_net_margin": 344863.4428330186,
+     "incremental_net_margin": 42837.487586561765,
+     "wasted_spend": 102179.13684661133,
+     "distressed_clearance_rate": 0.009439204690316035,
+     "revpam": 0.05881135821370172,
+     "roas_on_spend": 2.421746694742576
+    },
+    "GPU_Capacity_Aware_Bidder": {
+     "auctions_won_pct": 21.074074074074073,
+     "spend": 146922.65072657357,
+     "paid_conversions": 7472.591295372744,
+     "incremental_conversions": 4600.404542033857,
+     "total_net_margin": 313755.1275865616,
+     "incremental_net_margin": 137610.398631094,
+     "wasted_spend": 30901.899180792316,
+     "distressed_clearance_rate": 0.012219109513625951,
+     "revpam": 0.1889245822708419,
+     "roas_on_spend": 3.1355122987160575
+    }
+   }
+  }
+ },
+ "model_properties": {
+  "contexts_sampled": 150,
+  "strictly_decreasing_in_gap_pct": {
+   "XGBoost": 0.0,
+   "Monotone NN": 100.0,
+   "Blended (production)": 95.33333333333333
+  },
+  "in_stock_contexts": 143,
+  "strictly_decreasing_in_stock_pct": {
+   "XGBoost": 0.0,
+   "Monotone NN": 100.0,
+   "Blended (production)": 100.0
+  },
+  "non_increasing_in_gap_pct": {
+   "XGBoost": 100.0,
+   "Monotone NN": 100.0,
+   "Blended (production)": 100.0
+  },
+  "validation": {
+   "pctr_xgb": {
+    "logloss": 0.3689168691635132,
+    "roc_auc": 0.6825305972011255,
+    "brier": 0.11056477576494217,
+    "ece": 0.007860132638098939,
+    "n": 8400,
+    "positive_rate": 0.1336904761904762,
+    "calibration": [
+     {
+      "pred": 0.03212429955601692,
+      "obs": 0.02976190476190476,
+      "n": 840
+     },
+     {
+      "pred": 0.0444391667842865,
+      "obs": 0.055952380952380955,
+      "n": 840
+     },
+     {
+      "pred": 0.05918632820248604,
+      "obs": 0.04523809523809524,
+      "n": 840
+     },
+     {
+      "pred": 0.08980701118707657,
+      "obs": 0.10833333333333334,
+      "n": 840
+     },
+     {
+      "pred": 0.11567807197570801,
+      "obs": 0.1130952380952381,
+      "n": 840
+     },
+     {
+      "pred": 0.14504460990428925,
+      "obs": 0.1523809523809524,
+      "n": 840
+     },
+     {
+      "pred": 0.1662071794271469,
+      "obs": 0.1619047619047619,
+      "n": 840
+     },
+     {
+      "pred": 0.21539458632469177,
+      "obs": 0.1880952380952381,
+      "n": 840
+     },
+     {
+      "pred": 0.23800161480903625,
+      "obs": 0.21666666666666667,
+      "n": 840
+     },
+     {
+      "pred": 0.2816769480705261,
+      "obs": 0.2654761904761905,
+      "n": 840
+     }
+    ],
+    "best_iteration": 50
+   },
+   "pcvr_xgb": {
+    "logloss": 0.319917768239975,
+    "roc_auc": 0.7249582767925382,
+    "brier": 0.09501250833272934,
+    "ece": 0.007989911467022692,
+    "n": 1123,
+    "positive_rate": 0.11487088156723063,
+    "calibration": [
+     {
+      "pred": 0.011589855886995792,
+      "obs": 0.0,
+      "n": 113
+     },
+     {
+      "pred": 0.019637448713183403,
+      "obs": 0.017857142857142856,
+      "n": 112
+     },
+     {
+      "pred": 0.04613497480750084,
+      "obs": 0.05405405405405406,
+      "n": 111
+     },
+     {
+      "pred": 0.07555965334177017,
+      "obs": 0.035398230088495575,
+      "n": 113
+     },
+     {
+      "pred": 0.09641824662685394,
+      "obs": 0.13392857142857142,
+      "n": 112
+     },
+     {
+      "pred": 0.11532509326934814,
+      "obs": 0.11504424778761062,
+      "n": 113
+     },
+     {
+      "pred": 0.13375963270664215,
+      "obs": 0.20535714285714285,
+      "n": 112
+     },
+     {
+      "pred": 0.15143582224845886,
+      "obs": 0.15178571428571427,
+      "n": 112
+     },
+     {
+      "pred": 0.17548057436943054,
+      "obs": 0.16071428571428573,
+      "n": 112
+     },
+     {
+      "pred": 0.24746032059192657,
+      "obs": 0.2743362831858407,
+      "n": 113
+     }
+    ],
+    "best_iteration": 37
+   },
+   "monotone_pcvr_net": {
+    "logloss": 0.31884709000587463,
+    "roc_auc": 0.7308580163149441,
+    "brier": 0.0950656309723854,
+    "ece": 0.015616981377319261,
+    "n": 1123,
+    "positive_rate": 0.11487088156723063,
+    "device": "cuda"
+   },
+   "shadow_price_demand_net": {
+    "val_nb_nll": 5.391961574554443,
+    "demand_mae": 70.22535705566406,
+    "baseline_mae_forecast": 70.8748804000307,
+    "sellout_auc": 0.8403565466304455,
+    "sellout_brier": 0.16214192430742672,
+    "device": "cuda"
+   }
+  },
+  "serving": {
+   "single_ms_p50": 2.6373000000603497,
+   "single_ms_p95": 3.8585799862630665,
+   "batch_50k_seconds": 0.07751540001481771,
+   "batch_items_per_sec": 645033.115876872,
+   "batch_device": "cuda"
+  },
+  "train_seconds": {
+   "shadow": 2.27,
+   "xgb": 0.36,
+   "monotone": 2.7
+  }
+ }
+}

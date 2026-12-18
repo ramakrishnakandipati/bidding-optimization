@@ -237,3 +237,25 @@
 {"ts": "2026-12-17T23:03:24", "level": "INFO", "logger": "api", "msg": "GET /apispec_1.json -> 200 (8.3 ms)"}
 {"ts": "2026-12-17T23:04:23", "level": "INFO", "logger": "api", "msg": "inventory alert {'item_id': 1, 'event_type': 'stockout', 'units': 30, 'expiry_date_idx': None, 'ttl_seconds': 3600, 'reason': ''}"}
 {"ts": "2026-12-17T23:04:23", "level": "INFO", "logger": "api", "msg": "POST /api/v1/webhook/inventory-alert -> 200 (0.5 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /health -> 200 (0.3 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/single -> 200 (2.2 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/single -> 400 (0.2 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/single -> 400 (0.1 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/batch -> 200 (30.5 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/batch -> 400 (0.1 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/batch -> 400 (0.3 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/single -> 200 (2.3 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "inventory alert {'item_id': 777, 'event_type': 'stockout', 'units': 0, 'expiry_date_idx': None, 'ttl_seconds': 3600, 'reason': ''}"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/webhook/inventory-alert -> 200 (0.2 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/single -> 200 (2.0 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "inventory alert {'item_id': 777, 'event_type': 'restock', 'units': 0, 'expiry_date_idx': None, 'ttl_seconds': 3600, 'reason': ''}"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/webhook/inventory-alert -> 200 (0.2 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/bid/single -> 200 (2.0 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "POST /api/v1/webhook/inventory-alert -> 400 (0.1 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /api/v1/metrics/summary -> 200 (2.9 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /metrics -> 200 (0.4 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /apidocs/ -> 200 (16.9 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /apispec_1.json -> 200 (12.9 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /api/v1/flows -> 200 (3.1 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /api/v1/flows -> 200 (2.9 ms)"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "api", "msg": "GET /api/v1/flows -> 404 (2.3 ms)"}

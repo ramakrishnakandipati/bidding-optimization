@@ -154,3 +154,46 @@
 {"ts": "2026-12-17T23:03:07", "level": "INFO", "logger": "pipeline", "msg": "pipeline finished in 8.7s"}
 {"ts": "2026-12-17T23:03:12", "level": "INFO", "logger": "flows", "msg": "flows built: 92/94 checks passed in 0.2s"}
 {"ts": "2026-12-17T23:03:17", "level": "INFO", "logger": "flows", "msg": "flows built: 92/94 checks passed in 0.2s"}
+{"ts": "2026-12-17T23:13:13", "level": "INFO", "logger": "flows", "msg": "flows built: 92/94 checks passed in 0.6s"}
+{"ts": "2026-12-17T23:13:17", "level": "INFO", "logger": "model_flow", "msg": "model x flow comparison built"}
+{"ts": "2026-12-17T23:13:35", "level": "INFO", "logger": "pipeline", "msg": "HARDWARE: {\"device\": \"cuda\", \"torch\": \"2.15.0+cu132\", \"cuda_runtime\": \"13.2\", \"gpu_name\": \"NVIDIA GeForce RTX 3090\", \"vram_total_gb\": 25.77, \"vram_allocated_mb\": 0.0, \"vram_reserved_mb\": 0.0}"}
+{"ts": "2026-12-17T23:13:35", "level": "INFO", "logger": "pipeline", "msg": "== 1/5 synthetic data =="}
+{"ts": "2026-12-17T23:13:35", "level": "INFO", "logger": "data", "msg": "generated 54000 rows | items=200 dates=90 | CTR=0.140 CVR|click=0.111 sellout=0.46"}
+{"ts": "2026-12-17T23:13:35", "level": "INFO", "logger": "pipeline", "msg": "== 2/5 train shadow-price demand net (PyTorch, cuda) =="}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 0  val NB-NLL 5.3982"}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 10  val NB-NLL 5.3957"}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 20  val NB-NLL 5.3934"}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 30  val NB-NLL 5.3922"}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "shadow", "msg": "shadow epoch 39  val NB-NLL 5.3920"}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "shadow", "msg": "shadow metrics {'val_nb_nll': 5.391961574554443, 'demand_mae': 70.22535705566406, 'baseline_mae_forecast': 70.8748804000307, 'sellout_auc': 0.8403565466304455, 'sellout_brier': 0.16214192430742672, 'device': 'cuda'}"}
+{"ts": "2026-12-17T23:13:37", "level": "INFO", "logger": "pipeline", "msg": "== 3/5 train XGBoost pCTR/pCVR (device=cuda) =="}
+{"ts": "2026-12-17T23:13:38", "level": "INFO", "logger": "xgb", "msg": "xgb[pctr] on cuda: {'logloss': 0.3689, 'roc_auc': 0.6825, 'brier': 0.1106, 'ece': 0.0079, 'positive_rate': 0.1337}"}
+{"ts": "2026-12-17T23:13:38", "level": "INFO", "logger": "xgb", "msg": "xgb[pcvr] on cuda: {'logloss': 0.3199, 'roc_auc': 0.725, 'brier': 0.095, 'ece': 0.008, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T23:13:38", "level": "INFO", "logger": "pipeline", "msg": "== 4/5 train monotone pCVR net =="}
+{"ts": "2026-12-17T23:13:38", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 0 val logloss 0.5228"}
+{"ts": "2026-12-17T23:13:38", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 10 val logloss 0.3396"}
+{"ts": "2026-12-17T23:13:38", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 20 val logloss 0.3228"}
+{"ts": "2026-12-17T23:13:39", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 30 val logloss 0.3198"}
+{"ts": "2026-12-17T23:13:39", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 40 val logloss 0.3206"}
+{"ts": "2026-12-17T23:13:39", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 50 val logloss 0.3208"}
+{"ts": "2026-12-17T23:13:40", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 60 val logloss 0.3206"}
+{"ts": "2026-12-17T23:13:40", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 70 val logloss 0.3209"}
+{"ts": "2026-12-17T23:13:40", "level": "INFO", "logger": "monotone", "msg": "monotone epoch 79 val logloss 0.3208"}
+{"ts": "2026-12-17T23:13:40", "level": "INFO", "logger": "monotone", "msg": "monotone metrics {'logloss': 0.3188, 'roc_auc': 0.7309, 'brier': 0.0951, 'ece': 0.0156, 'positive_rate': 0.1149}"}
+{"ts": "2026-12-17T23:13:40", "level": "INFO", "logger": "pipeline", "msg": "== 5/5 backtest + plots =="}
+{"ts": "2026-12-17T23:13:41", "level": "INFO", "logger": "backtest", "msg": "Static_ROAS_Bidder          inc.margin(exp)=       -3035 wasted=     147446 won=64.0%"}
+{"ts": "2026-12-17T23:13:41", "level": "INFO", "logger": "backtest", "msg": "Heuristic_Rule_Bidder       inc.margin(exp)=       42837 wasted=     102179 won=43.5%"}
+{"ts": "2026-12-17T23:13:41", "level": "INFO", "logger": "backtest", "msg": "GPU_Capacity_Aware_Bidder   inc.margin(exp)=      137610 wasted=      30902 won=21.1%"}
+{"ts": "2026-12-17T23:13:42", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\shadow_price_surface.png"}
+{"ts": "2026-12-17T23:13:42", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\price_parity_pcvr_curve.png"}
+{"ts": "2026-12-17T23:13:42", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\policy_comparison_net_margin.png"}
+{"ts": "2026-12-17T23:13:42", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\bid_multiplier_heatmap.png"}
+{"ts": "2026-12-17T23:13:43", "level": "INFO", "logger": "plots", "msg": "saved D:\\Ramakrishna_D\\Python\\GitProjects\\bidding-optimization\\Inventory_and_Capacity-Aware_Bidding\\output\\plots\\calibration_curves.png"}
+{"ts": "2026-12-17T23:13:43", "level": "INFO", "logger": "pipeline", "msg": "== 6/6 end-to-end flows (5 flows x 2 examples) =="}
+{"ts": "2026-12-17T23:13:43", "level": "INFO", "logger": "flows", "msg": "flows built: 92/94 checks passed in 0.2s"}
+{"ts": "2026-12-17T23:13:44", "level": "INFO", "logger": "model_flow", "msg": "model x flow comparison built"}
+{"ts": "2026-12-17T23:13:44", "level": "INFO", "logger": "pipeline", "msg": "RESULT incremental net margin vs Static ROAS: +140645 | wasted spend -79.0% | single p50 2.64 ms | 50k batch 0.078s"}
+{"ts": "2026-12-17T23:13:44", "level": "INFO", "logger": "pipeline", "msg": "flows: 92/94 stage checks passed"}
+{"ts": "2026-12-17T23:13:44", "level": "INFO", "logger": "pipeline", "msg": "pipeline finished in 9.5s"}
+{"ts": "2026-12-17T23:13:49", "level": "INFO", "logger": "flows", "msg": "flows built: 92/94 checks passed in 0.3s"}
+{"ts": "2026-12-17T23:13:50", "level": "INFO", "logger": "model_flow", "msg": "model x flow comparison built"}

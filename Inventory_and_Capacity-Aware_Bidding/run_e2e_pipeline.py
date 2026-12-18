@@ -14,6 +14,7 @@ from src.optimizer.capacity_bidder import CapacityBidder
 from src.evaluation.counterfactual_sim import run_backtest
 from src.evaluation import plotting
 from src.evaluation.flows import build_flows
+from src.evaluation.model_flow_comparison import build_model_flow_comparison
 
 log = get_logger("pipeline")
 
@@ -59,6 +60,7 @@ def main():
     (OUT / "metrics" / "model_metrics.json").write_text(json.dumps(mm, indent=2))
     plotting.make_all(bidder, bt, m_xgb)
     log.info("== 6/6 end-to-end flows (5 flows x 2 examples) =="); fr = build_flows(cfg, bidder, df)
+    build_model_flow_comparison(cfg, bidder, df)
     u = bt["uplift_vs_static"]
     log.info("RESULT incremental net margin vs Static ROAS: %+.0f | wasted spend -%.1f%% | single p50 %.2f ms | 50k batch %.3fs",
              u["incremental_net_margin_delta"], u["wasted_spend_reduction_pct"], mm["serving"]["single_ms_p50"], tb)

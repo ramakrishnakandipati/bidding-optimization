@@ -36,6 +36,16 @@ FLOWS = [
 ]
 
 
+def flow_segments(test: pd.DataFrame, cfg: dict) -> dict:
+    """Boolean masks over the held-out test rows for flows A-D (shared with model_flow_comparison)."""
+    B = cfg["bidder"]
+    gap, days, load, ts = test.price_gap_pct.values, test.days_to_expiration.values, test.load_factor.values, test.true_sellout_prob.values
+    return {"A": ts >= 0.85,
+            "B": (days <= B["distressed_days"]) & (load < B["target_load_factor"]) & (gap <= B["parity_tolerance_pct"]) & (ts < 0.5),
+            "C": (gap > 0.05) & (ts < 0.5),
+            "D": (gap <= 0.0) & (gap >= -0.05) & (days > B["distressed_days"]) & (ts < 0.5)}
+
+
 def _f(x):
     try:
         x = float(x); return x if np.isfinite(x) else None
@@ -92,10 +102,7 @@ def build_flows(cfg=None, bidder: CapacityBidder | None = None, df: pd.DataFrame
     cpc = test.clearing_cpc.values
     wins = {"Static_ROAS_Bidder": (sb >= cpc) & (sb > 0), "Heuristic_Rule_Bidder": (hb >= cpc) & (hb > 0), "GPU_Capacity_Aware_Bidder": (ab >= cpc) & (ab > 0)}
     gap, days, load, ts = test.price_gap_pct.values, test.days_to_expiration.values, test.load_factor.values, test.true_sellout_prob.values
-    segs = {"A": ts >= 0.85,
-            "B": (days <= B["distressed_days"]) & (load < B["target_load_factor"]) & (gap <= B["parity_tolerance_pct"]) & (ts < 0.5),
-            "C": (gap > 0.05) & (ts < 0.5),
-            "D": (gap <= 0.0) & (gap >= -0.05) & (days > B["distressed_days"]) & (ts < 0.5)}
+    segs = flow_segments(test, cfg)
     key = {"A": sc.sellout_prob.values, "B": load, "C": gap, "D": days.astype(float)}
     flows = []
     for fid, title, target, desc in FLOWS:

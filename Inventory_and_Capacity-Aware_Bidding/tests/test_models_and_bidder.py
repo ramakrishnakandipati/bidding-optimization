@@ -264,3 +264,15 @@ def test_api_flows(client):
     j = r.json; assert [f["id"] for f in j["flows"]] == ["C"] and "series" in j["flows"][0]["examples"][0] and "overall" in j
     assert "series" not in client.get("/api/v1/flows?id=A").json["flows"][0]["examples"][0]
     assert client.get("/api/v1/flows?id=Z").status_code == 404
+
+
+def test_model_flow_comparison(cfg, bidder):
+    from src.evaluation.model_flow_comparison import build_model_flow_comparison
+    r = build_model_flow_comparison(cfg, bidder, save=False)
+    assert set(r["flows"]) == {"A", "B", "C", "D", "ALL"}
+    for k, v in r["flows"].items():
+        assert v["pcvr"]["Blended (production)"]["mae_vs_true"] < v["pcvr"]["Static item-mean"]["mae_vs_true"], f"flow {k}: blended must beat the static baseline"
+        assert v["demand"]["NB demand net"]["sellout_brier"] <= v["demand"]["Poisson-on-forecast"]["sellout_brier"] + 1e-9
+    sp = r["model_properties"]
+    assert sp["strictly_decreasing_in_stock_pct"]["Monotone NN"] == 100.0 and sp["strictly_decreasing_in_stock_pct"]["Blended (production)"] == 100.0
+    assert sp["non_increasing_in_gap_pct"]["XGBoost"] == 100.0

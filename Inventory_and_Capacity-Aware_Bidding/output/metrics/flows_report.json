@@ -7050,8 +7050,8 @@
       {
        "stage": "S5 Auction replay outcome",
        "metrics": {
-        "probe_latency_ms_p50": 1.5567999798804522,
-        "probe_latency_ms_max": 1.8144000205211341,
+        "probe_latency_ms_p50": 1.6991999582387507,
+        "probe_latency_ms_max": 1.7896000063046813,
         "bid_before": 2.7005299055583376,
         "bid_after_event": 0.0,
         "bid_after_restock": 2.7005299055583376,
@@ -7061,7 +7061,7 @@
         {
          "name": "probe latency < 5 ms",
          "pass": true,
-         "detail": "1.56 ms"
+         "detail": "1.70 ms"
         },
         {
          "name": "no override left behind",
@@ -7185,8 +7185,8 @@
       {
        "stage": "S5 Auction replay outcome",
        "metrics": {
-        "probe_latency_ms_p50": 1.5913000097498298,
-        "probe_latency_ms_max": 1.6051999991759658,
+        "probe_latency_ms_p50": 1.5971999964676797,
+        "probe_latency_ms_max": 1.6042999923229218,
         "bid_before": 0.164206137607613,
         "bid_after_event": 0.0,
         "bid_after_restock": 0.164206137607613,
@@ -7196,7 +7196,7 @@
         {
          "name": "probe latency < 5 ms",
          "pass": true,
-         "detail": "1.59 ms"
+         "detail": "1.60 ms"
         },
         {
          "name": "no override left behind",
@@ -7217,7 +7217,7 @@
     "checks_total": 14,
     "probes_throttled": 2,
     "probes_total": 2,
-    "latency_ms_p50": 1.574049994815141
+    "latency_ms_p50": 1.6481999773532152
    }
   }
  ],
@@ -7337,14 +7337,14 @@
   "mean_pcvr_mae": 0.014071837603908868,
   "mean_guardrail_hit_rate": 0.9672436895077302,
   "serving": {
-   "single_ms_p50": 2.9138500103726983,
-   "single_ms_p95": 3.5421850043348972,
-   "batch_50k_seconds": 0.13881460000993684,
-   "batch_items_per_sec": 360192.6598241167,
+   "single_ms_p50": 2.6373000000603497,
+   "single_ms_p95": 3.8585799862630665,
+   "batch_50k_seconds": 0.07751540001481771,
+   "batch_items_per_sec": 645033.115876872,
    "batch_device": "cuda"
   },
   "device": "cuda",
-  "build_seconds": 0.19
+  "build_seconds": 0.21
  },
  "stages": [
   "S1 Inventory & price state",
@@ -7353,5 +7353,5 @@
   "S4 Bid & guardrail action",
   "S5 Auction replay outcome"
  ],
- "generated": "2026-12-17 23:03:07"
+ "generated": "2026-12-17 23:13:43"
 }
